@@ -17,6 +17,7 @@ export type SyncState = 'synced' | 'pending' | 'failed';
 
 export interface Profile {
   id: string;
+  /** Legacy field kept for backup/type compatibility; always empty in local-only mode. */
   email: string;
   displayName: string;
   currency: string;
@@ -54,7 +55,7 @@ export interface DailyRoll {
   rolledAt: string;
   createdAt: string;
   updatedAt: string;
-  /** Local persistence state (offline-first layer, Phase 4). */
+  /** Persistence marker kept for backup/type compatibility. */
   syncState?: SyncState;
 }
 

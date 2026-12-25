@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 export type BadgeTone = 'primary' | 'accent' | 'warning' | 'danger' | 'neutral' | 'outline';
 
 const TONES: Record<BadgeTone, string> = {
-  primary: 'bg-primary-soft text-primary',
+  primary: 'bg-primary-soft text-primary-ink',
   accent: 'bg-accent-soft text-accent-strong',
   warning: 'bg-warning-soft text-warning-strong',
   danger: 'bg-danger-soft text-danger-strong',

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Bar,
@@ -57,7 +57,7 @@ export function MonthlyBarChart({ data }: { data: MonthlyPoint[] }) {
           <Tooltip cursor={{ fill: 'var(--surface-2)', radius: 12 }} content={<MonthlyTooltip />} />
           <Bar dataKey="totalMinor" radius={[8, 8, 4, 4]} maxBarSize={36}>
             {data.map((point) => (
-              <Cell key={point.key} fill={point.isCurrent ? 'var(--primary)' : 'var(--bar-muted)'} />
+              <Cell key={point.key} fill={point.isCurrent ? 'var(--chart-active)' : 'var(--chart-muted)'} />
             ))}
           </Bar>
         </BarChart>

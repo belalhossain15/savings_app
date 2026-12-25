@@ -3,8 +3,8 @@ import type { ThemePreference } from '@/types/domain';
 export type ResolvedTheme = 'light' | 'dark';
 
 export const THEME_COLORS = {
-  light: '#F4F0FF',
-  dark: '#120F24',
+  light: '#F5F2EA',
+  dark: '#0F120D',
 } as const;
 
 export function resolveTheme(preference: ThemePreference, systemPrefersDark: boolean): ResolvedTheme {

@@ -28,9 +28,9 @@ export type ProfilePatch = Partial<Pick<Profile, 'displayName' | 'timezone'>>;
 /**
  * Data-access boundary used by the savings store.
  *
- * Phase 2 ships only the in-browser `DemoRepository`. Phase 3 adds the
- * Supabase-backed `LocalFirstRepository` (IndexedDB + outbox + RLS RPCs)
- * implementing this same interface, so screens never change.
+ * `LocalRepository` (lib/local/local-repository.ts) is the only implementation:
+ * everything is stored in this browser's localStorage. Keeping the store behind
+ * this interface keeps the rules testable and the screens independent of storage.
  */
 export interface SavingsRepository {
   loadSnapshot(): Promise<SavingsSnapshot>;

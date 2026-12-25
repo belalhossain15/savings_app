@@ -9,7 +9,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'btn-edge-primary bg-primary text-on-primary hover:bg-primary-strong',
   accent: 'btn-edge-accent bg-accent text-on-accent hover:brightness-105',
   secondary: 'btn-edge-secondary bg-surface-2 text-ink hover:bg-surface-3',
-  soft: 'btn-edge-soft bg-primary-soft text-primary hover:brightness-[0.97] dark:hover:brightness-110',
+  soft: 'btn-edge-soft bg-primary-soft text-primary-ink hover:brightness-[0.97] dark:hover:brightness-110',
   ghost: 'text-ink-soft hover:bg-surface-2 hover:text-ink',
   danger: 'btn-edge-danger bg-danger text-on-danger hover:brightness-105',
   'danger-soft': 'bg-danger-soft text-danger-strong hover:brightness-95 dark:hover:brightness-110',

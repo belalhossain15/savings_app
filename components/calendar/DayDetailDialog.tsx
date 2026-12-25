@@ -131,7 +131,7 @@ export function DayDetailDialog({
       title={formatDateFull(date)}
       description={state === 'pending_past' ? 'Rolled on this day, still waiting for your confirmation.' : undefined}
       icon={
-        <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink">
+        <span className="grid size-10 place-items-center rounded-[15px] bg-primary-soft text-ink">
           {roll && state !== 'pending_past' && state !== 'missed' ? (
             <DiceGlyph value={roll.diceResult} className="size-7" />
           ) : (
@@ -219,7 +219,7 @@ export function DayDetailDialog({
                 <p>Set aside {formatBDT(roll.targetAmountMinor)}, then confirm. Pending rolls don’t count until you do.</p>
               </div>
             )}
-            <Button variant="accent" size="lg" className="w-full" loading={confirming} onClick={() => void handleConfirm()}>
+            <Button variant="primary" size="lg" className="w-full" loading={confirming} onClick={() => void handleConfirm()}>
               {confirming ? null : <CircleCheck className="size-5" aria-hidden />}
               I’ve Saved It · {formatBDT(roll.targetAmountMinor)}
             </Button>

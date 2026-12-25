@@ -3,7 +3,7 @@ import { SettingsView } from '@/components/settings/SettingsView';
 
 export const metadata: Metadata = {
   title: 'Settings',
-  description: 'Multiplier, appearance, reminders, timezone, export/import and account settings.',
+  description: 'Multiplier, appearance, reminders, timezone, profile and backup settings.',
 };
 
 export default function SettingsPage() {

@@ -22,7 +22,7 @@ import {
 } from '@/components/transactions/EditTransactionDialog';
 import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
+import { Card, IconTile } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -82,12 +82,6 @@ function entryMatchesQuery(entry: HistoryEntry, rawQuery: string): boolean {
   return tokens.every((token) => haystack.includes(token));
 }
 
-const SUMMARY_TONES = {
-  accent: 'text-accent-strong',
-  primary: 'text-primary',
-  warning: 'text-warning-strong',
-} as const;
-
 function SummaryChip({
   icon: Icon,
   label,
@@ -100,12 +94,12 @@ function SummaryChip({
   tone?: 'accent' | 'primary' | 'warning';
 }) {
   return (
-    <div className="card-3d rounded-[24px] border border-border bg-surface p-4 sm:p-5">
-      <p className="flex items-center gap-2 text-[13px] text-muted">
-        <Icon className={cn('size-4 shrink-0', SUMMARY_TONES[tone])} aria-hidden />
-        <span className="truncate">{label}</span>
-      </p>
-      <p className="mt-2.5 truncate text-[26px] font-extrabold leading-none tracking-tight text-ink">{value}</p>
+    <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
+        <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-soft">{label}</p>
+      </div>
+      <p className="mt-3.5 truncate text-[26px] font-extrabold leading-none tracking-tight text-ink">{value}</p>
     </div>
   );
 }
@@ -137,7 +131,7 @@ function HistoryRow({
         <div
           className={cn(
             'grid w-[52px] shrink-0 place-items-center rounded-2xl py-2',
-            completed ? 'bg-surface-2 text-ink' : 'border border-dashed border-border-strong text-muted',
+            completed ? 'bg-primary-soft text-ink' : 'border border-dashed border-border-strong text-muted',
           )}
         >
           <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] opacity-70">
@@ -201,7 +195,7 @@ function HistoryRow({
           </>
         ) : (
           <>
-            <Button variant="accent" size="sm" loading={confirming} onClick={onConfirm}>
+            <Button variant="primary" size="sm" loading={confirming} onClick={onConfirm}>
               {confirming ? null : <CircleCheck className="size-4" aria-hidden />}
               I’ve Saved It
             </Button>
@@ -257,7 +251,7 @@ export function HistoryView() {
     return ['all', ...Array.from(set).sort((a, b) => (a < b ? 1 : -1))];
   }, [rolls, today]);
 
-  // If the selected month no longer exists (e.g. demo data reset), fall back to
+  // If the selected month no longer exists (e.g. data was cleared or replaced), fall back to
   // all months without needing an effect: the invalid value is simply ignored.
   const effectiveMonth = month !== 'all' && monthOptions.includes(month) ? month : 'all';
 

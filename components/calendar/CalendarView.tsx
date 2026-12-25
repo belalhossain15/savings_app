@@ -19,7 +19,7 @@ import {
   type TransactionDialogTarget,
 } from '@/components/transactions/EditTransactionDialog';
 import { Button, IconButton } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
+import { Card, IconTile } from '@/components/ui/Card';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { useToday } from '@/hooks/useToday';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
@@ -74,7 +74,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         : cell.state === 'missed'
           ? 'border-dashed border-border-strong hover:bg-surface-2'
           : cell.state === 'not_rolled'
-            ? 'border-primary/50 bg-primary-soft/40 hover:bg-primary-soft'
+            ? 'border-primary-strong/70 bg-primary-soft hover:bg-primary/40'
             : 'cursor-default border-transparent bg-transparent';
 
   return (
@@ -84,7 +84,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
       disabled={!interactive}
       aria-label={cellAriaLabel(cell)}
       className={cn(
-        'group relative flex min-h-[72px] flex-col items-center justify-between gap-1 rounded-2xl border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-left',
+        'group relative flex min-h-[76px] flex-col items-center justify-between gap-1 rounded-[18px] border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-left',
         variant,
         interactive && 'cursor-pointer active:scale-[0.98]',
       )}
@@ -98,14 +98,16 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         >
           {day}
         </span>
-        {cell.isToday ? <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">Today</span> : null}
+        {cell.isToday ? (
+          <span className="hidden text-[10px] font-bold uppercase tracking-[0.08em] text-muted sm:inline">Today</span>
+        ) : null}
       </span>
 
       <span className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-1">
         {cell.state === 'completed' && cell.roll && cell.txn ? (
           <>
             <DiceGlyph value={cell.roll.diceResult} className="size-6 sm:size-7" />
-            <span className="text-[10.5px] font-semibold text-ink sm:text-[13px]">
+            <span className="text-[10.5px] font-bold leading-none text-ink sm:text-[13px]">
               {formatCompactBDT(cell.txn.amountMinor)}
             </span>
             <CircleCheck className="hidden size-4 shrink-0 text-accent-strong sm:block" aria-hidden />
@@ -125,13 +127,6 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
   );
 }
 
-const MONTH_STAT_TONES = {
-  accent: 'text-accent-strong',
-  primary: 'text-primary',
-  warning: 'text-warning-strong',
-  danger: 'text-danger-strong',
-} as const;
-
 function MonthStat({
   icon: Icon,
   label,
@@ -144,12 +139,12 @@ function MonthStat({
   tone?: 'accent' | 'primary' | 'warning' | 'danger';
 }) {
   return (
-    <div className="card-3d rounded-[24px] border border-border bg-surface p-4 sm:p-5">
-      <p className="flex items-center gap-2 text-[13px] text-muted">
-        <Icon className={cn('size-4 shrink-0', MONTH_STAT_TONES[tone])} aria-hidden />
-        <span className="truncate">{label}</span>
-      </p>
-      <p className="mt-2.5 truncate text-[22px] font-extrabold leading-none tracking-tight text-ink sm:text-[26px]">{value}</p>
+    <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
+        <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-soft">{label}</p>
+      </div>
+      <p className="mt-3.5 truncate text-[22px] font-extrabold leading-none tracking-tight text-ink sm:text-[26px]">{value}</p>
     </div>
   );
 }
@@ -226,7 +221,7 @@ export function CalendarView() {
             <ChevronLeft className="size-5" aria-hidden />
           </IconButton>
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl" aria-live="polite">
+            <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl" aria-live="polite">
               {formatMonthYear(activeMonthKey)}
             </h2>
             {!isCurrentMonth ? (
@@ -270,11 +265,11 @@ export function CalendarView() {
 
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-border pt-4 text-[11.5px] font-medium text-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] bg-surface-2 ring-1 ring-inset ring-border-strong" aria-hidden />
+            <span className="size-3 rounded-[5px] bg-accent-soft ring-1 ring-inset ring-accent/40" aria-hidden />
             Saved
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] border border-dashed border-warning/60 bg-warning-soft/40" aria-hidden />
+            <span className="size-3 rounded-[5px] border border-dashed border-warning/60 bg-warning-soft/60" aria-hidden />
             Pending roll
           </span>
           <span className="inline-flex items-center gap-2">
@@ -282,7 +277,7 @@ export function CalendarView() {
             Missed
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] border border-ink" aria-hidden />
+            <span className="size-3 rounded-[5px] bg-primary-soft ring-1 ring-inset ring-primary-strong/70" aria-hidden />
             Today, not rolled
           </span>
         </div>

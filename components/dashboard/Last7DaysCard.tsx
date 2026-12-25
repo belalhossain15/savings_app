@@ -36,24 +36,26 @@ function DayTile({
   return (
     <li
       className={cn(
-        'flex min-w-0 flex-col items-center gap-1 rounded-2xl border px-0 py-2.5 text-center',
-        completed && 'border-transparent bg-accent-soft',
-        pending && 'border-dashed border-warning/70 bg-warning-soft/70',
-        missed && 'border-dashed border-border-strong/70',
-        !completed && !pending && !missed && 'border-border',
+        'flex min-w-0 flex-col items-center gap-1 rounded-[18px] border px-0 py-2.5 text-center transition-colors',
+        completed && 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]',
+        pending && 'border-dashed border-warning/70 bg-warning-soft',
+        missed && 'border-dashed border-border-strong/80',
+        !completed && !pending && !missed && 'border-border bg-surface-2',
       )}
       title={`${relative ?? weekdayShort(point.date)} · ${label}`}
       aria-label={`${relative ?? weekdayShort(point.date)} ${day}: ${label}`}
     >
       <span
         className={cn(
-          'text-[10px] font-bold uppercase tracking-[0.06em]',
-          completed ? 'text-accent-strong' : pending ? 'text-warning-strong' : 'text-muted',
+          'text-[10px] font-extrabold uppercase tracking-[0.06em]',
+          completed ? 'text-on-primary/70' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
         {relative === 'Today' ? 'Today' : weekdayShort(point.date)}
       </span>
-      <span className="text-[15px] font-extrabold leading-none text-ink">{day}</span>
+      <span className={cn('text-[15px] font-extrabold leading-none', completed ? 'text-on-primary' : 'text-ink')}>
+        {day}
+      </span>
 
       <span className="my-0.5 grid h-8 place-items-center">
         {roll ? (
@@ -67,8 +69,8 @@ function DayTile({
 
       <span
         className={cn(
-          'max-w-full truncate text-[10px] font-bold leading-none sm:text-[11px]',
-          completed ? 'text-accent-strong' : pending ? 'text-warning-strong' : 'text-muted',
+          'max-w-full truncate text-[10px] font-extrabold leading-none sm:text-[11px]',
+          completed ? 'text-on-primary' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
         {completed ? formatCompactBDT(point.totalMinor) : pending ? 'Pending' : missed ? 'Missed' : '—'}
@@ -99,10 +101,11 @@ export function Last7DaysCard({
         icon={CalendarClock}
         title="Last 7 days"
         description="Your week at a glance"
+        tone="accent"
         action={
           <Link
             href="/history"
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             History
             <ArrowRight className="size-3.5" aria-hidden />
@@ -116,7 +119,7 @@ export function Last7DaysCard({
         ))}
       </ol>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border pt-3.5 text-xs font-medium text-muted">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border pt-3.5 text-xs font-semibold text-muted">
         <span className="inline-flex items-center gap-1.5">
           <CircleCheck className="size-3.5 text-accent-strong" aria-hidden />
           {completedCount} saved

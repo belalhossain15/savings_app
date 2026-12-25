@@ -1,16 +1,13 @@
 'use client';
 
-import { Info, ShieldCheck } from 'lucide-react';
+import { HardDrive, Info } from 'lucide-react';
 import { InstallAppRow } from '@/components/pwa/InstallControls';
 import { Badge } from '@/components/ui/Badge';
 import { APP_DESCRIPTION, APP_NAME, APP_VERSION } from '@/lib/config';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { SettingsSection } from './SettingsSection';
 
-/** App info, install prompt and an honest note about preview mode. */
+/** App info, install prompt and an honest note about where data lives. */
 export function AboutSection() {
-  const demoMode = useAuthStore((state) => state.demoMode);
-
   return (
     <SettingsSection
       id="about"
@@ -22,16 +19,14 @@ export function AboutSection() {
     >
       <InstallAppRow />
 
-      {demoMode ? (
-        <div className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft">
-          <ShieldCheck className="mt-0.5 size-[18px] shrink-0 text-warning-strong" aria-hidden />
-          <p>
-            <span className="font-semibold text-ink">Demo preview mode is on.</span> Everything you see is stored only in
-            this browser and starts from generated sample history. There is no account server yet, so nothing here
-            leaves your device.
-          </p>
-        </div>
-      ) : null}
+      <div className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft">
+        <HardDrive className="mt-0.5 size-[18px] shrink-0 text-ink-soft" aria-hidden />
+        <p>
+          <span className="font-bold text-ink">Saved on this device only.</span> RollSave works fully offline with no
+          account and no server. Your data stays in this browser on this device — it does not sync to other phones or
+          computers. Use JSON backups in “Your data” to move it.
+        </p>
+      </div>
 
       <p className="text-[13px] leading-relaxed text-muted">
         {APP_NAME} is open source. Money is stored as integer paisa and every date is a calendar key in your own

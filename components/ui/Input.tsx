@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 /** Shared input styling (also used by Select and Textarea). */
 export const inputBaseClass =
-  'w-full rounded-2xl border border-transparent bg-surface-2 px-4 text-[15px] text-ink placeholder:text-muted/80 outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-primary/60 focus:bg-surface focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-55 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/15';
+  'w-full rounded-2xl border border-transparent bg-surface-2 px-4 text-[15px] font-medium text-ink placeholder:text-muted/80 outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ink/35 focus:bg-surface focus:ring-4 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-55 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/15';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;

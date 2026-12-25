@@ -4,11 +4,11 @@ import { cn } from '@/lib/utils';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
-const TONES: Record<AlertTone, { icon: LucideIcon; iconColor: string }> = {
-  info: { icon: Info, iconColor: 'text-ink-soft' },
-  success: { icon: CircleCheck, iconColor: 'text-accent-strong' },
-  warning: { icon: TriangleAlert, iconColor: 'text-warning-strong' },
-  danger: { icon: CircleAlert, iconColor: 'text-danger-strong' },
+const TONES: Record<AlertTone, { icon: LucideIcon; iconColor: string; surface: string }> = {
+  info: { icon: Info, iconColor: 'text-ink-soft', surface: 'bg-surface-2' },
+  success: { icon: CircleCheck, iconColor: 'text-accent-strong', surface: 'bg-accent-soft' },
+  warning: { icon: TriangleAlert, iconColor: 'text-warning-strong', surface: 'bg-warning-soft' },
+  danger: { icon: CircleAlert, iconColor: 'text-danger-strong', surface: 'bg-danger-soft' },
 };
 
 export function Alert({
@@ -29,7 +29,7 @@ export function Alert({
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
-      className={cn('flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm leading-relaxed', className)}
+      className={cn('flex items-start gap-3 rounded-2xl px-4 py-3 text-sm leading-relaxed', config.surface, className)}
     >
       <Icon className={cn('mt-0.5 size-[18px] shrink-0', config.iconColor)} aria-hidden />
       <div className="min-w-0 flex-1">

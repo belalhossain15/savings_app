@@ -3,8 +3,8 @@ import { useUIStore } from '@/stores/useUIStore';
 import type { ThemePreference } from '@/types/domain';
 
 /**
- * Change the theme everywhere: instantly in the UI (and localStorage) and,
- * when a user is signed in, in their saved settings so it follows them.
+ * Change the theme everywhere: instantly in the UI (and localStorage) and in
+ * the saved local settings so the preference survives backups and resets.
  */
 export async function changeTheme(preference: ThemePreference): Promise<void> {
   useUIStore.getState().setTheme(preference);

@@ -21,7 +21,7 @@ export function percent(part: number, whole: number): number {
   return clamp(Math.round((part / whole) * 100), 0, 100);
 }
 
-/** Two-letter initials for an avatar ("Demo Saver" → "DS"). */
+/** Two-letter initials for an avatar ("Ayesha Rahman" → "AR"). */
 export function initials(name: string): string {
   const parts = name
     .trim()
@@ -38,16 +38,6 @@ export function getErrorMessage(error: unknown, fallback = 'Something went wrong
   if (error instanceof Error && error.message) return error.message;
   if (typeof error === 'string' && error) return error;
   return fallback;
-}
-
-/** Deterministic 32-bit hash used only for demo identifiers. */
-export function hashString(input: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < input.length; i += 1) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
 }
 
 /** Read a File as UTF-8 text. */

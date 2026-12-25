@@ -6,11 +6,12 @@
  *  - hashed Next.js assets, icons and the web manifest are cached for instant loads
  *  - data requests, RSC payloads and cross-origin calls are never intercepted
  *
- * Cloud sync and full offline data handling arrive in Phase 4–6; this worker
- * exists so the installed app opens instantly and degrades gracefully offline.
+ * All savings data already lives in localStorage, so the app keeps working
+ * offline once loaded; this worker exists so the installed app opens
+ * instantly and degrades gracefully offline.
  */
 
-const VERSION = 'rollsave-v1';
+const VERSION = 'rollsave-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const OFFLINE_URL = '/offline';

@@ -22,12 +22,12 @@ function MiniStat({
   tone: TileTone;
 }) {
   return (
-    <div className={cn('rounded-2xl px-3.5 py-3', TILE_TONES[tone])}>
-      <p className="flex items-center gap-1.5 text-[11.5px] font-semibold opacity-85">
-        <Icon className="size-3.5 shrink-0" aria-hidden />
+    <div className={cn('rounded-[20px] px-3 py-3 sm:px-3.5', TILE_TONES[tone])}>
+      <p className="flex items-center gap-1.5 text-[11.5px] font-bold">
+        <Icon className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden />
         {label}
       </p>
-      <p className="mt-1.5 truncate text-lg font-extrabold leading-none tracking-tight">{value}</p>
+      <p className="mt-1.5 truncate text-[17px] font-extrabold leading-none tracking-tight">{value}</p>
     </div>
   );
 }
@@ -48,10 +48,11 @@ export function TotalsCard({
         icon={PiggyBank}
         title="Total saved"
         description={`Since ${formatDateMedium(startDate)}`}
+        tone="primary"
         action={
           <Link
             href="/statistics"
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             Stats
             <ArrowUpRight className="size-3.5" aria-hidden />
@@ -64,7 +65,7 @@ export function TotalsCard({
           <AnimatedNumber
             value={stats.totalMinor}
             format={(value) => formatBDT(Math.round(value))}
-            className="block text-[38px] font-extrabold leading-none tracking-tight text-ink sm:text-[46px]"
+            className="block text-[40px] font-extrabold leading-none tracking-[-0.035em] text-ink sm:text-[48px]"
           />
           <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
             {stats.completedDays === 0
@@ -82,8 +83,18 @@ export function TotalsCard({
           value={`${stats.currentStreak} ${stats.currentStreak === 1 ? 'day' : 'days'}`}
           tone="warning"
         />
-        <MiniStat icon={Trophy} label="Best" value={`${stats.bestStreak} days`} tone="primary" />
-        <MiniStat icon={CircleCheck} label="Saved" value={`${stats.completedDays} days`} tone="accent" />
+        <MiniStat
+          icon={Trophy}
+          label="Best"
+          value={`${stats.bestStreak} ${stats.bestStreak === 1 ? 'day' : 'days'}`}
+          tone="primary"
+        />
+        <MiniStat
+          icon={CircleCheck}
+          label="Saved"
+          value={`${stats.completedDays} ${stats.completedDays === 1 ? 'day' : 'days'}`}
+          tone="accent"
+        />
       </div>
     </Card>
   );

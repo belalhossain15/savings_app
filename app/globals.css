@@ -11,65 +11,87 @@
 :root {
   color-scheme: light;
 
-  /* Playful lavender + candy palette */
-  --bg: #f4f0ff;
+  /* Warm cream paper + near-black ink + electric lime */
+  --bg: #f5f2ea;
   --surface: #ffffff;
-  --surface-2: #f0ebff;
-  --surface-3: #e2d9ff;
+  --surface-2: #f0ede3;
+  --surface-3: #e3dfd0;
 
-  --ink: #1c1638;
-  --ink-soft: #4b4468;
-  --muted: #7a7398;
+  --ink: #131811;
+  --ink-soft: #3f4639;
+  --muted: #747b6c;
 
-  --primary: #5f3ff0;
-  --primary-strong: #4c2dd8;
-  --primary-soft: #ebe5ff;
-  --on-primary: #ffffff;
+  --primary: #c9f24d;
+  --primary-strong: #b2e02f;
+  --primary-soft: #edf9c9;
+  --primary-ink: #3f5c00;
+  --on-primary: #131811;
 
-  --accent: #2bc986;
-  --accent-strong: #0a7a4f;
-  --accent-soft: #d9f7e8;
-  --on-accent: #05291b;
+  --accent: #27b36a;
+  --accent-strong: #0c7a46;
+  --accent-soft: #dff5e8;
+  --on-accent: #042114;
 
-  --warning: #f5a524;
-  --warning-strong: #9a5b00;
-  --warning-soft: #fff1d6;
+  --warning: #ff9f43;
+  --warning-strong: #9a4c00;
+  --warning-soft: #ffefdb;
 
-  --danger: #ef4b55;
-  --danger-strong: #c42b36;
-  --danger-soft: #ffe3e5;
+  --danger: #f0565e;
+  --danger-strong: #b32630;
+  --danger-soft: #ffe4e5;
   --on-danger: #ffffff;
 
-  --border: #e6dffb;
-  --border-strong: #d2c6f5;
-  --ring: #5f3ff0;
+  --border: #e9e5d9;
+  --border-strong: #d6d0c0;
+  --ring: #131811;
 
-  /* 3D edges: the solid "side" under chunky buttons and cards */
-  --edge-primary: #4023bf;
-  --edge-accent: #0f8f5c;
-  --edge-secondary: #d2c6f5;
-  --edge-soft: #cdbffb;
+  /* The near-black card surface (hero card, bottom nav, dark pills) */
+  --ink-card: #141a12;
+  --on-ink-card: #ffffff;
+
+  /* Saturated decorative icon tiles */
+  --tile-lime: #c9f24d;
+  --tile-blue: #8fb8ff;
+  --tile-orange: #ffb45c;
+  --tile-purple: #bfa8ff;
+  --tile-rose: #ff9aa2;
+  --on-tile: #131811;
+
+  /* Data viz */
+  --chart-active: #131811;
+  --chart-muted: #e3dfd0;
+  --chart-line: #131811;
+  --bar-fill: #141a12;
+  --heat-1: #e2f3b3;
+  --heat-2: #c9f24d;
+  --heat-3: #141a12;
+
+  /* 3D edges: the solid "side" under chunky buttons and presses */
+  --edge-primary: #93bb22;
+  --edge-accent: #148a52;
+  --edge-secondary: #cfc9b8;
+  --edge-soft: #cfe39a;
   --edge-danger: #b8242e;
-  --edge-ink: #0d0924;
-  --edge-card: #ddd3fa;
+  --edge-ink: #070a06;
+  --edge-card: #e3dfd2;
 
-  --elevation-card: 0 4px 0 0 var(--edge-card);
-  --elevation-float: 0 26px 56px -20px rgba(50, 30, 120, 0.35), 0 4px 0 0 var(--edge-card);
-  --elevation-pop: 0 12px 28px -12px rgba(50, 30, 120, 0.3);
+  --elevation-card: 0 16px 36px -26px rgba(24, 30, 18, 0.38), 0 1px 2px rgba(24, 30, 18, 0.05);
+  --elevation-float: 0 28px 60px -24px rgba(24, 30, 18, 0.34), 0 1px 2px rgba(24, 30, 18, 0.06);
+  --elevation-pop: 0 14px 30px -12px rgba(24, 30, 18, 0.25);
   --elevation-button: none;
 
-  --blob-a: rgba(150, 120, 255, 0.4);
-  --blob-b: rgba(255, 180, 130, 0.36);
-  --blob-c: rgba(110, 230, 180, 0.3);
-  --dot: rgba(95, 63, 240, 0.12);
+  --blob-a: rgba(201, 242, 77, 0.42);
+  --blob-b: rgba(255, 196, 120, 0.24);
+  --blob-c: rgba(143, 184, 255, 0.2);
+  --dot: rgba(19, 24, 17, 0.055);
 
   --dice-face-hi: #ffffff;
-  --dice-face: #fafafa;
-  --dice-face-lo: #e9e9ee;
-  --dice-pip: #202024;
+  --dice-face: #fbfbf7;
+  --dice-face-lo: #e9e9e1;
+  --dice-pip: #1b211a;
 
-  --bar-muted: #dcd5f5;
-  --pie-track: #e9e2ff;
+  --bar-muted: #e3dfd0;
+  --pie-track: #ece8dc;
 
   --coin-hi: #ffe27a;
   --coin: #ffc53d;
@@ -81,59 +103,78 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Deep indigo night + neon candy accents */
-  --bg: #120f24;
-  --surface: #1d1838;
-  --surface-2: #282150;
-  --surface-3: #352c66;
+  /* Forest night + same electric lime */
+  --bg: #0f120d;
+  --surface: #191e16;
+  --surface-2: #232a1f;
+  --surface-3: #2f3828;
 
-  --ink: #f6f3ff;
-  --ink-soft: #d0c9ee;
-  --muted: #9a92c0;
+  --ink: #f6f7f0;
+  --ink-soft: #c9cec0;
+  --muted: #919a89;
 
-  --primary: #a48cff;
-  --primary-strong: #bfaeff;
-  --primary-soft: #2e2559;
-  --on-primary: #150e33;
+  --primary: #c9f24d;
+  --primary-strong: #d9fb6a;
+  --primary-soft: #2a3414;
+  --primary-ink: #d7f56a;
+  --on-primary: #131811;
 
   --accent: #4fe0a3;
   --accent-strong: #86efc0;
-  --accent-soft: #123528;
+  --accent-soft: #11352a;
   --on-accent: #04231a;
 
-  --warning: #ffc14d;
-  --warning-strong: #ffd27a;
-  --warning-soft: #3a2c12;
+  --warning: #ffb45c;
+  --warning-strong: #ffd08f;
+  --warning-soft: #3b2a12;
 
   --danger: #ff7b82;
   --danger-strong: #ffa3a8;
   --danger-soft: #3d1a20;
   --on-danger: #2a070b;
 
-  --border: #2f2858;
-  --border-strong: #413878;
-  --ring: #a48cff;
+  --border: #2a3124;
+  --border-strong: #3a4332;
+  --ring: #c9f24d;
 
-  --edge-primary: #6f58c9;
+  --ink-card: #070a06;
+  --on-ink-card: #ffffff;
+
+  --tile-lime: #c9f24d;
+  --tile-blue: #8fb8ff;
+  --tile-orange: #ffb45c;
+  --tile-purple: #bfa8ff;
+  --tile-rose: #ff9aa2;
+  --on-tile: #131811;
+
+  --chart-active: #c9f24d;
+  --chart-muted: #2f3828;
+  --chart-line: #c9f24d;
+  --bar-fill: #c9f24d;
+  --heat-1: #2b3413;
+  --heat-2: #86ab26;
+  --heat-3: #c9f24d;
+
+  --edge-primary: #7a9a1f;
   --edge-accent: #1f9c6e;
-  --edge-secondary: #120e28;
-  --edge-soft: #1c1640;
+  --edge-secondary: #12160f;
+  --edge-soft: #3d4d18;
   --edge-danger: #b33a42;
-  --edge-ink: #a79dd6;
-  --edge-card: #0b0818;
+  --edge-ink: #0a0c08;
+  --edge-card: #070a06;
 
-  --elevation-card: 0 4px 0 0 var(--edge-card);
-  --elevation-float: 0 28px 60px -18px rgba(0, 0, 0, 0.75), 0 4px 0 0 var(--edge-card);
-  --elevation-pop: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  --elevation-card: 0 18px 40px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --elevation-float: 0 28px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --elevation-pop: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
   --elevation-button: none;
 
-  --blob-a: rgba(120, 90, 255, 0.32);
-  --blob-b: rgba(255, 140, 90, 0.2);
-  --blob-c: rgba(50, 200, 150, 0.18);
-  --dot: rgba(180, 160, 255, 0.12);
+  --blob-a: rgba(170, 210, 60, 0.11);
+  --blob-b: rgba(255, 170, 90, 0.06);
+  --blob-c: rgba(90, 140, 255, 0.07);
+  --dot: rgba(220, 240, 180, 0.045);
 
-  --bar-muted: #3a3168;
-  --pie-track: #2a2352;
+  --bar-muted: #2f3828;
+  --pie-track: #262e20;
 
   --dice-face-hi: #fbfbfc;
   --dice-face: #eeeef1;
@@ -160,6 +201,7 @@
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
   --color-on-primary: var(--on-primary);
 
   --color-accent: var(--accent);
@@ -179,7 +221,19 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink-card: var(--ink-card);
+  --color-on-ink-card: var(--on-ink-card);
+
+  --color-tile-lime: var(--tile-lime);
+  --color-tile-blue: var(--tile-blue);
+  --color-tile-orange: var(--tile-orange);
+  --color-tile-purple: var(--tile-purple);
+  --color-tile-rose: var(--tile-rose);
+  --color-on-tile: var(--on-tile);
+
+  --color-bar-fill: var(--bar-fill);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-card: var(--elevation-card);
   --shadow-float: var(--elevation-float);
@@ -265,7 +319,7 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   App background (soft candy glow + dot grid)
+   App background (warm cream paper with faint lime + warm glows)
    ───────────────────────────────────────────────────────────────────────────── */
 
 .app-bg {
@@ -275,19 +329,19 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(52% 42% at 8% 4%, var(--blob-a), transparent 70%),
-    radial-gradient(48% 40% at 96% 12%, var(--blob-b), transparent 70%),
-    radial-gradient(60% 46% at 50% 104%, var(--blob-c), transparent 72%),
+    radial-gradient(46% 34% at 98% 0%, var(--blob-a), transparent 72%),
+    radial-gradient(40% 32% at 0% 26%, var(--blob-b), transparent 74%),
+    radial-gradient(54% 40% at 50% 106%, var(--blob-c), transparent 72%),
     var(--bg);
 }
 
 .app-bg__dots {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 68%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 68%);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 55%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 55%);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -629,21 +683,23 @@ dialog.modal--center[open] .modal-panel {
   --btn-edge: var(--edge-ink);
 }
 
-/* Raised tiles with a solid bottom lip. */
+/* Soft floating tiles: diffuse ambient shadow, hairline border from the Card component. */
 .card-3d {
   box-shadow: var(--elevation-card);
 }
 
-/* The dice hero: a soft spotlight glow behind the die. */
+/* The dice hero: the signature near-black card with a lime spotlight behind the die. */
 .dice-hero {
   position: relative;
   overflow: hidden;
-  border-radius: 32px;
-  border: 1px solid var(--border);
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #ffffff;
   background:
-    radial-gradient(80% 62% at 50% 0%, var(--primary-soft), transparent 72%),
-    var(--surface);
-  box-shadow: var(--elevation-card);
+    radial-gradient(62% 56% at 76% 22%, rgba(201, 242, 77, 0.2), transparent 70%),
+    radial-gradient(50% 46% at 8% 100%, rgba(143, 184, 255, 0.12), transparent 72%),
+    var(--ink-card);
+  box-shadow: 0 26px 52px -28px rgba(8, 12, 6, 0.6);
 }
 
 /* ── 3D coin ─────────────────────────────────────────────────────────────── */
@@ -661,7 +717,7 @@ dialog.modal--center[open] .modal-panel {
 }
 
 .coin3d:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 45%, transparent);
 }
 
 .coin3d__inner {

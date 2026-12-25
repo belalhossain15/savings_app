@@ -17,37 +17,37 @@ function iconSvg({ rounded = true, maskable = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="70" y1="40" x2="450" y2="480" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#9A7BFF"/>
-      <stop offset="0.5" stop-color="#6A48F5"/>
-      <stop offset="1" stop-color="#4726C9"/>
+      <stop stop-color="#E2FF85"/>
+      <stop offset="0.5" stop-color="#C9F24D"/>
+      <stop offset="1" stop-color="#A4D42D"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.28" cy="0.2" r="0.7">
-      <stop stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop stop-color="#FFFFFF" stop-opacity="0.42"/>
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#FFFFFF"/>
-      <stop offset="0.55" stop-color="#F7F3FF"/>
-      <stop offset="1" stop-color="#DDD0FF"/>
+      <stop offset="0.55" stop-color="#FBFCF4"/>
+      <stop offset="1" stop-color="#E6EAD2"/>
     </linearGradient>
     <radialGradient id="pip" cx="0.36" cy="0.3" r="0.8">
-      <stop stop-color="#6E56C8"/>
-      <stop offset="0.55" stop-color="#3B2A86"/>
-      <stop offset="1" stop-color="#1E1545"/>
+      <stop stop-color="#3D4A36"/>
+      <stop offset="0.55" stop-color="#1B2218"/>
+      <stop offset="1" stop-color="#0A0E08"/>
     </radialGradient>
     <radialGradient id="pipGreen" cx="0.36" cy="0.3" r="0.8">
-      <stop stop-color="#6FF0BC"/>
-      <stop offset="0.6" stop-color="#12A36C"/>
-      <stop offset="1" stop-color="#07603E"/>
+      <stop stop-color="#F2FFB8"/>
+      <stop offset="0.6" stop-color="#9CCB22"/>
+      <stop offset="1" stop-color="#557A08"/>
     </radialGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#1B0B5E" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#263A06" flood-opacity="0.42"/>
     </filter>
   </defs>
   <rect x="0" y="0" width="512" height="512" rx="${bgRadius}" fill="url(#bg)"/>
   <rect x="0" y="0" width="512" height="512" rx="${bgRadius}" fill="url(#glow)"/>
-  <circle cx="404" cy="96" r="150" fill="#FFD9A8" opacity="0.22"/>
-  <circle cx="86" cy="440" r="130" fill="#7CF2C0" opacity="0.16"/>
+  <circle cx="404" cy="96" r="150" fill="#FFB45C" opacity="0.32"/>
+  <circle cx="86" cy="440" r="130" fill="#8FB8FF" opacity="0.28"/>
   <g transform="translate(256 256) scale(${scale}) rotate(-11) translate(-256 -256)">
     <rect x="116" y="116" width="280" height="280" rx="76" fill="url(#die)" filter="url(#shadow)"/>
     <rect x="128" y="128" width="256" height="256" rx="66" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="6"/>

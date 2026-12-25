@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Bar,
@@ -64,7 +64,7 @@ export function WeeklyBarChart({ data, averageMinor }: { data: WeeklyPoint[]; av
           ) : null}
           <Bar dataKey="totalMinor" radius={[8, 8, 4, 4]} maxBarSize={34}>
             {data.map((point) => (
-              <Cell key={point.weekStart} fill={point.isCurrent ? 'var(--primary)' : 'var(--bar-muted)'} />
+              <Cell key={point.weekStart} fill={point.isCurrent ? 'var(--chart-active)' : 'var(--chart-muted)'} />
             ))}
           </Bar>
         </BarChart>

@@ -6,61 +6,58 @@
 
 **Roll the dice once a day. Save whatever it lands on.**
 
-A playful, open-source gamified savings PWA built with Next.js, a three.js WebGL die, Tailwind CSS and Supabase (in progress).
+A playful, open-source gamified savings PWA built with Next.js, a three.js WebGL die, Tailwind CSS and a local-first browser store. No account, no server, no cloud — everything stays on your device.
 
-[Features](#features) · [Quick start](#quick-start) · [Environment variables](#environment-variables) · [Deploy to Vercel](#deploy-to-vercel) · [Roadmap](#roadmap)
+[Features](#features) · [Quick start](#quick-start) · [Environment variables](#environment-variables) · [Deploy to Vercel](#deploy-to-vercel) · [Project structure](#project-structure)
 
 </div>
 
 ---
 
-> **Status: Phase 2 preview (UI/UX complete).** The app currently runs in **demo mode**: accounts, rolls and settings live in your browser's local storage, and there is no server yet. Real authentication, cloud sync and Web Push reminders are planned for Phases 3–5. See the [Roadmap](#roadmap) and [Current limits](#current-limits--honest-status).
+> **Status: v1.0.0 — local-only release.** RollSave is a single-person app that saves your profile, rolls, savings and settings in this browser's `localStorage`. There is no sign-in, no sync and no server to run. Use the JSON backup in **Settings → Your data** to move your savings to another device or browser.
 
 ## What is RollSave?
 
 RollSave turns saving money into a tiny daily game:
 
-1. **Roll once per calendar day.** One roll, no rerolls — refresh or switch devices and today's result stays the same.
+1. **Roll once per calendar day.** One roll, no rerolls — refreshing, closing the tab or reopening the app keeps today's result locked.
 2. **Dice × multiplier = today's target.** The default multiplier is ৳10 (configurable in Settings).
-3. **Save it, then confirm it.** A roll stays *pending* until you press **I've Saved It**. Pending rolls never count toward totals or streaks.
-4. **Everything is auditable.** Confirmed savings can be edited or deleted, and every change is recorded in an append-only audit trail. Late confirmation of a past pending roll is allowed and counts for its original date.
+3. **Save it, then confirm it.** A roll stays *pending* until you press **I've Saved It**. Pending and unconfirmed rolls never count toward totals or streaks.
+4. **Everything is auditable.** Confirmed savings can be corrected only by editing or deleting them, and every change is appended to an audit trail. Late confirmation of an older pending roll is allowed and counts for its original date.
 5. **Your timezone defines "today"** (defaults to `Asia/Dhaka`).
 
-The interface is an app, not a website: `/` launches straight into the dashboard (or sign-in), and the installed PWA runs standalone with a mobile bottom nav and a desktop sidebar.
+The interface is an app, not a website: `/` opens the dashboard directly, and the installed PWA runs standalone with a mobile bottom nav and a desktop sidebar.
 
 ## Features
 
-### Available now (Phase 2)
-
 - **Realistic 3D dice** — a WebGL die (three.js) with rounded bevels, studio lighting, a physical throw, bounce and landing, plus a CSS-3D fallback when WebGL is unavailable. Gentle throw under `prefers-reduced-motion`.
-- **Dashboard** — greeting and streak pill, the dice hero with the roll → confirm flow, total saved with a 3D flip coin, this month's progress, and the last 7 days at a glance.
+- **Playful dashboard** — greeting and streak pill, a dark dice hero with the roll → confirm flow, total saved with a tappable 3D flip coin, this month's progress, and the last 7 days at a glance.
 - **History** — search, month and status filters, every roll and confirmed saving, late confirm, edit, delete and audit trail.
 - **Statistics** — key metrics, daily / weekly / monthly charts, and a consistency heatmap.
 - **Calendar** — month view with per-day status, month summary, and a day-detail sheet for confirming, editing, deleting or viewing audit history.
-- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences, account, data tools (reset demo, export CSV / JSON, import backup, clear local data) and an About section with app install controls.
+- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences, local profile (display name only), data tools (export CSV / JSON, validated import, clear all local data) and an About section with app install controls.
 - **PWA** — web manifest, icons, standalone display, service worker app-shell caching, an `/offline` page and install prompts (Chromium install button plus iOS / browser instructions).
-- **Playful 3D design system** — light and dark lavender-candy themes, chunky pressable buttons, raised cards, CSS tokens, accessible dialogs, toasts, empty / loading / error states and reduced-motion support.
-- **Demo auth** — sign in, register, forgot / reset password screens backed by a local demo session (`Try demo` → `demo@rollsave.app` / `rollsave-demo`, seeded with months of sample history).
-- **Honest placeholders** — reminder delivery and other server-backed features are clearly labelled as coming in later phases and are never faked.
+- **Playful design system** — warm cream canvas, near-black cards, electric-lime accents, saturated icon tiles, chunky pressable buttons, light + dark tokens, accessible dialogs, toasts, empty / loading / error states and reduced-motion support.
+- **Honest by default** — no fake data, no fake notifications. Reminder schedules are saved locally, and the UI clearly says that notification delivery is not built yet.
 
 ### Current limits / honest status
 
-- Data is stored **only in this browser** while `NEXT_PUBLIC_DEMO_MODE=true`. Clearing site data (or *Clear local data* in Settings) removes it; there is no sync between devices yet.
-- Reminder schedules can be saved, but **no push notifications are sent** yet — delivery arrives in Phase 5 with Supabase Edge Functions and VAPID Web Push.
-- With `NEXT_PUBLIC_DEMO_MODE=false` and no Supabase project configured, the app shows its "backend not connected" notices instead of pretending to sync.
+- **Local to one browser.** Data lives in `localStorage` on this device only. Clearing site data (or **Clear all data** in Settings) removes it permanently; nothing syncs between browsers or phones. Back up with **Export JSON** and restore with **Import JSON**.
+- **No push notifications yet.** Your reminder schedule can be saved, but nothing is delivered to your phone or computer; the Notifications section says so plainly.
+- **Single user.** There is no sign-in, no password reset and no multi-profile switching.
 
 ## Tech stack
 
 | Layer | Choice |
 | --- | --- |
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack) + React 19 + TypeScript 5.9 |
-| Styling | Tailwind CSS v4 (CSS-first tokens in `app/globals.css`), Inter via `next/font` |
+| Styling | Tailwind CSS v4 (CSS-first tokens in `app/globals.css`), Plus Jakarta Sans via `next/font` |
 | 3D & motion | [three.js](https://threejs.org) (lazy-loaded WebGL die), CSS 3D coin & dice, Framer Motion |
 | Charts | Recharts |
 | State | Zustand |
 | Validation | Zod |
 | Icons | Lucide |
-| Backend (Phase 3+) | [Supabase](https://supabase.com) (Postgres + Row Level Security, Auth, Edge Functions) |
+| Storage | Browser `localStorage` (schema-versioned, validated on load) |
 | Hosting | [Vercel](https://vercel.com) (recommended) |
 
 ## Quick start
@@ -71,40 +68,18 @@ The interface is an app, not a website: `/` launches straight into the dashboard
 git clone https://github.com/belalhossain15/savings_app.git
 cd savings_app
 npm install
-```
-
-Create `.env.local` from the example:
-
-```bash
-cp .env.example .env.local
-```
-
-For the Phase 2 preview, enable demo mode in `.env.local`:
-
-```dotenv
-NEXT_PUBLIC_DEMO_MODE=true
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-Start the dev server:
-
-```bash
 npm run dev
 ```
 
-Open <http://localhost:3000> and press **Try demo** on the sign-in screen (or use `demo@rollsave.app` / `rollsave-demo`). Service worker caching and the install prompt only activate in a production build (`npm run build && npm run start`).
+Open <http://localhost:3000> — that's it. No accounts, no environment variables, no database. Service worker caching and the install prompt only activate in a production build (`npm run build && npm run start`).
 
 ## Environment variables
 
-Everything prefixed with `NEXT_PUBLIC_` is inlined into the browser bundle and is **public**. Never place service-role keys or VAPID private keys in these variables.
+Nothing is required. Every variable is optional and `NEXT_PUBLIC_*` values are inlined into the browser bundle (so they are public).
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_DEMO_MODE` | Yes | `true` runs the app against the in-browser demo repo (sample data only). Must be `false` for real use. |
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Public URL of the deployment (for example `https://savings-app.vercel.app`). Used for metadata and auth redirect links. |
-| `NEXT_PUBLIC_SUPABASE_URL` | Phase 3+ | Supabase project URL. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Phase 3+ | Supabase anon / publishable key. |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Phase 5+ | Public half of the Web Push VAPID key pair. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Public URL of the deployment (for example `https://savings-app.vercel.app`). Used for absolute metadata links. Defaults to `http://localhost:3000`. |
 
 ## Scripts
 
@@ -121,23 +96,23 @@ Everything prefixed with `NEXT_PUBLIC_` is inlined into the browser bundle and i
 
 ```text
 app/
-  (app)/              Authenticated app screens: dashboard, history, statistics, calendar, settings
-  login/ register/    Auth screens (forgot-password, reset-password, auth/callback)
-  layout.tsx          Inter font, metadata, viewport, theme boot script
+  page.tsx            Launch screen → redirects straight to /dashboard
+  (app)/              App screens: dashboard, history, statistics, calendar, settings
+  layout.tsx          Plus Jakarta Sans, metadata, viewport, theme boot script
   manifest.ts         Web app manifest (standalone, shortcuts, icons)
   globals.css         Design tokens (light + dark), 3D surfaces, dice and coin styles
   offline/            Offline fallback page
 components/
   dashboard/          Dice hero, totals, monthly progress, last 7 days, greeting
   dice/               WebGL die (Dice3D, die-scene.ts), CSS fallback, DiceGlyph
-  history/ statistics/ calendar/ settings/ auth/ navigation/ pwa/
+  history/ statistics/ calendar/ settings/ navigation/ pwa/
   ui/                 Primitives: Button, Card, Modal, Input, Switch, Toaster, Coin3D, Logo, …
 lib/
+  local/              LocalRepository — the single localStorage-backed data store
   savings/            Pure domain logic: engine, dice, dates, currency, repository contract
-  demo/               In-browser demo repository and seeded fixtures
-  auth/ data/ sound/  Demo auth, CSV/JSON export & import, Web Audio sound synth
-  config.ts theme.ts  App constants, env flags, theme tokens
-stores/               Zustand stores (auth, savings, UI, PWA)
+  data/ sound/        CSV/JSON export, validated import, Web Audio sound synth
+  config.ts theme.ts  App constants, storage keys, theme tokens
+stores/               Zustand stores (savings, UI, PWA)
 public/
   sw.js               Service worker (app-shell caching + /offline fallback)
   icons/              PWA icons (192, 512, maskable, apple-touch)
@@ -151,10 +126,11 @@ RollSave is a standard Next.js app and deploys to Vercel with zero configuration
 1. Push this repository to GitHub (already at <https://github.com/belalhossain15/savings_app>).
 2. In Vercel: **Add New… → Project → Import** the `savings_app` repository.
 3. Framework preset: **Next.js** (auto-detected). Build command `next build`, output handled automatically.
-4. Add environment variables for **Production** (and optionally Preview):
-   - `NEXT_PUBLIC_DEMO_MODE=true` — for the demo preview (later `false` with Supabase keys);
+4. Optionally add one environment variable for **Production**:
    - `NEXT_PUBLIC_SITE_URL=https://<your-production-domain>` — update after the first deploy gives you the final URL, then redeploy.
 5. Click **Deploy**. Every push to `main` then ships automatically.
+
+No database, API keys or secrets are needed.
 
 Or use the button:
 
@@ -162,17 +138,12 @@ Or use the button:
 
 Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 
-## Roadmap
+## Data & privacy
 
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 1 | Rules, domain engine, data model, architecture decisions | ✅ Done |
-| 2 | UI/UX: app shell, 3D dice, playful 3D theme, screens, PWA & offline shell | ✅ Done |
-| 3 | Supabase backend: schema, RLS, roll/confirm RPCs, real auth | ⏳ Next |
-| 4 | Cloud sync, conflict resolution, offline queue, import/export | Planned |
-| 5 | Real Web Push reminders: Edge Functions, VAPID, schedules | Planned |
-| 6 | Automated tests (engine + RLS) and CI hardening | Planned |
-| 7 | Docs, open-source polish, Android (TWA) packaging | Planned |
+- Your display name, rolls, savings, audit log and settings are stored under the `rollsave.data.v1` key in this browser's `localStorage`. Theme and sound preferences use `rollsave.theme` and `rollsave.sound`.
+- Nothing is sent to a server. The app works fully offline once loaded.
+- **Export JSON** creates a complete backup; **Import JSON** validates the file before merging and never overwrites existing records.
+- **Clear all data** wipes the local store and starts fresh with an empty profile.
 
 ## Contributing
 

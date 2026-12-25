@@ -10,9 +10,9 @@ function cellClass(day: HeatDay, maxMinor: number): string {
   if (day.state === 'pending') return 'bg-warning-soft ring-1 ring-inset ring-warning/60';
   if (day.state === 'none') return 'bg-surface-2';
   const ratio = maxMinor > 0 ? day.totalMinor / maxMinor : 0;
-  if (ratio <= 0.34) return 'bg-primary/25';
-  if (ratio <= 0.67) return 'bg-primary/55';
-  return 'bg-primary';
+  if (ratio <= 0.34) return 'bg-[var(--heat-1)]';
+  if (ratio <= 0.67) return 'bg-[var(--heat-2)]';
+  return 'bg-[var(--heat-3)]';
 }
 
 function dayDescription(day: HeatDay): string {
@@ -76,7 +76,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
                     className={cn(
                       'size-4 rounded-[5px]',
                       cellClass(day, maxMinor),
-                      day.isToday && 'outline outline-2 outline-offset-1 outline-primary',
+                      day.isToday && 'outline outline-2 outline-offset-1 outline-[var(--ring)]',
                     )}
                   />
                 ))}
@@ -90,9 +90,9 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
         <span className="inline-flex items-center gap-1.5">
           Less
           <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-primary/25" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-primary/55" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-primary" aria-hidden />
+          <span className="size-3 rounded-[4px] bg-[var(--heat-1)]" aria-hidden />
+          <span className="size-3 rounded-[4px] bg-[var(--heat-2)]" aria-hidden />
+          <span className="size-3 rounded-[4px] bg-[var(--heat-3)]" aria-hidden />
           More
         </span>
         <span className="inline-flex items-center gap-1.5">

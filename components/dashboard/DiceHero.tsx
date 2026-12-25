@@ -130,7 +130,7 @@ export function DiceHero({
                   ? `Dice showing ${view.roll.diceResult}. Today’s roll is locked in.`
                   : 'Roll today’s dice'
             }
-            className="cursor-pointer rounded-[36px] outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:cursor-wait"
+            className="cursor-pointer rounded-[36px] outline-none focus-visible:ring-4 focus-visible:ring-primary/45 disabled:cursor-wait"
           >
             <Dice3D
               value={view.roll?.diceResult ?? null}
@@ -140,21 +140,21 @@ export function DiceHero({
               label={undefined}
             />
           </motion.button>
-          <p className="mt-0.5 text-[13px] font-semibold text-muted">{diceCaption}</p>
+          <p className="mt-0.5 text-[13px] font-bold text-white/60">{diceCaption}</p>
         </div>
 
         {/* Copy + actions */}
         <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <h2
             id="dice-hero-heading"
-            className="max-w-md text-balance text-[26px] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[34px]"
+            className="max-w-md text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[38px]"
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-muted sm:text-[15px]">{body}</p>
+          <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
 
           {atRisk ? (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-warning-soft px-3.5 py-2 text-[13px] font-semibold text-warning-strong">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-[13px] font-bold text-[#ffd9a6]">
               <TriangleAlert className="size-4 shrink-0" aria-hidden />
               You missed yesterday — save today to start a fresh streak.
             </p>
@@ -168,7 +168,6 @@ export function DiceHero({
             ) : pending && view.roll ? (
               <>
                 <Button
-                  variant="accent"
                   size="lg"
                   className="w-full sm:w-auto"
                   onClick={() => void handleConfirm()}
@@ -177,20 +176,24 @@ export function DiceHero({
                   {confirming ? null : <Check className="size-5" strokeWidth={3} aria-hidden />}
                   {confirming ? 'Saving…' : 'I’ve Saved It'}
                 </Button>
-                <span className="text-xs leading-relaxed text-muted">
+                <span className="text-xs leading-relaxed text-white/55">
                   Confirm only after you’ve set the money aside.
                 </span>
               </>
             ) : completed ? (
               <>
                 <Link href="/history" className="w-full sm:w-auto">
-                  <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Button
+                    variant="ghost"
+                    size="lg"
+                    className="w-full bg-white/10 font-bold text-white hover:bg-white/15 hover:text-white sm:w-auto"
+                  >
                     <CircleCheck className="size-[18px]" aria-hidden />
                     View in history
                     <ArrowRight className="size-4" aria-hidden />
                   </Button>
                 </Link>
-                <span className="text-xs leading-relaxed text-muted">A fresh roll unlocks tomorrow.</span>
+                <span className="text-xs leading-relaxed text-white/55">A fresh roll unlocks tomorrow.</span>
               </>
             ) : (
               <>
@@ -198,7 +201,7 @@ export function DiceHero({
                   <Dices className="size-5" aria-hidden />
                   Roll the dice
                 </Button>
-                <span className="text-xs leading-relaxed text-muted">One roll per day · no rerolls</span>
+                <span className="text-xs leading-relaxed text-white/55">One roll per day · no rerolls</span>
               </>
             )}
           </div>

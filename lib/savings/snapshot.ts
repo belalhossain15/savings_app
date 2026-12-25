@@ -12,7 +12,7 @@ export function transactionSnapshot(roll: DailyRoll, txn: SavingsTransaction): T
   };
 }
 
-/** Next numeric audit id for stores that do not have a database sequence (demo repo, imports). */
+/** Next numeric audit id for the local store (audit ids are opaque strings in backups). */
 export function nextAuditLogId(logs: Array<{ id: string }>): string {
   let max = 0;
   for (const log of logs) {

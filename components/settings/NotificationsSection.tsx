@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState, type FormEvent } from 'react';
-import { Bell, BellRing, Info, Smartphone } from 'lucide-react';
+import { Bell, Info, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Input';
@@ -33,8 +33,8 @@ function sameDays(a: number[], b: number[]): boolean {
 }
 
 /**
- * Reminder schedule preferences. The schedule is really saved to the profile;
- * actual push delivery is honestly marked as arriving in Phase 5.
+ * Reminder schedule preferences. The schedule is really saved with the profile;
+ * actual notification delivery is not built yet and is labelled honestly.
  */
 export function NotificationsSection() {
   const settings = useSavingsStore((state) => state.settings)!;
@@ -147,31 +147,25 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       id="notifications"
       icon={Bell}
       title="Notifications"
-      description="Choose when RollSave should nudge you. Your schedule is saved to your account right away."
+      description="Choose when RollSave should nudge you. Your schedule is saved in this browser with the rest of your settings."
       tone="warning"
     >
-      {/* Honest status of real push delivery */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
-            <Smartphone className="size-5" aria-hidden />
-          </span>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-medium text-ink">Push notifications on this device</p>
-              <Badge tone="outline">Phase 5</Badge>
-            </div>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              Real Web Push (service worker + VAPID keys + a scheduled Edge Function) is connected in Phase 5. This
-              preview never sends fake notifications — your schedule below is stored and will drive real reminders once
-              push is live.
-            </p>
+      {/* Honest status of reminder delivery */}
+      <div className="flex items-start gap-3 rounded-2xl bg-surface-2 p-4">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-warning-soft text-warning-strong">
+          <Smartphone className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm font-medium text-ink">Reminders on this device</p>
+            <Badge tone="warning">Not sending yet</Badge>
           </div>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted">
+            This version saves your reminder schedule but doesn’t deliver notifications to your phone or computer yet,
+            and it never pretends to. Your saved schedule stays with your data and is ready for real notifications once
+            delivery is added.
+          </p>
         </div>
-        <Button variant="secondary" size="sm" disabled title="Device push notifications arrive in Phase 5" className="shrink-0">
-          <BellRing className="size-4" aria-hidden />
-          Enable on this device
-        </Button>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>

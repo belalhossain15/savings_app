@@ -54,8 +54,7 @@ export interface ImportTarget {
 }
 
 /**
- * Merge validated import data into existing records (same semantics as the
- * server-side `import_savings_data` RPC implemented in Phase 3):
+ * Merge validated import data into existing local records:
  *
  *  - A roll is imported only if no roll exists for its date (and its id is new).
  *  - A transaction is imported only for a roll in the file that has no active

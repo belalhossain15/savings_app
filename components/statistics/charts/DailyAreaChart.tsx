@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   Area,
@@ -47,8 +47,8 @@ export function DailyAreaChart({ data }: { data: DailyPoint[] }) {
         <AreaChart data={data} margin={{ top: 10, right: 6, left: -14, bottom: 0 }}>
           <defs>
             <linearGradient id="rsDailyFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.2} />
-              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0} />
+              <stop offset="0%" stopColor="var(--chart-line)" stopOpacity={0.2} />
+              <stop offset="100%" stopColor="var(--chart-line)" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="4 4" />
@@ -74,11 +74,11 @@ export function DailyAreaChart({ data }: { data: DailyPoint[] }) {
           <Area
             type="monotone"
             dataKey="totalMinor"
-            stroke="var(--primary)"
+            stroke="var(--chart-line)"
             strokeWidth={2}
             fill="url(#rsDailyFill)"
             dot={false}
-            activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)', fill: 'var(--primary)' }}
+            activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)', fill: 'var(--chart-line)' }}
           />
         </AreaChart>
       </ResponsiveContainer>

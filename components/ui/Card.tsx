@@ -2,18 +2,19 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-/** The signature RollSave surface: soft radius, hairline border, raised 3D lip. */
+/** The signature RollSave surface: big soft radius, hairline border, diffuse ambient shadow. */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('card-3d rounded-[28px] border border-border bg-surface', className)} {...props} />;
 }
 
 export type TileTone = 'primary' | 'accent' | 'warning' | 'danger' | 'neutral';
 
+/** Saturated decorative tiles: lime, blue, orange, rose — with dark ink icons for contrast. */
 export const TILE_TONES: Record<TileTone, string> = {
-  primary: 'bg-primary-soft text-primary',
-  accent: 'bg-accent-soft text-accent-strong',
-  warning: 'bg-warning-soft text-warning-strong',
-  danger: 'bg-danger-soft text-danger-strong',
+  primary: 'bg-tile-lime text-on-tile',
+  accent: 'bg-tile-blue text-on-tile',
+  warning: 'bg-tile-orange text-on-tile',
+  danger: 'bg-tile-rose text-on-tile',
   neutral: 'bg-surface-2 text-ink-soft',
 };
 
@@ -29,8 +30,8 @@ export function IconTile({
   iconClassName?: string;
 }) {
   return (
-    <span className={cn('grid size-10 shrink-0 place-items-center rounded-2xl', TILE_TONES[tone], className)}>
-      <Icon className={cn('size-5', iconClassName)} aria-hidden />
+    <span className={cn('grid size-10 shrink-0 place-items-center rounded-[15px]', TILE_TONES[tone], className)}>
+      <Icon className={cn('size-5', iconClassName)} strokeWidth={2.4} aria-hidden />
     </span>
   );
 }
@@ -54,11 +55,11 @@ export function CardTitle({
   id?: string;
 }) {
   return (
-    <div className={cn('flex items-start justify-between gap-3', className)}>
-      <div className="flex min-w-0 items-start gap-3">
+    <div className={cn('flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5', className)}>
+      <div className="flex min-w-[190px] flex-1 items-start gap-3">
         {Icon ? <IconTile icon={Icon} tone={tone} /> : null}
         <div className="min-w-0">
-          <h2 id={id} className="text-[15px] font-semibold leading-6 tracking-tight text-ink">
+          <h2 id={id} className="text-base font-extrabold leading-6 tracking-tight text-ink">
             {title}
           </h2>
           {description ? <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{description}</p> : null}

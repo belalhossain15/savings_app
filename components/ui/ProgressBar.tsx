@@ -2,8 +2,9 @@ import { cn } from '@/lib/utils';
 
 export type ProgressTone = 'primary' | 'accent' | 'warning' | 'danger';
 
+/* Primary is the reference-style ink bar in light mode and lime in dark mode (see --bar-fill). */
 const TONES: Record<ProgressTone, string> = {
-  primary: 'bg-primary',
+  primary: 'bg-bar-fill',
   accent: 'bg-accent',
   warning: 'bg-warning',
   danger: 'bg-danger',
@@ -37,7 +38,7 @@ export function ProgressBar({
       aria-valuemax={100}
       aria-valuenow={Math.round(pct)}
       className={cn(
-        'w-full overflow-hidden rounded-full bg-surface-3 shadow-[inset_0_1px_2px_rgba(28,22,56,0.10)]',
+        'w-full overflow-hidden rounded-full bg-surface-3 shadow-[inset_0_1px_2px_rgba(19,24,17,0.08)]',
         size === 'sm' ? 'h-2' : size === 'lg' ? 'h-4' : 'h-3',
         trackClassName,
         className,

@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import type { AuthUser } from '@/lib/auth/types';
-import { DEMO_MODE } from '@/lib/config';
-import { DemoRepository, getDemoRepository } from '@/lib/demo/demo-repository';
+import { getLocalRepository } from '@/lib/local/local-repository';
 import type { ProfilePatch, SavingsRepository, SettingsPatch } from '@/lib/savings/repository';
 import type {
   AuditLog,
@@ -14,7 +12,6 @@ import type {
   UserSettings,
 } from '@/types/domain';
 import { getErrorMessage } from '@/lib/utils';
-import { useAuthStore } from './useAuthStore';
 
 type SavingsStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -27,8 +24,8 @@ interface SavingsState {
   transactions: SavingsTransaction[];
   auditLogs: AuditLog[];
 
-  hydrate: (user: AuthUser) => Promise<void>;
-  reset: () => void;
+  /** Load everything stored in this browser. Safe to call repeatedly. */
+  hydrate: () => Promise<void>;
   rollToday: () => Promise<DailyRoll>;
   confirmSaving: (rollId: string, options?: { amountMinor?: number }) => Promise<SavingsTransaction>;
   editTransaction: (transactionId: string, amountMinor: number, reason?: string) => Promise<SavingsTransaction>;
@@ -37,15 +34,12 @@ interface SavingsState {
   updateProfile: (patch: ProfilePatch) => Promise<Profile>;
   importData: (payload: unknown) => Promise<ImportSummary>;
   exportData: () => Promise<ExportPayload>;
-  /** Demo preview only: wipe this browser's demo data and reseed sample history. */
-  resetDemoData: () => Promise<void>;
-  /** Demo preview only: delete demo data for the current user without reseeding. */
-  clearDemoData: () => void;
+  /** Wipe every record on this device and start again with a fresh, empty profile. */
+  resetAllData: () => Promise<void>;
 }
 
 /* Module-level sync bookkeeping (not rendered, so kept outside the store). */
 let repository: SavingsRepository | null = null;
-let activeUser: AuthUser | null = null;
 let hydrateToken = 0;
 let stateVersion = 0;
 
@@ -59,11 +53,6 @@ function pickSnapshot(snapshot: SavingsSnapshot) {
   };
 }
 
-function resolveRepository(user: AuthUser): SavingsRepository {
-  if (DEMO_MODE) return getDemoRepository(user);
-  throw new Error('The cloud backend is connected in Phase 3. Set NEXT_PUBLIC_DEMO_MODE=true to preview the interface.');
-}
-
 function requireRepository(): SavingsRepository {
   if (!repository) throw new Error('Savings are not loaded yet. Please try again in a moment.');
   return repository;
@@ -72,8 +61,8 @@ function requireRepository(): SavingsRepository {
 export const useSavingsStore = create<SavingsState>((set, get) => {
   /**
    * After an optimistic update, quietly re-read the repository snapshot so
-   * derived server-side records (audit logs, canonical timestamps) are exact.
-   * Skipped if a newer mutation happened in the meantime.
+   * canonical timestamps and derived records (audit logs) are exact. Skipped
+   * if a newer mutation happened in the meantime.
    */
   async function revalidate(repo: SavingsRepository, version: number): Promise<void> {
     try {
@@ -81,7 +70,7 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
       if (repository !== repo || version !== stateVersion) return;
       set({ ...pickSnapshot(snapshot), status: 'ready', error: null });
     } catch {
-      // Keep the optimistic state. The real sync layer will surface issues (Phase 4).
+      // Keep the optimistic state; the next mutation or reload will surface storage issues.
     }
   }
 
@@ -94,16 +83,14 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
     transactions: [],
     auditLogs: [],
 
-    hydrate: async (user) => {
-      // Same user already loaded: nothing to do.
-      if (activeUser?.id === user.id && repository && get().status === 'ready') return;
+    hydrate: async () => {
+      if (repository && get().status === 'ready') return;
 
-      activeUser = user;
       const token = ++hydrateToken;
       set({ status: 'loading', error: null });
 
       try {
-        const repo = resolveRepository(user);
+        const repo = getLocalRepository();
         const snapshot = await repo.loadSnapshot();
         if (token !== hydrateToken) return;
         repository = repo;
@@ -114,22 +101,6 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
         repository = null;
         set({ status: 'error', error: getErrorMessage(error) });
       }
-    },
-
-    reset: () => {
-      hydrateToken += 1;
-      stateVersion += 1;
-      repository = null;
-      activeUser = null;
-      set({
-        status: 'idle',
-        error: null,
-        profile: null,
-        settings: null,
-        rolls: [],
-        transactions: [],
-        auditLogs: [],
-      });
     },
 
     rollToday: async () => {
@@ -234,47 +205,13 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
       return repo.exportData();
     },
 
-    clearDemoData: () => {
-      if (repository instanceof DemoRepository) repository.clearAllData();
-      hydrateToken += 1;
+    resetAllData: async () => {
+      const repo = getLocalRepository();
+      repo.resetAllData();
       stateVersion += 1;
-      repository = null;
-      activeUser = null;
-      set({
-        status: 'idle',
-        error: null,
-        profile: null,
-        settings: null,
-        rolls: [],
-        transactions: [],
-        auditLogs: [],
-      });
-    },
-
-    resetDemoData: async () => {
-      const repo = requireRepository();
-      if (!(repo instanceof DemoRepository)) return;
-      // The cached repository was built with the user as they were at sign-in;
-      // refresh it so the fresh seed keeps a display name edited this session.
-      const sessionUser = useAuthStore.getState().user;
-      if (sessionUser && sessionUser.id === activeUser?.id) {
-        repo.updateUser(sessionUser);
-        activeUser = sessionUser;
-      }
-      repo.resetDemoData();
-      const user = activeUser;
-      if (!user) return;
-      const token = ++hydrateToken;
-      set({ status: 'loading', error: null });
-      try {
-        const snapshot = await repo.loadSnapshot();
-        if (token !== hydrateToken) return;
-        stateVersion += 1;
-        set({ ...pickSnapshot(snapshot), status: 'ready', error: null });
-      } catch (error) {
-        if (token !== hydrateToken) return;
-        set({ status: 'error', error: getErrorMessage(error) });
-      }
+      repository = repo;
+      const snapshot = await repo.loadSnapshot();
+      set({ ...pickSnapshot(snapshot), status: 'ready', error: null });
     },
   };
 });

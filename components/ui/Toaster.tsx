@@ -32,15 +32,15 @@ export function Toaster() {
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               role={toast.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink py-2.5 pl-5 pr-3 text-sm font-medium text-bg shadow-float"
+              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink-card py-2.5 pl-5 pr-3 text-sm font-semibold text-on-ink-card shadow-float"
             >
-              <Icon className="size-[18px] shrink-0" aria-hidden />
+              <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
               <span className="min-w-0 flex-1 py-1 leading-snug">{toast.message}</span>
               <button
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => dismissToast(toast.id)}
-                className="grid size-8 shrink-0 place-items-center rounded-full text-bg/60 transition-colors hover:bg-bg/10 hover:text-bg"
+                className="grid size-8 shrink-0 place-items-center rounded-full text-on-ink-card/60 transition-colors hover:bg-white/10 hover:text-on-ink-card"
               >
                 <X className="size-4" aria-hidden />
               </button>

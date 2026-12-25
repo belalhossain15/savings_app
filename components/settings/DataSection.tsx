@@ -1,7 +1,6 @@
 'use client';
 
 import { useId, useMemo, useRef, useState, type ChangeEvent } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   CircleCheck,
   Database,
@@ -20,7 +19,6 @@ import { downloadJson, downloadTextFile } from '@/lib/data/download';
 import { parseImportText } from '@/lib/data/import-json';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium, todayInTimeZone } from '@/lib/savings/dates';
-import { useAuthStore } from '@/stores/useAuthStore';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import type { ExportPayload, ImportSummary } from '@/types/domain';
@@ -34,17 +32,15 @@ interface ImportPreview {
   payload: ExportPayload;
 }
 
-/** Export (CSV/JSON), validated import with preview, and clearing local data. */
+/** Export (CSV/JSON), validated import with preview, and resetting all local data. */
 export function DataSection() {
-  const router = useRouter();
   const profile = useSavingsStore((state) => state.profile)!;
   const rolls = useSavingsStore((state) => state.rolls);
   const transactions = useSavingsStore((state) => state.transactions);
   const auditLogs = useSavingsStore((state) => state.auditLogs);
   const exportData = useSavingsStore((state) => state.exportData);
   const importData = useSavingsStore((state) => state.importData);
-  const clearDemoData = useSavingsStore((state) => state.clearDemoData);
-  const signOut = useAuthStore((state) => state.signOut);
+  const resetAllData = useSavingsStore((state) => state.resetAllData);
   const toast = useUIStore((state) => state.toast);
 
   const timeZone = profile.timezone;
@@ -159,17 +155,18 @@ export function DataSection() {
     }
   }
 
-  function handleClearLocal(): void {
+  async function handleClearLocal(): Promise<void> {
     if (clearing) return;
     setClearing(true);
     try {
-      clearDemoData();
-      signOut();
-      toast('Local data cleared.', 'info');
+      await resetAllData();
+      setLastImport(null);
+      setImportErrors(null);
+      toast('All local data cleared. RollSave is fresh again.', 'success');
       setClearOpen(false);
-      router.replace('/');
     } catch (error) {
       toast(getErrorMessage(error, 'Could not clear local data. Please try again.'), 'error');
+    } finally {
       setClearing(false);
     }
   }
@@ -179,10 +176,10 @@ export function DataSection() {
       id="data"
       icon={Database}
       title="Your data"
-      description="Take your savings with you. Exports work right now; imports are validated before anything changes."
+      description="Take your savings with you. Everything is stored in this browser; imports are validated before anything changes."
     >
       <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
-        In this browser right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
+        Stored in this browser right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
         {rolls.length === 1 ? 'roll' : 'rolls'}, <span className="font-medium text-ink-soft">{confirmedCount}</span>{' '}
         confirmed {confirmedCount === 1 ? 'saving' : 'savings'} and{' '}
         <span className="font-medium text-ink-soft">{auditLogs.length}</span> audit{' '}
@@ -233,7 +230,7 @@ export function DataSection() {
             <p className="text-sm font-medium text-ink">Import JSON backup</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
               Validated against the RollSave backup format before anything is merged. Existing records are never
-              overwritten.
+              overwritten, which makes it safe to restore an old backup or move your savings to a new device.
             </p>
           </div>
           <input
@@ -285,23 +282,23 @@ export function DataSection() {
         ) : null}
       </div>
 
-      {/* Clear local data */}
+      {/* Reset local data */}
       <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-3 text-danger-strong">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-soft text-danger-strong">
             <ShieldAlert className="size-5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-ink">Clear local data</p>
+            <p className="text-sm font-medium text-ink">Clear all local data</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              Deletes the demo rolls, savings, settings and audit entries stored in this browser and signs you out.
-              Download a backup first if you want to keep anything.
+              Deletes every roll, saving, setting, preference and audit entry stored in this browser, then starts fresh
+              with an empty profile. Download a backup first if you want to keep anything.
             </p>
           </div>
         </div>
         <Button variant="danger" onClick={() => setClearOpen(true)} className="shrink-0">
           <Trash2 className="size-4" aria-hidden />
-          Clear local data
+          Clear all data
         </Button>
       </div>
 
@@ -376,11 +373,11 @@ export function DataSection() {
           if (!clearing) setClearOpen(false);
         }}
         title="Clear all local data?"
-        description="This signs you out and removes everything RollSave stored in this browser."
+        description="Every roll, saving and setting stored in this browser will be removed, and RollSave will start fresh."
         dismissible={!clearing}
         size="sm"
         icon={
-          <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-danger-strong">
+          <span className="grid size-10 place-items-center rounded-full bg-danger-soft text-danger-strong">
             <Trash2 className="size-5" aria-hidden />
           </span>
         }
@@ -388,15 +385,16 @@ export function DataSection() {
         <div className="flex flex-col gap-4">
           <Alert tone="danger" title="This cannot be undone">
             <p>
-              All demo rolls, confirmed savings, settings and audit entries on this device will be permanently deleted.
-              If you might want them later, cancel and download a JSON backup first.
+              All rolls, confirmed savings, audit entries, settings and preferences on this device will be permanently
+              deleted. Your display name, multiplier, timezone and theme return to their defaults. If you might want
+              them later, cancel and download a JSON backup first.
             </p>
           </Alert>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={() => setClearOpen(false)} disabled={clearing}>
               Cancel
             </Button>
-            <Button variant="danger" loading={clearing} onClick={handleClearLocal}>
+            <Button variant="danger" loading={clearing} onClick={() => void handleClearLocal()}>
               Clear everything
             </Button>
           </div>

@@ -3,7 +3,7 @@
  */
 
 export const APP_NAME = 'RollSave';
-export const APP_VERSION = '0.1.0-preview';
+export const APP_VERSION = '1.0.0';
 export const APP_DESCRIPTION =
   'Roll the dice once a day and save whatever it lands on. A playful, open-source daily savings habit.';
 
@@ -24,16 +24,14 @@ export const MAX_IMPORT_TRANSACTIONS = 10_000;
 export const DEFAULT_REMINDER_TIME = '21:00';
 
 /**
- * Preview flag. Public demo mode runs the UI against an in-browser demo
- * repository — never against real user data. Must be false for real use.
+ * Everything RollSave stores lives in this browser's localStorage.
+ * - `localData`: the whole savings database (profile, settings, rolls, savings, audit log)
+ * - `theme`, `sound`: instant UI preferences mirrored from settings
  */
-export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
-
 export const STORAGE_KEYS = {
   theme: 'rollsave.theme',
   sound: 'rollsave.sound',
-  demoSession: 'rollsave.demo.session',
-  demoDataPrefix: 'rollsave.demo.data.',
+  localData: 'rollsave.data.v1',
 } as const;
 
 /** Curated IANA timezones offered in Settings (a user's current zone is always added if missing). */
