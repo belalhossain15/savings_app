@@ -1,0 +1,739 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   RollSave design tokens
+   Change these variables to re-skin the whole app. Light values live in :root,
+   dark values override them under [data-theme="dark"].
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  /* Playful lavender + candy palette */
+  --bg: #f4f0ff;
+  --surface: #ffffff;
+  --surface-2: #f0ebff;
+  --surface-3: #e2d9ff;
+
+  --ink: #1c1638;
+  --ink-soft: #4b4468;
+  --muted: #7a7398;
+
+  --primary: #5f3ff0;
+  --primary-strong: #4c2dd8;
+  --primary-soft: #ebe5ff;
+  --on-primary: #ffffff;
+
+  --accent: #2bc986;
+  --accent-strong: #0a7a4f;
+  --accent-soft: #d9f7e8;
+  --on-accent: #05291b;
+
+  --warning: #f5a524;
+  --warning-strong: #9a5b00;
+  --warning-soft: #fff1d6;
+
+  --danger: #ef4b55;
+  --danger-strong: #c42b36;
+  --danger-soft: #ffe3e5;
+  --on-danger: #ffffff;
+
+  --border: #e6dffb;
+  --border-strong: #d2c6f5;
+  --ring: #5f3ff0;
+
+  /* 3D edges: the solid "side" under chunky buttons and cards */
+  --edge-primary: #4023bf;
+  --edge-accent: #0f8f5c;
+  --edge-secondary: #d2c6f5;
+  --edge-soft: #cdbffb;
+  --edge-danger: #b8242e;
+  --edge-ink: #0d0924;
+  --edge-card: #ddd3fa;
+
+  --elevation-card: 0 4px 0 0 var(--edge-card);
+  --elevation-float: 0 26px 56px -20px rgba(50, 30, 120, 0.35), 0 4px 0 0 var(--edge-card);
+  --elevation-pop: 0 12px 28px -12px rgba(50, 30, 120, 0.3);
+  --elevation-button: none;
+
+  --blob-a: rgba(150, 120, 255, 0.4);
+  --blob-b: rgba(255, 180, 130, 0.36);
+  --blob-c: rgba(110, 230, 180, 0.3);
+  --dot: rgba(95, 63, 240, 0.12);
+
+  --dice-face-hi: #ffffff;
+  --dice-face: #fafafa;
+  --dice-face-lo: #e9e9ee;
+  --dice-pip: #202024;
+
+  --bar-muted: #dcd5f5;
+  --pie-track: #e9e2ff;
+
+  --coin-hi: #ffe27a;
+  --coin: #ffc53d;
+  --coin-lo: #f0a51c;
+  --coin-edge: #c97f08;
+  --coin-ink: #7a4a00;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Deep indigo night + neon candy accents */
+  --bg: #120f24;
+  --surface: #1d1838;
+  --surface-2: #282150;
+  --surface-3: #352c66;
+
+  --ink: #f6f3ff;
+  --ink-soft: #d0c9ee;
+  --muted: #9a92c0;
+
+  --primary: #a48cff;
+  --primary-strong: #bfaeff;
+  --primary-soft: #2e2559;
+  --on-primary: #150e33;
+
+  --accent: #4fe0a3;
+  --accent-strong: #86efc0;
+  --accent-soft: #123528;
+  --on-accent: #04231a;
+
+  --warning: #ffc14d;
+  --warning-strong: #ffd27a;
+  --warning-soft: #3a2c12;
+
+  --danger: #ff7b82;
+  --danger-strong: #ffa3a8;
+  --danger-soft: #3d1a20;
+  --on-danger: #2a070b;
+
+  --border: #2f2858;
+  --border-strong: #413878;
+  --ring: #a48cff;
+
+  --edge-primary: #6f58c9;
+  --edge-accent: #1f9c6e;
+  --edge-secondary: #120e28;
+  --edge-soft: #1c1640;
+  --edge-danger: #b33a42;
+  --edge-ink: #a79dd6;
+  --edge-card: #0b0818;
+
+  --elevation-card: 0 4px 0 0 var(--edge-card);
+  --elevation-float: 0 28px 60px -18px rgba(0, 0, 0, 0.75), 0 4px 0 0 var(--edge-card);
+  --elevation-pop: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  --elevation-button: none;
+
+  --blob-a: rgba(120, 90, 255, 0.32);
+  --blob-b: rgba(255, 140, 90, 0.2);
+  --blob-c: rgba(50, 200, 150, 0.18);
+  --dot: rgba(180, 160, 255, 0.12);
+
+  --bar-muted: #3a3168;
+  --pie-track: #2a2352;
+
+  --dice-face-hi: #fbfbfc;
+  --dice-face: #eeeef1;
+  --dice-face-lo: #d9d9df;
+  --dice-pip: #1d1d21;
+
+  --coin-hi: #ffe27a;
+  --coin: #ffc53d;
+  --coin-lo: #f0a51c;
+  --coin-edge: #b06f05;
+  --coin-ink: #7a4a00;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: var(--elevation-card);
+  --shadow-float: var(--elevation-float);
+  --shadow-pop: var(--elevation-pop);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Installed-app feel: no rubber-band bounce of the whole page. */
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  /* Search fields render their own clear button, so hide the browser's extra one. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  [data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   App background (soft candy glow + dot grid)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 42% at 8% 4%, var(--blob-a), transparent 70%),
+    radial-gradient(48% 40% at 96% 12%, var(--blob-b), transparent 70%),
+    radial-gradient(60% 46% at 50% 104%, var(--blob-c), transparent 72%),
+    var(--bg);
+}
+
+.app-bg__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 68%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 68%);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   3D dice — WebGL die (three.js) + CSS cube fallback
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.dice3d {
+  position: relative;
+  width: clamp(176px, 48vw, 280px);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dice3d__host {
+  position: absolute;
+  inset: 0;
+}
+
+.dice3d__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dice-scene {
+  --dice-size: clamp(124px, 36vw, 168px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--dice-size) * 2.2);
+  height: calc(var(--dice-size) * 1.95);
+  perspective: 1000px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dice-floaty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.dice-floaty--idle {
+  animation: dice-float 4.2s ease-in-out infinite;
+}
+
+.dice-bounce {
+  position: relative;
+  width: var(--dice-size);
+  height: var(--dice-size);
+  transform-style: preserve-3d;
+}
+
+.dice-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+@keyframes dice-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.dice-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.dice-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 15%;
+  border-radius: calc(var(--dice-size) * 0.2);
+  background: linear-gradient(150deg, var(--dice-face-hi) 0%, var(--dice-face) 55%, var(--dice-face-lo) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.7),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dice-face--front {
+  transform: rotateY(0deg) translateZ(calc(var(--dice-size) / 2));
+}
+.dice-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--dice-size) / 2));
+}
+.dice-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--dice-size) / 2));
+}
+.dice-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--dice-size) / 2));
+}
+.dice-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--dice-size) / 2));
+  filter: brightness(1.04);
+}
+.dice-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--dice-size) / 2));
+  filter: brightness(0.89);
+}
+
+.dice-pip {
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  place-self: center;
+  background: var(--dice-pip);
+  box-shadow: inset 0 -1.5px 2px rgba(255, 255, 255, 0.18);
+}
+
+.dice-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  width: 56%;
+  height: 8%;
+  margin-left: -28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 50%, transparent 72%);
+  filter: blur(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Native <dialog> modal + bottom sheet
+   ───────────────────────────────────────────────────────────────────────────── */
+
+dialog.modal {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+dialog.modal::backdrop {
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: overlay-in 0.2s ease both;
+}
+
+.modal-panel {
+  position: relative;
+  width: min(92vw, 460px);
+  max-height: min(86dvh, 800px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--elevation-float);
+}
+
+dialog.modal--center {
+  margin: auto;
+}
+
+dialog.modal--center[open] .modal-panel {
+  animation: modal-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@media (max-width: 639px) {
+  dialog.modal--sheet {
+    margin: 0;
+    margin-top: auto;
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  dialog.modal--sheet .modal-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: 28px 28px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-up 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+}
+
+@media (min-width: 640px) {
+  dialog.modal--sheet {
+    margin: auto;
+  }
+
+  dialog.modal--sheet[open] .modal-panel {
+    animation: modal-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Misc utilities & keyframes
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.skeleton {
+  background: linear-gradient(100deg, var(--surface-2) 20%, var(--surface-3) 40%, var(--surface-2) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 14px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-native-spinner::-webkit-outer-spin-button,
+.hide-native-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-loader-bar {
+  animation: loader-bar 1.15s ease-in-out infinite;
+}
+
+.page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes loader-bar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Playful 3D surfaces
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Chunky pressable buttons: a solid "side" under the button that squashes on tap. */
+.btn-3d {
+  --btn-edge: transparent;
+  box-shadow: 0 4px 0 0 var(--btn-edge);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    filter 0.15s ease;
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--btn-edge);
+}
+
+.btn-edge-primary {
+  --btn-edge: var(--edge-primary);
+}
+.btn-edge-accent {
+  --btn-edge: var(--edge-accent);
+}
+.btn-edge-secondary {
+  --btn-edge: var(--edge-secondary);
+}
+.btn-edge-soft {
+  --btn-edge: var(--edge-soft);
+}
+.btn-edge-danger {
+  --btn-edge: var(--edge-danger);
+}
+.btn-edge-ink {
+  --btn-edge: var(--edge-ink);
+}
+
+/* Raised tiles with a solid bottom lip. */
+.card-3d {
+  box-shadow: var(--elevation-card);
+}
+
+/* The dice hero: a soft spotlight glow behind the die. */
+.dice-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(80% 62% at 50% 0%, var(--primary-soft), transparent 72%),
+    var(--surface);
+  box-shadow: var(--elevation-card);
+}
+
+/* ── 3D coin ─────────────────────────────────────────────────────────────── */
+
+.coin3d {
+  --coin-size: 64px;
+  position: relative;
+  width: var(--coin-size);
+  height: var(--coin-size);
+  flex: none;
+  perspective: 520px;
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+}
+
+.coin3d:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.coin3d__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: coin-idle 5.5s ease-in-out infinite;
+}
+
+.coin3d--spin .coin3d__inner {
+  animation: coin-flip 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 1;
+}
+
+.coin3d__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--coin-edge);
+}
+
+.coin3d__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, var(--coin-hi) 0%, var(--coin) 46%, var(--coin-lo) 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.3),
+    inset 0 -6px 10px rgba(160, 90, 0, 0.35);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  color: var(--coin-ink);
+  font-size: calc(var(--coin-size) * 0.4);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.coin3d__face--front {
+  transform: translateZ(5px);
+}
+
+.coin3d__face--back {
+  transform: rotateY(180deg) translateZ(5px);
+}
+
+@keyframes coin-idle {
+  0%,
+  100% {
+    transform: rotateX(8deg) rotateY(-22deg);
+  }
+  50% {
+    transform: rotateX(8deg) rotateY(22deg);
+  }
+}
+
+@keyframes coin-flip {
+  0% {
+    transform: rotateX(8deg) rotateY(0deg) translateY(0);
+  }
+  45% {
+    transform: rotateX(8deg) rotateY(380deg) translateY(-14px);
+  }
+  100% {
+    transform: rotateX(8deg) rotateY(720deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin3d__inner,
+  .coin3d--spin .coin3d__inner {
+    animation: none;
+    transform: rotateX(8deg) rotateY(-18deg);
+  }
+}

@@ -1,0 +1,30 @@
+import type { HTMLAttributes } from 'react';
+import { cn } from '@/lib/utils';
+
+export type BadgeTone = 'primary' | 'accent' | 'warning' | 'danger' | 'neutral' | 'outline';
+
+const TONES: Record<BadgeTone, string> = {
+  primary: 'bg-primary-soft text-primary',
+  accent: 'bg-accent-soft text-accent-strong',
+  warning: 'bg-warning-soft text-warning-strong',
+  danger: 'bg-danger-soft text-danger-strong',
+  neutral: 'bg-surface-2 text-muted',
+  outline: 'border border-border bg-transparent text-muted',
+};
+
+export function Badge({
+  tone = 'neutral',
+  className,
+  ...props
+}: HTMLAttributes<HTMLSpanElement> & { tone?: BadgeTone }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none',
+        TONES[tone],
+        className,
+      )}
+      {...props}
+    />
+  );
+}

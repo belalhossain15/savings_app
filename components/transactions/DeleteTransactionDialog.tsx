@@ -1,0 +1,120 @@
+'use client';
+
+import { useId, useState, type FormEvent } from 'react';
+import { Trash2 } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field, Textarea } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { formatBDT } from '@/lib/savings/currency';
+import { formatDateFull } from '@/lib/savings/dates';
+import { useSavingsStore } from '@/stores/useSavingsStore';
+import { useUIStore } from '@/stores/useUIStore';
+import { getErrorMessage } from '@/lib/utils';
+import type { TransactionDialogTarget } from './EditTransactionDialog';
+
+/**
+ * Soft-delete a confirmed saving. The roll goes back to "pending" so it can be
+ * confirmed again later (counted for its original date). Audit history stays.
+ */
+export function DeleteTransactionDialog({
+  open,
+  onClose,
+  target,
+}: {
+  open: boolean;
+  onClose: () => void;
+  target: TransactionDialogTarget | null;
+}) {
+  if (!target) return null;
+  // Re-mount the form whenever the dialog re-opens or targets another saving,
+  // so every open starts with a clean, in-sync form (no resetting effects).
+  return (
+    <DeleteTransactionForm
+      key={`${target.transaction.id}:${target.transaction.updatedAt}:${open ? 'open' : 'closed'}`}
+      open={open}
+      onClose={onClose}
+      roll={target.roll}
+      transaction={target.transaction}
+    />
+  );
+}
+
+function DeleteTransactionForm({
+  open,
+  onClose,
+  roll,
+  transaction,
+}: {
+  open: boolean;
+  onClose: () => void;
+  roll: TransactionDialogTarget['roll'];
+  transaction: TransactionDialogTarget['transaction'];
+}) {
+  const deleteTransaction = useSavingsStore((state) => state.deleteTransaction);
+  const toast = useUIStore((state) => state.toast);
+  const [reason, setReason] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const reasonId = useId();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    setDeleting(true);
+    setError(null);
+    try {
+      await deleteTransaction(transaction.id, reason.trim() || undefined);
+      toast('Saving deleted. That day is pending again.', 'info');
+      onClose();
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not delete this saving. Please try again.'));
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Delete this saving?"
+      description={`${formatDateFull(roll.rollDate)} · ${formatBDT(transaction.amountMinor)}`}
+      dismissible={!deleting}
+      icon={
+        <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-danger-strong">
+          <Trash2 className="size-5" aria-hidden />
+        </span>
+      }
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <Alert tone="warning" title="This reduces your totals">
+          <p>
+            {formatBDT(transaction.amountMinor)} will be removed from your saved total, streak and charts. The roll for{' '}
+            {formatDateFull(roll.rollDate)} becomes <span className="font-semibold">pending</span> again — you can
+            confirm it any time. The audit trail is kept.
+          </p>
+        </Alert>
+
+        <Field label="Reason (optional)" htmlFor={reasonId} error={error}>
+          <Textarea
+            id={reasonId}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            maxLength={200}
+            placeholder="e.g. Entered by mistake."
+            invalid={Boolean(error)}
+          />
+        </Field>
+
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={onClose} disabled={deleting}>
+            Keep saving
+          </Button>
+          <Button type="submit" variant="danger" loading={deleting}>
+            Delete saving
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

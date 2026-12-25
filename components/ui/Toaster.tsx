@@ -1,0 +1,53 @@
+'use client';
+
+import { AnimatePresence, motion } from 'framer-motion';
+import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
+import { useUIStore } from '@/stores/useUIStore';
+
+const TONE_ICONS = {
+  success: CircleCheck,
+  error: CircleAlert,
+  info: Info,
+} as const;
+
+export function Toaster() {
+  const toasts = useUIStore((state) => state.toasts);
+  const dismissToast = useUIStore((state) => state.dismissToast);
+
+  return (
+    <div
+      aria-live="polite"
+      aria-atomic="false"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[130] flex flex-col items-center gap-2 px-4 lg:bottom-6"
+    >
+      <AnimatePresence initial={false}>
+        {toasts.map((toast) => {
+          const Icon = TONE_ICONS[toast.tone];
+          return (
+            <motion.div
+              key={toast.id}
+              layout
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              role={toast.tone === 'error' ? 'alert' : 'status'}
+              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink py-2.5 pl-5 pr-3 text-sm font-medium text-bg shadow-float"
+            >
+              <Icon className="size-[18px] shrink-0" aria-hidden />
+              <span className="min-w-0 flex-1 py-1 leading-snug">{toast.message}</span>
+              <button
+                type="button"
+                aria-label="Dismiss notification"
+                onClick={() => dismissToast(toast.id)}
+                className="grid size-8 shrink-0 place-items-center rounded-full text-bg/60 transition-colors hover:bg-bg/10 hover:text-bg"
+              >
+                <X className="size-4" aria-hidden />
+              </button>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
+    </div>
+  );
+}

@@ -1,0 +1,328 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import {
+  CalendarCheck,
+  CalendarDays,
+  CalendarX,
+  ChevronLeft,
+  ChevronRight,
+  CircleCheck,
+  Hourglass,
+  Wallet,
+} from 'lucide-react';
+import { DiceGlyph } from '@/components/dice/DiceGlyph';
+import { AuditTrailDialog } from '@/components/transactions/AuditTrailDialog';
+import { DeleteTransactionDialog } from '@/components/transactions/DeleteTransactionDialog';
+import {
+  EditTransactionDialog,
+  type TransactionDialogTarget,
+} from '@/components/transactions/EditTransactionDialog';
+import { Button, IconButton } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { useToday } from '@/hooks/useToday';
+import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
+import {
+  WEEKDAY_SHORT_MON,
+  formatDateFull,
+  formatMonthYear,
+  monthKeyOf,
+  partsOf,
+} from '@/lib/savings/dates';
+import {
+  buildMonthCalendar,
+  earliestCalendarMonth,
+  profileStartDate,
+  shiftMonth,
+  summarizeMonth,
+  type CalendarCell,
+} from '@/lib/savings/engine';
+import { useSavingsStore } from '@/stores/useSavingsStore';
+import { cn } from '@/lib/utils';
+import { DayDetailDialog } from './DayDetailDialog';
+
+function cellAriaLabel(cell: CalendarCell): string {
+  const base = formatDateFull(cell.date);
+  switch (cell.state) {
+    case 'completed':
+      return `${base}: saved ${formatBDT(cell.txn?.amountMinor ?? 0)}`;
+    case 'pending_today':
+      return `${base}: rolled, waiting for confirmation today`;
+    case 'pending_past':
+      return `${base}: rolled but not confirmed; late confirmation allowed`;
+    case 'missed':
+      return `${base}: missed, no roll on this day`;
+    case 'not_rolled':
+      return `${base}: today, not rolled yet`;
+    case 'no_activity':
+      return `${base}: before you joined RollSave`;
+    case 'future':
+      return `${base}: upcoming`;
+  }
+}
+
+function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (date: string) => void }) {
+  const { day } = partsOf(cell.date);
+  const interactive = cell.state !== 'future' && cell.state !== 'no_activity';
+
+  const variant =
+    cell.state === 'completed'
+      ? 'border-transparent bg-accent-soft hover:border-accent/50'
+      : cell.state === 'pending_today' || cell.state === 'pending_past'
+        ? 'border-dashed border-warning/50 bg-warning-soft/40 hover:border-warning/80'
+        : cell.state === 'missed'
+          ? 'border-dashed border-border-strong hover:bg-surface-2'
+          : cell.state === 'not_rolled'
+            ? 'border-primary/50 bg-primary-soft/40 hover:bg-primary-soft'
+            : 'cursor-default border-transparent bg-transparent';
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(cell.date)}
+      disabled={!interactive}
+      aria-label={cellAriaLabel(cell)}
+      className={cn(
+        'group relative flex min-h-[72px] flex-col items-center justify-between gap-1 rounded-2xl border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-left',
+        variant,
+        interactive && 'cursor-pointer active:scale-[0.98]',
+      )}
+    >
+      <span className="flex w-full items-center justify-between gap-1">
+        <span
+          className={cn(
+            'grid size-6 place-items-center rounded-full text-[13px] font-semibold leading-none',
+            cell.isToday ? 'bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]' : interactive ? 'text-ink' : 'text-muted/70',
+          )}
+        >
+          {day}
+        </span>
+        {cell.isToday ? <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted">Today</span> : null}
+      </span>
+
+      <span className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-1">
+        {cell.state === 'completed' && cell.roll && cell.txn ? (
+          <>
+            <DiceGlyph value={cell.roll.diceResult} className="size-6 sm:size-7" />
+            <span className="text-[10.5px] font-semibold text-ink sm:text-[13px]">
+              {formatCompactBDT(cell.txn.amountMinor)}
+            </span>
+            <CircleCheck className="hidden size-4 shrink-0 text-accent-strong sm:block" aria-hidden />
+          </>
+        ) : cell.state === 'pending_today' || cell.state === 'pending_past' ? (
+          <>
+            <DiceGlyph value={cell.roll?.diceResult ?? 1} className="size-6 sm:size-7" muted />
+            <span className="text-[10px] font-medium text-warning-strong sm:text-[11.5px]">Pending</span>
+          </>
+        ) : cell.state === 'missed' ? (
+          <span className="w-full text-[10px] font-medium text-muted sm:text-[11.5px]">Missed</span>
+        ) : cell.state === 'not_rolled' ? (
+          <span className="w-full text-[11px] font-semibold text-ink sm:text-[12px]">Roll today</span>
+        ) : null}
+      </span>
+    </button>
+  );
+}
+
+const MONTH_STAT_TONES = {
+  accent: 'text-accent-strong',
+  primary: 'text-primary',
+  warning: 'text-warning-strong',
+  danger: 'text-danger-strong',
+} as const;
+
+function MonthStat({
+  icon: Icon,
+  label,
+  value,
+  tone = 'primary',
+}: {
+  icon: typeof Wallet;
+  label: string;
+  value: string;
+  tone?: 'accent' | 'primary' | 'warning' | 'danger';
+}) {
+  return (
+    <div className="card-3d rounded-[24px] border border-border bg-surface p-4 sm:p-5">
+      <p className="flex items-center gap-2 text-[13px] text-muted">
+        <Icon className={cn('size-4 shrink-0', MONTH_STAT_TONES[tone])} aria-hidden />
+        <span className="truncate">{label}</span>
+      </p>
+      <p className="mt-2.5 truncate text-[22px] font-extrabold leading-none tracking-tight text-ink sm:text-[26px]">{value}</p>
+    </div>
+  );
+}
+
+/** Month calendar with status colors and a day-detail sheet for late confirm / edit / delete / audit. */
+export function CalendarView() {
+  const profile = useSavingsStore((state) => state.profile)!;
+  const rolls = useSavingsStore((state) => state.rolls);
+  const transactions = useSavingsStore((state) => state.transactions);
+
+  const today = useToday(profile.timezone);
+  const startDate = profileStartDate(profile);
+  const currentMonthKey = monthKeyOf(today);
+  const earliestMonthKey = useMemo(() => earliestCalendarMonth(profile, rolls), [profile, rolls]);
+
+  /** null = follow the current month (also follows midnight / timezone changes). */
+  const [cursor, setCursor] = useState<{ year: number; month: number } | null>(null);
+  const activeCursor = useMemo(
+    () => cursor ?? { year: Number(today.slice(0, 4)), month: Number(today.slice(5, 7)) },
+    [cursor, today],
+  );
+  const activeMonthKey = monthKeyOf(`${activeCursor.year}-${String(activeCursor.month).padStart(2, '0')}-01`);
+  const canGoPrev = activeMonthKey > earliestMonthKey;
+  const canGoNext = activeMonthKey < currentMonthKey;
+  const isCurrentMonth = activeMonthKey === currentMonthKey;
+
+  const calendar = useMemo(
+    () => buildMonthCalendar(activeCursor.year, activeCursor.month, rolls, transactions, today, startDate),
+    [activeCursor, rolls, transactions, today, startDate],
+  );
+  const summary = useMemo(() => summarizeMonth(calendar.cells), [calendar]);
+
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [editTarget, setEditTarget] = useState<TransactionDialogTarget | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<TransactionDialogTarget | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [auditTarget, setAuditTarget] = useState<{ rollDate: string } | null>(null);
+  const [auditOpen, setAuditOpen] = useState(false);
+
+  function goPrev(): void {
+    if (!canGoPrev) return;
+    setCursor(shiftMonth(activeCursor.year, activeCursor.month, -1));
+  }
+
+  function goNext(): void {
+    if (!canGoNext) return;
+    setCursor(shiftMonth(activeCursor.year, activeCursor.month, 1));
+  }
+
+  return (
+    <div className="flex flex-col gap-5 lg:gap-6">
+      <PageHeader
+        title="Calendar"
+        subtitle="A month at a glance. Tap any day to confirm a pending roll late, edit or delete a saving, or review its audit trail."
+      />
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <MonthStat icon={Wallet} tone="accent" label="Saved this month" value={formatBDT(summary.savedMinor)} />
+        <MonthStat icon={CalendarCheck} tone="primary" label="Days saved" value={String(summary.completedDays)} />
+        <MonthStat icon={Hourglass} tone="warning" label="Pending rolls" value={String(summary.pendingDays)} />
+        <MonthStat icon={CalendarX} tone="danger" label="Missed days" value={String(summary.missedDays)} />
+      </div>
+
+      <Card className="p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <IconButton
+            label="Previous month"
+            variant="secondary"
+            size="md"
+            onClick={goPrev}
+            disabled={!canGoPrev}
+          >
+            <ChevronLeft className="size-5" aria-hidden />
+          </IconButton>
+          <div className="flex items-center gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl" aria-live="polite">
+              {formatMonthYear(activeMonthKey)}
+            </h2>
+            {!isCurrentMonth ? (
+              <Button variant="secondary" size="sm" onClick={() => setCursor(null)}>
+                Today
+              </Button>
+            ) : null}
+          </div>
+          <IconButton
+            label="Next month"
+            variant="secondary"
+            size="md"
+            onClick={goNext}
+            disabled={!canGoNext}
+          >
+            <ChevronRight className="size-5" aria-hidden />
+          </IconButton>
+        </div>
+
+        <div className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2" role="grid" aria-label={`${formatMonthYear(activeMonthKey)} calendar`}>
+          {WEEKDAY_SHORT_MON.map((label) => (
+            <div
+              key={label}
+              role="columnheader"
+              className="pb-1 text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:pl-1 sm:text-left sm:text-[11px]"
+            >
+              <span className="sm:hidden">{label.slice(0, 1)}</span>
+              <span className="hidden sm:inline">{label}</span>
+            </div>
+          ))}
+          {calendar.cells.map((cell, index) =>
+            cell ? (
+              <div key={cell.date} role="gridcell" className="min-w-0">
+                <CalendarDayButton cell={cell} onSelect={setSelectedDate} />
+              </div>
+            ) : (
+              <div key={`empty-${index}`} aria-hidden className="min-h-[72px] sm:min-h-[98px]" />
+            ),
+          )}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-border pt-4 text-[11.5px] font-medium text-muted">
+          <span className="inline-flex items-center gap-2">
+            <span className="size-3 rounded-[5px] bg-surface-2 ring-1 ring-inset ring-border-strong" aria-hidden />
+            Saved
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="size-3 rounded-[5px] border border-dashed border-warning/60 bg-warning-soft/40" aria-hidden />
+            Pending roll
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="size-3 rounded-[5px] border border-dashed border-border-strong" aria-hidden />
+            Missed
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="size-3 rounded-[5px] border border-ink" aria-hidden />
+            Today, not rolled
+          </span>
+        </div>
+      </Card>
+
+      <div className="flex items-start gap-2.5 px-1 text-[13px] leading-relaxed text-muted">
+        <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <p>
+          Dates follow your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). A day
+          with a pending roll can still be confirmed later — it always counts for the day it was rolled.
+        </p>
+      </div>
+
+      <DayDetailDialog
+        date={selectedDate}
+        today={today}
+        startDate={startDate}
+        onClose={() => setSelectedDate(null)}
+        onEdit={(target) => {
+          setEditTarget(target);
+          setEditOpen(true);
+        }}
+        onDelete={(target) => {
+          setDeleteTarget(target);
+          setDeleteOpen(true);
+        }}
+        onAudit={(rollDate) => {
+          setAuditTarget({ rollDate });
+          setAuditOpen(true);
+        }}
+      />
+
+      <EditTransactionDialog open={editOpen} onClose={() => setEditOpen(false)} target={editTarget} />
+      <DeleteTransactionDialog open={deleteOpen} onClose={() => setDeleteOpen(false)} target={deleteTarget} />
+      <AuditTrailDialog
+        open={auditOpen}
+        onClose={() => setAuditOpen(false)}
+        transactionId={null}
+        rollDate={auditTarget?.rollDate ?? null}
+      />
+    </div>
+  );
+}
