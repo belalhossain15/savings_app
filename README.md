@@ -91,6 +91,8 @@ Nothing is required. Every variable is optional and `NEXT_PUBLIC_*` values are i
 | `npm run typecheck` | `tsc --noEmit`. |
 | `npm run lint` | ESLint (flat config, Next.js rules). |
 | `npm run icons` | Regenerate PWA icons from the inline SVG (uses `sharp`). |
+| `npm run android:sync` | Build the static site and copy it into the Android WebView app (`android/`). |
+| `npm run android:icons` | Regenerate Android launcher icons into `android/app/src/main/res/mipmap-*`. |
 
 ## Project structure
 
@@ -116,6 +118,9 @@ stores/               Zustand stores (savings, UI, PWA)
 public/
   sw.js               Service worker (app-shell caching + /offline fallback)
   icons/              PWA icons (192, 512, maskable, apple-touch)
+android/             Android Studio project (offline WebView wrapper → APK)
+scripts/             Icon generators and the Android static-export sync script
+docs/ANDROID.md       Step-by-step APK build guide (Android Studio)
 docs/DEPLOYMENT.md    GitHub → Vercel → Android (TWA) deployment guide
 ```
 
@@ -137,6 +142,10 @@ Or use the button:
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/belalhossain15/savings_app)
 
 Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+## Android app (APK)
+
+To build a self-contained APK that works fully offline (no hosting needed), open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
 
 ## Data & privacy
 

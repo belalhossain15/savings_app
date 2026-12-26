@@ -13,6 +13,7 @@ const config = [
       '.next/**',
       'node_modules/**',
       'out/**',
+      'android/**',
       'coverage/**',
       'next-env.d.ts',
       'public/sw.js',

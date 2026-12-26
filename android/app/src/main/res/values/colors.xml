@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the web app's light background (see app/globals.css). -->
+    <color name="window_bg">#F5F2EA</color>
+    <color name="ic_launcher_background">#C9F24D</color>
+</resources>

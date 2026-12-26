@@ -2,6 +2,9 @@ import type { MetadataRoute } from 'next';
 import { APP_DESCRIPTION, APP_NAME } from '@/lib/config';
 import { THEME_COLORS } from '@/lib/theme';
 
+// Required so `next build` can emit the manifest as a static file for the Android export.
+export const dynamic = 'force-static';
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'RollSave — Daily Dice Savings',
