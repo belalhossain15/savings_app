@@ -470,6 +470,48 @@ export class LocalRepository implements SavingsRepository {
     );
   }
 
+  /* ── sync helpers (used by lib/sync/service.ts) ──────────────────────────── */
+
+  /** Current records for the sync merge (same shape as a snapshot). */
+  getSyncState(): SavingsSnapshot {
+    return this.snapshot();
+  }
+
+  /**
+   * Replace the local records with an already-merged state. Theme and sound
+   * preferences always stay with this device; everything else is written
+   * atomically so a failed write leaves the previous data untouched.
+   */
+  applySyncState(next: {
+    profile: Profile;
+    settings: UserSettings;
+    rolls: DailyRoll[];
+    transactions: SavingsTransaction[];
+    auditLogs: AuditLog[];
+  }): void {
+    const current = this.load();
+    const previous = this.state;
+    const draft: LocalData = clone({
+      profile: { ...next.profile, id: LOCAL_USER_ID, email: '' },
+      settings: {
+        ...next.settings,
+        userId: LOCAL_USER_ID,
+        theme: current.settings.theme,
+        soundEnabled: current.settings.soundEnabled,
+      },
+      rolls: next.rolls,
+      transactions: next.transactions,
+      auditLogs: next.auditLogs,
+    });
+    this.state = draft;
+    try {
+      this.persist();
+    } catch (error) {
+      this.state = previous;
+      throw error;
+    }
+  }
+
   /* ── local-only helpers ──────────────────────────────────────────────────── */
 
   /**

@@ -7,6 +7,7 @@ import {
   Database,
   Globe,
   Info,
+  Link2,
   Palette,
   UserRound,
   type LucideIcon,
@@ -20,6 +21,7 @@ import { NotificationsSection } from './NotificationsSection';
 import { ProfileSection } from './ProfileSection';
 import { RegionSection } from './RegionSection';
 import { SavingsSection } from './SavingsSection';
+import { SyncSection } from './SyncSection';
 
 const SECTIONS: Array<{ id: string; label: string; icon: LucideIcon }> = [
   { id: 'savings', label: 'Savings', icon: Coins },
@@ -27,6 +29,7 @@ const SECTIONS: Array<{ id: string; label: string; icon: LucideIcon }> = [
   { id: 'timezone', label: 'Timezone', icon: Globe },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'profile', label: 'Profile', icon: UserRound },
+  { id: 'sync', label: 'Sync', icon: Link2 },
   { id: 'data', label: 'Your data', icon: Database },
   { id: 'about', label: 'About', icon: Info },
 ];
@@ -66,7 +69,7 @@ export function SettingsView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="Settings"
-        subtitle="Tune your multiplier, appearance, reminders, timezone and backups. Everything is saved in this browser as you go."
+        subtitle="Tune your multiplier, appearance, reminders, timezone and backups, and sync your phone with your laptop over Wi-Fi. Everything is saved on this device as you go."
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-7">
@@ -102,6 +105,7 @@ export function SettingsView() {
           <RegionSection />
           <NotificationsSection />
           <ProfileSection />
+          <SyncSection />
           <DataSection />
           <AboutSection />
         </div>

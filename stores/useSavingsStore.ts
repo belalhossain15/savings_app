@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { getLocalRepository } from '@/lib/local/local-repository';
+import { clearSyncHistory } from '@/lib/sync/meta';
 import type { ProfilePatch, SavingsRepository, SettingsPatch } from '@/lib/savings/repository';
 import type {
   AuditLog,
@@ -36,6 +37,8 @@ interface SavingsState {
   exportData: () => Promise<ExportPayload>;
   /** Wipe every record on this device and start again with a fresh, empty profile. */
   resetAllData: () => Promise<void>;
+  /** Re-read the repository after a sync merge replaced the records. */
+  refresh: () => Promise<void>;
 }
 
 /* Module-level sync bookkeeping (not rendered, so kept outside the store). */
@@ -208,9 +211,18 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
     resetAllData: async () => {
       const repo = getLocalRepository();
       repo.resetAllData();
+      clearSyncHistory();
       stateVersion += 1;
       repository = repo;
       const snapshot = await repo.loadSnapshot();
+      set({ ...pickSnapshot(snapshot), status: 'ready', error: null });
+    },
+
+    refresh: async () => {
+      const repo = repository ?? getLocalRepository();
+      repository = repo;
+      const snapshot = await repo.loadSnapshot();
+      stateVersion += 1;
       set({ ...pickSnapshot(snapshot), status: 'ready', error: null });
     },
   };

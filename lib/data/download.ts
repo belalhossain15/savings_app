@@ -1,14 +1,3 @@
-/** Native bridge exposed by the Android WebView wrapper (see `android/`). */
-interface AndroidDownloadBridge {
-  saveFile(filename: string, mimeType: string, base64Content: string): void;
-}
-
-declare global {
-  interface Window {
-    RollSaveAndroid?: AndroidDownloadBridge;
-  }
-}
-
 /** Trigger a client-side file download from text content. */
 export function downloadTextFile(filename: string, content: string, mimeType: string): void {
   // Inside the Android app, hand the file to native code so it lands in Downloads.

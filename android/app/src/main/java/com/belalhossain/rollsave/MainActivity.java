@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -32,9 +33,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 /**
  * Full-screen WebView that serves the exported RollSave site from the APK's
@@ -57,6 +67,11 @@ public class MainActivity extends AppCompatActivity {
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(background);
+
+        // Debug builds allow inspecting the WebView with Chrome DevTools; release builds stay locked down.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
 
         webView = new WebView(this);
         webView.setBackgroundColor(background);
@@ -239,6 +254,116 @@ public class MainActivity extends AppCompatActivity {
             final String toastMessage = message;
             runOnUiThread(() ->
                     Toast.makeText(MainActivity.this, toastMessage, Toast.LENGTH_LONG).show());
+        }
+
+        /** Friendly phone name shown on the laptop after a sync. */
+        @JavascriptInterface
+        public String getDeviceName() {
+            String manufacturer = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.trim();
+            String model = Build.MODEL == null ? "" : Build.MODEL.trim();
+            String name;
+            if (model.toLowerCase(Locale.ROOT).startsWith(manufacturer.toLowerCase(Locale.ROOT))) {
+                name = model;
+            } else {
+                name = (manufacturer + " " + model).trim();
+            }
+            return name.isEmpty() ? "Android phone" : name;
+        }
+
+        /**
+         * POSTs a JSON sync request to the RollSave laptop app on the local Wi-Fi.
+         * The page itself is served from https://appassets.androidplatform.net, so
+         * this native call is what allows plain http:// LAN sync without mixed-content
+         * blocking. The result is delivered asynchronously to
+         * window.__rollsaveAndroidSyncCallback(callbackId, jsonString).
+         */
+        @JavascriptInterface
+        public void syncRequest(final String url, final String bodyJson, final String callbackId) {
+            if (callbackId == null || callbackId.isEmpty()) {
+                return;
+            }
+            new Thread(() -> {
+                String result = performSyncRequest(url, bodyJson);
+                final String js = "window.__rollsaveAndroidSyncCallback && window.__rollsaveAndroidSyncCallback("
+                        + JSONObject.quote(callbackId) + "," + JSONObject.quote(result) + ");";
+                runOnUiThread(() -> {
+                    WebView current = webView;
+                    if (current != null) {
+                        current.evaluateJavascript(js, null);
+                    }
+                });
+            }, "rollsave-sync").start();
+        }
+    }
+
+    /** Blocking HTTP POST used by the sync bridge; returns a small JSON envelope. */
+    private static String performSyncRequest(String url, String bodyJson) {
+        HttpURLConnection connection = null;
+        try {
+            if (url == null) {
+                throw new IllegalArgumentException("Missing address");
+            }
+            URL parsed = new URL(url);
+            String protocol = parsed.getProtocol();
+            if (!"http".equals(protocol) && !"https".equals(protocol)) {
+                throw new IllegalArgumentException("Unsupported address");
+            }
+            byte[] payload = (bodyJson == null ? "{}" : bodyJson).getBytes(StandardCharsets.UTF_8);
+            connection = (HttpURLConnection) parsed.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(6000);
+            connection.setReadTimeout(20000);
+            connection.setDoOutput(true);
+            connection.setUseCaches(false);
+            connection.setFixedLengthStreamingMode(payload.length);
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            connection.setRequestProperty("Accept", "application/json");
+            try (OutputStream out = connection.getOutputStream()) {
+                out.write(payload);
+            }
+            int status = connection.getResponseCode();
+            InputStream stream = (status >= 200 && status < 300)
+                    ? connection.getInputStream()
+                    : connection.getErrorStream();
+            String body = readStream(stream);
+            JSONObject envelope = new JSONObject();
+            envelope.put("ok", true);
+            envelope.put("status", status);
+            envelope.put("body", body);
+            return envelope.toString();
+        } catch (Exception exception) {
+            try {
+                JSONObject envelope = new JSONObject();
+                envelope.put("ok", false);
+                envelope.put("error", exception.getClass().getSimpleName());
+                return envelope.toString();
+            } catch (Exception ignored) {
+                return "{\"ok\":false}";
+            }
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private static String readStream(InputStream stream) throws IOException {
+        if (stream == null) {
+            return "";
+        }
+        try (InputStream input = stream) {
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int count;
+            int total = 0;
+            while ((count = input.read(chunk)) != -1) {
+                total += count;
+                if (total > 32 * 1024 * 1024) {
+                    throw new IOException("Response too large");
+                }
+                buffer.write(chunk, 0, count);
+            }
+            return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 }

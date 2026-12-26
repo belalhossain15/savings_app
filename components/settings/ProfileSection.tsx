@@ -86,7 +86,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
         <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden />
         <p>
           <span className="font-bold">No account, no cloud.</span> Your name, rolls, savings and settings are stored only
-          in this browser on this device. Clearing your browser data removes them, so download a backup from “Your data”
+          in this app on this device. Clearing app or site data removes them, so download a backup from “Your data”
           now and then.
         </p>
       </div>

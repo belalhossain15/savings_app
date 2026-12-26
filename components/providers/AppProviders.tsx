@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from '@/components/ui/Toaster';
+import { handleIncomingSync } from '@/lib/sync/service';
 import { usePwaStore } from '@/stores/usePwaStore';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -17,6 +18,17 @@ export function AppProviders({ children }: { children: ReactNode }) {
     useUIStore.getState().initPreferences();
     usePwaStore.getState().init();
     void useSavingsStore.getState().hydrate();
+  }, []);
+
+  // In the laptop app, answer sync requests from the phone at any time while
+  // RollSave is open — not only while the Settings screen is showing.
+  useEffect(() => {
+    const bridge = window.RollSaveDesktop;
+    if (!bridge) return;
+    return bridge.onSyncRequest(async (request) => {
+      const result = await handleIncomingSync(request);
+      return result.snapshot;
+    });
   }, []);
 
   // Keep the instant theme/sound preferences aligned with the saved settings.

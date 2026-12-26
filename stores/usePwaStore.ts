@@ -42,6 +42,13 @@ export const usePwaStore = create<PwaState>((set) => ({
     if (initialized || typeof window === 'undefined') return;
     initialized = true;
 
+    // The Windows desktop wrapper already runs as a standalone app served from
+    // app:// — there is no browser install step and no service worker to register.
+    if (window.RollSaveDesktop?.isDesktop) {
+      set({ installed: true, canInstall: false });
+      return;
+    }
+
     const syncDisplayMode = () => set({ installed: isStandaloneDisplay() });
     syncDisplayMode();
 

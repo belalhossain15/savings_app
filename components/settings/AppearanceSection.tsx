@@ -43,7 +43,7 @@ export function AppearanceSection() {
       id="appearance"
       icon={Palette}
       title="Appearance"
-      description="Pick how RollSave looks on this device. Your choice is saved in this browser."
+      description="Pick how RollSave looks on this device. Your choice is saved on this device only."
       tone="accent"
     >
       <SettingRow

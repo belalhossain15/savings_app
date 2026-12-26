@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!--
+        RollSave works fully offline. The INTERNET permission is used only for
+        optional two-way sync with the RollSave desktop app on the same Wi-Fi
+        (see Settings → Sync laptop & phone).
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.RollSave">
+        android:theme="@style/Theme.RollSave"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"

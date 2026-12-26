@@ -3,7 +3,7 @@
  */
 
 export const APP_NAME = 'RollSave';
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 export const APP_DESCRIPTION =
   'Roll the dice once a day and save whatever it lands on. A playful, open-source daily savings habit.';
 
@@ -32,6 +32,8 @@ export const STORAGE_KEYS = {
   theme: 'rollsave.theme',
   sound: 'rollsave.sound',
   localData: 'rollsave.data.v1',
+  /** Device id + laptop address/pairing + last synced base (never part of backups). */
+  sync: 'rollsave.sync.v1',
 } as const;
 
 /** Curated IANA timezones offered in Settings (a user's current zone is always added if missing). */

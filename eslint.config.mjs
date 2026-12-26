@@ -14,6 +14,8 @@ const config = [
       'node_modules/**',
       'out/**',
       'android/**',
+      'desktop/**',
+      'release/**',
       'coverage/**',
       'next-env.d.ts',
       'public/sw.js',

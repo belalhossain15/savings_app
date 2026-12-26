@@ -1,6 +1,6 @@
 {
   "name": "rollsave",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "RollSave — a gamified personal savings PWA. Roll the dice once a day, save what it lands on.",
   "license": "MIT",
@@ -15,7 +15,10 @@
     "typecheck": "tsc --noEmit",
     "icons": "node scripts/generate-icons.mjs",
     "android:icons": "node scripts/generate-android-icons.mjs",
-    "android:sync": "node scripts/build-android.mjs"
+    "android:sync": "node scripts/build-android.mjs",
+    "desktop:install": "npm --prefix desktop install",
+    "desktop:sync": "node scripts/build-desktop.mjs",
+    "desktop:dist": "npm --prefix desktop run dist"
   },
   "dependencies": {
     "clsx": "2.1.1",

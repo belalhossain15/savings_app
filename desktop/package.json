@@ -1,0 +1,53 @@
+{
+  "name": "rollsave-desktop",
+  "productName": "RollSave",
+  "version": "1.1.0",
+  "private": true,
+  "description": "RollSave desktop app for Windows — roll the dice once a day, save whatever it lands on.",
+  "author": "RollSave contributors",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.rollsave.desktop",
+    "productName": "RollSave",
+    "copyright": "MIT © RollSave contributors",
+    "directories": {
+      "output": "../release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "assets/icon.png",
+      "app/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "RollSave-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RollSave",
+      "uninstallDisplayName": "RollSave"
+    }
+  }
+}

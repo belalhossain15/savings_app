@@ -4,6 +4,11 @@ RollSave can be packaged as a normal Android app. The whole website is packed
 inside the APK and loaded from the app's own assets, so the app works with **no
 internet, no server and no login**. Your savings stay in the app on that phone.
 
+Since **v1.1.0** the app can also optionally sync both ways with the RollSave
+Windows desktop app over your own Wi-Fi (still no cloud or account — see
+[SYNC.md](SYNC.md)). The ready-to-install release is
+`RollSave-1.1.0.apk` in the repository root.
+
 The Android project lives in the `android/` folder of this repository.
 
 ---
@@ -100,10 +105,38 @@ From the `android` folder:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleDebug assembleRelease
 ```
 
-Result: `android\app\build\outputs\apk\debug\app-debug.apk`.
+Results:
+
+- Debug build (for testing): `android\app\build\outputs\apk\debug\app-debug.apk`
+- Signed release build: `android\app\build\outputs\apk\release\app-release.apk`
+  (copy it to the repository root as `RollSave-1.1.0.apk`)
+
+> Debug and release builds are signed with different keys, so uninstall a debug
+> build before installing the release APK on the same phone.
+
+---
+
+## Syncing with the Windows laptop app
+
+1. Install and open the RollSave desktop app on your laptop
+   (`RollSave-Setup-1.1.0.exe`, see [DESKTOP.md](DESKTOP.md)).
+2. On the laptop open **Settings → Sync laptop & phone** and note the Wi-Fi
+   address and 6-digit pairing code.
+3. On the phone open **Settings → Sync laptop & phone**, type that address (for
+   example `192.168.0.5:47810`) and the code, then tap **Sync now**. Both devices
+   must be on the same Wi-Fi.
+
+The phone remembers the address and code for next time. Full details, conflict
+rules and troubleshooting are in **[SYNC.md](SYNC.md)**.
+
+> The app declares Android's `INTERNET` permission and allows cleartext HTTP for
+> this optional LAN sync only. The WebView page itself is served from
+> `https://appassets.androidplatform.net`, so the actual POST is made by a small
+> native bridge (`RollSaveAndroid.syncRequest`) in `MainActivity.java` to avoid
+> mixed-content blocking. Release builds keep WebView debugging disabled.
 
 ---
 
@@ -111,5 +144,6 @@ Result: `android\app\build\outputs\apk\debug\app-debug.apk`.
 
 - **Your data:** rolls, savings, audit log and settings are stored inside the app (`https://appassets.androidplatform.net` WebView storage). Uninstalling the app or clearing its storage removes them — use **Settings → Your data → Download JSON** for backups (saved to `Downloads/RollSave/`).
 - **Backups & exports:** "Download JSON/CSV" and "Choose backup file" work inside the app through a small native bridge (`lib/data/download.ts` + `MainActivity.java`).
+- **Laptop sync:** the phone connects to the laptop's local Wi-Fi address (`http://<laptop-ip>:47810`) while the desktop app is open. Nothing is sent to the internet; if the laptop is not reachable, use JSON backups instead. On an Android emulator, the host machine is normally at `10.0.2.2`, but using the laptop's real Wi-Fi address is the most reliable test.
 - **Changing the name or package:** app label is in `android/app/src/main/res/values/strings.xml`; package/`applicationId` is in `android/app/build.gradle.kts` and `MainActivity.java`.
 - **Built-in web assets are not in git:** `android/app/src/main/assets/` holds generated files (ignored by git). Run `npm run android:sync` once after cloning, or whenever the web app changes.

@@ -10,13 +10,13 @@ import {
 import { isValidDateKey } from '@/lib/savings/dates';
 import { isDiceValue } from '@/lib/savings/dice';
 
-const dateKeySchema = z.string().refine(isValidDateKey, { message: 'Invalid date (expected YYYY-MM-DD)' });
-const isoTimestampSchema = z
+export const dateKeySchema = z.string().refine(isValidDateKey, { message: 'Invalid date (expected YYYY-MM-DD)' });
+export const isoTimestampSchema = z
   .string()
   .min(10)
   .max(40)
   .refine((value) => !Number.isNaN(Date.parse(value)), { message: 'Invalid timestamp' });
-const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Invalid time (expected HH:MM)');
+export const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Invalid time (expected HH:MM)');
 
 export const exportRollSchema = z
   .object({

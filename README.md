@@ -6,15 +6,15 @@
 
 **Roll the dice once a day. Save whatever it lands on.**
 
-A playful, open-source gamified savings PWA built with Next.js, a three.js WebGL die, Tailwind CSS and a local-first browser store. No account, no server, no cloud — everything stays on your device.
+A playful, open-source gamified savings app built with Next.js, a three.js WebGL die, Tailwind CSS and a local-first browser store. Available as a PWA, an offline **Windows desktop app** and an offline **Android app** — no account, no cloud, and your data stays on your devices.
 
-[Features](#features) · [Quick start](#quick-start) · [Environment variables](#environment-variables) · [Deploy to Vercel](#deploy-to-vercel) · [Project structure](#project-structure)
+[Features](#features) · [Quick start](#quick-start) · [Environment variables](#environment-variables) · [Deploy to Vercel](#deploy-to-vercel) · [Project structure](#project-structure) · [Desktop app](#windows-desktop-app-exe) · [Sync](#sync-laptop--phone)
 
 </div>
 
 ---
 
-> **Status: v1.0.0 — local-only release.** RollSave is a single-person app that saves your profile, rolls, savings and settings in this browser's `localStorage`. There is no sign-in, no sync and no server to run. Use the JSON backup in **Settings → Your data** to move your savings to another device or browser.
+> **Status: v1.1.0 — local-first release with optional laptop ↔ phone sync.** RollSave is a single-person app that saves your profile, rolls, savings and settings on each device (`localStorage`). There is no sign-in, no cloud and no server to run. The Windows desktop app and the Android app can optionally merge their data directly over your own Wi-Fi (**Settings → Sync laptop & phone**); JSON backups in **Settings → Your data** remain the manual fallback.
 
 ## What is RollSave?
 
@@ -35,14 +35,17 @@ The interface is an app, not a website: `/` opens the dashboard directly, and th
 - **History** — search, month and status filters, every roll and confirmed saving, late confirm, edit, delete and audit trail.
 - **Statistics** — key metrics, daily / weekly / monthly charts, and a consistency heatmap.
 - **Calendar** — month view with per-day status, month summary, and a day-detail sheet for confirming, editing, deleting or viewing audit history.
-- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences, local profile (display name only), data tools (export CSV / JSON, validated import, clear all local data) and an About section with app install controls.
+- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences, local profile (display name only), optional **laptop ↔ phone Wi-Fi sync**, data tools (export CSV / JSON, validated import, clear all local data) and an About section with app install controls.
 - **PWA** — web manifest, icons, standalone display, service worker app-shell caching, an `/offline` page and install prompts (Chromium install button plus iOS / browser instructions).
+- **Windows desktop app** — Electron shell serving the bundled app from `app://rollsave`, with a tray-free single window, exports saved to `Downloads\RollSave`, and the local sync server for the phone app.
+- **Laptop ↔ phone sync** — two-way merge over your own Wi-Fi with a 6-digit pairing code and no cloud: rolls, savings, edits/deletions, audit trail, profile and shared settings (multiplier, reminders) converge on both devices; theme and sound stay local.
 - **Playful design system** — warm cream canvas, near-black cards, electric-lime accents, saturated icon tiles, chunky pressable buttons, light + dark tokens, accessible dialogs, toasts, empty / loading / error states and reduced-motion support.
 - **Honest by default** — no fake data, no fake notifications. Reminder schedules are saved locally, and the UI clearly says that notification delivery is not built yet.
 
 ### Current limits / honest status
 
-- **Local to one browser.** Data lives in `localStorage` on this device only. Clearing site data (or **Clear all data** in Settings) removes it permanently; nothing syncs between browsers or phones. Back up with **Export JSON** and restore with **Import JSON**.
+- **Local-first.** Data lives in `localStorage` on each device. Clearing site/app data (or **Clear all data** in Settings) removes it permanently. Syncing happens only between the RollSave desktop and Android apps, only while the desktop app is open, and only on the same local Wi-Fi; a browser tab does not run a sync server. Back up with **Export JSON** and restore with **Import JSON**.
+- **Sync needs both devices on the same Wi-Fi.** There is no relay or cloud copy, so syncing across different networks is not possible; RollSave never sends your data to the internet.
 - **No push notifications yet.** Your reminder schedule can be saved, but nothing is delivered to your phone or computer; the Notifications section says so plainly.
 - **Single user.** There is no sign-in, no password reset and no multi-profile switching.
 
@@ -58,6 +61,9 @@ The interface is an app, not a website: `/` opens the dashboard directly, and th
 | Validation | Zod |
 | Icons | Lucide |
 | Storage | Browser `localStorage` (schema-versioned, validated on load) |
+| Desktop | [Electron 45](https://www.electronjs.org) + [electron-builder](https://www.electron.build) (NSIS installer, Windows x64) |
+| Android | Bundled static export in a Java `WebView` (served from app assets, works offline) |
+| Sync | Local Wi-Fi HTTP (`POST /api/sync`) with a 6-digit pairing code, deterministic two-way merge, native Android bridge for LAN requests |
 | Hosting | [Vercel](https://vercel.com) (recommended) |
 
 ## Quick start
@@ -93,6 +99,9 @@ Nothing is required. Every variable is optional and `NEXT_PUBLIC_*` values are i
 | `npm run icons` | Regenerate PWA icons from the inline SVG (uses `sharp`). |
 | `npm run android:sync` | Build the static site and copy it into the Android WebView app (`android/`). |
 | `npm run android:icons` | Regenerate Android launcher icons into `android/app/src/main/res/mipmap-*`. |
+| `npm run desktop:install` | Install Electron and electron-builder into `desktop/` (one-time). |
+| `npm run desktop:sync` | Build the static site, copy it into `desktop/app/` and generate the Windows icons. |
+| `npm run desktop:dist` | Package the Windows installer into `release/RollSave-Setup-<version>.exe`. |
 
 ## Project structure
 
@@ -113,14 +122,19 @@ lib/
   local/              LocalRepository — the single localStorage-backed data store
   savings/            Pure domain logic: engine, dice, dates, currency, repository contract
   data/ sound/        CSV/JSON export, validated import, Web Audio sound synth
+  sync/               Wire schema, deterministic merge, sync meta + phone/laptop orchestration
   config.ts theme.ts  App constants, storage keys, theme tokens
 stores/               Zustand stores (savings, UI, PWA)
+types/                Domain types + sync wire format and native/preload bridges
 public/
   sw.js               Service worker (app-shell caching + /offline fallback)
   icons/              PWA icons (192, 512, maskable, apple-touch)
 android/             Android Studio project (offline WebView wrapper → APK)
-scripts/             Icon generators and the Android static-export sync script
+desktop/             Electron app (main process, preload bridge, generated web bundle)
+scripts/             Icon generators and Android/desktop static-export sync scripts
 docs/ANDROID.md       Step-by-step APK build guide (Android Studio)
+docs/DESKTOP.md       Windows desktop app: install and build guide
+docs/SYNC.md          Laptop ↔ phone Wi-Fi sync: setup, merge rules, troubleshooting
 docs/DEPLOYMENT.md    GitHub → Vercel → Android (TWA) deployment guide
 ```
 
@@ -145,14 +159,39 @@ Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live
 
 ## Android app (APK)
 
-To build a self-contained APK that works fully offline (no hosting needed), open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
+Install **`RollSave-1.1.0.apk`** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
+
+To build it yourself, run `npm run android:sync` (and optionally `npm run android:icons`), then open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, or run `.\gradlew.bat assembleRelease` from `android/`. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
+
+## Windows desktop app (EXE)
+
+Install **`RollSave-Setup-1.1.0.exe`** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
+
+If Windows SmartScreen says “Windows protected your PC”, click **More info → Run anyway** (the installer is not signed with a paid certificate). To build it from source:
+
+```powershell
+npm install
+npm run desktop:install
+npm run desktop:sync
+npm run desktop:dist
+```
+
+The installer is written to `release\RollSave-Setup-<version>.exe`. See **[docs/DESKTOP.md](docs/DESKTOP.md)** for installation, data locations, architecture and troubleshooting.
+
+## Sync laptop & phone
+
+1. Open the same Wi-Fi on both devices and keep RollSave open on the laptop.
+2. On the laptop: **Settings → Sync laptop & phone** — note the address (for example `192.168.0.5:47810`) and the 6-digit pairing code. Allow RollSave on **Private networks** if Windows Firewall asks.
+3. On the phone: **Settings → Sync laptop & phone** — enter the address and code, then tap **Sync now**.
+
+Both apps merge rolls, savings, edits/deletions, the audit trail, profile and shared settings, so each ends up with the complete set. Theme and sound stay local. Nothing leaves your Wi-Fi; there is no cloud relay. The phone remembers the address and code for next time. Detailed steps, conflict rules and troubleshooting are in **[docs/SYNC.md](docs/SYNC.md)**.
 
 ## Data & privacy
 
-- Your display name, rolls, savings, audit log and settings are stored under the `rollsave.data.v1` key in this browser's `localStorage`. Theme and sound preferences use `rollsave.theme` and `rollsave.sound`.
-- Nothing is sent to a server. The app works fully offline once loaded.
+- Your display name, rolls, savings, audit log and settings are stored under the `rollsave.data.v1` key in this device's `localStorage`. Theme and sound preferences use `rollsave.theme` and `rollsave.sound`; the last-sync bookkeeping uses `rollsave.sync.v1`.
+- Nothing is sent to an internet server. The app works fully offline once loaded. Optional Wi-Fi sync exchanges data directly between your own desktop and Android apps on the same local network.
 - **Export JSON** creates a complete backup; **Import JSON** validates the file before merging and never overwrites existing records.
-- **Clear all data** wipes the local store and starts fresh with an empty profile.
+- **Clear all data** wipes the local store, starts fresh with an empty profile and forgets the last-sync history.
 
 ## Contributing
 

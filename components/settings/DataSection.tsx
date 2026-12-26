@@ -176,10 +176,10 @@ export function DataSection() {
       id="data"
       icon={Database}
       title="Your data"
-      description="Take your savings with you. Everything is stored in this browser; imports are validated before anything changes."
+      description="Take your savings with you. Everything is stored on this device; imports are validated before anything changes."
     >
       <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
-        Stored in this browser right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
+        Stored on this device right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
         {rolls.length === 1 ? 'roll' : 'rolls'}, <span className="font-medium text-ink-soft">{confirmedCount}</span>{' '}
         confirmed {confirmedCount === 1 ? 'saving' : 'savings'} and{' '}
         <span className="font-medium text-ink-soft">{auditLogs.length}</span> audit{' '}
@@ -291,7 +291,7 @@ export function DataSection() {
           <div className="min-w-0">
             <p className="text-sm font-medium text-ink">Clear all local data</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              Deletes every roll, saving, setting, preference and audit entry stored in this browser, then starts fresh
+              Deletes every roll, saving, setting, preference and audit entry stored on this device, then starts fresh
               with an empty profile. Download a backup first if you want to keep anything.
             </p>
           </div>
@@ -373,7 +373,7 @@ export function DataSection() {
           if (!clearing) setClearOpen(false);
         }}
         title="Clear all local data?"
-        description="Every roll, saving and setting stored in this browser will be removed, and RollSave will start fresh."
+        description="Every roll, saving and setting stored on this device will be removed, and RollSave will start fresh."
         dismissible={!clearing}
         size="sm"
         icon={

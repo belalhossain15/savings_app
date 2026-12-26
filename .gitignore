@@ -22,6 +22,12 @@ supabase/.temp/
 # deployment
 .vercel/
 
+# desktop (generated web assets + local build output)
+desktop/node_modules/
+desktop/app/
+release/
+*.exe
+
 # android (generated web assets + local build files)
 android/local.properties
 android/.gradle/

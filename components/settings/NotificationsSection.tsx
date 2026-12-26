@@ -147,7 +147,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       id="notifications"
       icon={Bell}
       title="Notifications"
-      description="Choose when RollSave should nudge you. Your schedule is saved in this browser with the rest of your settings."
+      description="Choose when RollSave should nudge you. Your schedule is saved on this device with the rest of your settings."
       tone="warning"
     >
       {/* Honest status of reminder delivery */}
