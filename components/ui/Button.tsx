@@ -2,16 +2,20 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'danger-soft';
+export type ButtonVariant = 'primary' | 'on-dark' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'danger-soft';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
+
+/** Shared semantic surface for secondary actions placed on the dark ink-card hero. */
+export const onDarkSurfaceClass =
+  'border border-ink-card-border bg-ink-card-fill text-on-ink-card hover:bg-ink-card-fill-hover';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'btn-edge-primary bg-primary text-on-primary hover:bg-primary-strong',
-  accent: 'btn-edge-accent bg-accent text-on-accent hover:brightness-105',
-  secondary: 'btn-edge-secondary bg-surface-2 text-ink hover:bg-surface-3',
+  'on-dark': onDarkSurfaceClass,
+  secondary: 'btn-edge-secondary border border-border-control bg-surface-2 text-ink hover:bg-surface-3',
   soft: 'btn-edge-soft bg-primary-soft text-primary-ink hover:brightness-[0.97] dark:hover:brightness-110',
   ghost: 'text-ink-soft hover:bg-surface-2 hover:text-ink',
-  danger: 'btn-edge-danger bg-danger text-on-danger hover:brightness-105',
+  danger: 'btn-edge-danger bg-danger text-on-danger hover:bg-danger-strong',
   'danger-soft': 'bg-danger-soft text-danger-strong hover:brightness-95 dark:hover:brightness-110',
 };
 
@@ -39,7 +43,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'btn-3d inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap font-semibold disabled:pointer-events-none disabled:opacity-45',
+        'btn-3d inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap font-semibold disabled:pointer-events-none disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],
         className,

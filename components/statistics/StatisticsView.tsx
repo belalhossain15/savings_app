@@ -311,7 +311,7 @@ export function StatisticsView() {
           <p className="mt-3 text-xs text-muted">
             {weeklyAverageMinor > 0 ? (
               <>
-                <span className="me-1 inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning align-middle" aria-hidden />
+                <span className="me-1 inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning-strong align-middle" aria-hidden />
                 8-week average: <span className="font-semibold text-ink">{formatBDT(weeklyAverageMinor)}</span> · this week:{' '}
                 <span className="font-semibold text-ink">{formatBDT(stats.thisWeekMinor)}</span>
               </>
@@ -344,7 +344,7 @@ export function StatisticsView() {
         </div>
         <p className="mt-3 text-xs text-muted">
           Today is <span className="font-medium text-ink-soft">{formatDateFull(today)}</span>. An outline marks today&apos;s
-          square; dashed-warm squares were rolled but not confirmed.
+          square; hatched squares were rolled but not confirmed.
         </p>
       </Card>
     </div>

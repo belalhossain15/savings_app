@@ -40,7 +40,7 @@ export function Toaster() {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => dismissToast(toast.id)}
-                className="grid size-8 shrink-0 place-items-center rounded-full text-on-ink-card/60 transition-colors hover:bg-white/10 hover:text-on-ink-card"
+                className="grid size-8 shrink-0 place-items-center rounded-full text-on-ink-card-muted transition-colors hover:bg-ink-card-fill hover:text-on-ink-card focus-visible:outline-ring-on-dark"
               >
                 <X className="size-4" aria-hidden />
               </button>

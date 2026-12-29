@@ -60,7 +60,7 @@ export function WeeklyBarChart({ data, averageMinor }: { data: WeeklyPoint[]; av
           />
           <Tooltip cursor={{ fill: 'var(--surface-2)', radius: 12 }} content={<WeeklyTooltip />} />
           {averageMinor > 0 ? (
-            <ReferenceLine y={averageMinor} stroke="var(--warning)" strokeDasharray="5 5" strokeWidth={1.5} />
+            <ReferenceLine y={averageMinor} stroke="var(--warning-strong)" strokeDasharray="5 5" strokeWidth={1.5} />
           ) : null}
           <Bar dataKey="totalMinor" radius={[8, 8, 4, 4]} maxBarSize={34}>
             {data.map((point) => (

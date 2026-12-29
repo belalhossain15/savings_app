@@ -68,13 +68,13 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
 
   const variant =
     cell.state === 'completed'
-      ? 'border-transparent bg-accent-soft hover:border-accent/50'
+      ? 'border-accent-strong bg-accent-soft hover:brightness-[0.97] dark:hover:brightness-110'
       : cell.state === 'pending_today' || cell.state === 'pending_past'
-        ? 'border-dashed border-warning/50 bg-warning-soft/40 hover:border-warning/80'
+        ? 'border-dashed border-warning-strong bg-warning-soft hover:brightness-[0.98] dark:hover:brightness-110'
         : cell.state === 'missed'
-          ? 'border-dashed border-border-strong hover:bg-surface-2'
+          ? 'border-dashed border-border-control hover:bg-surface-2'
           : cell.state === 'not_rolled'
-            ? 'border-primary-strong/70 bg-primary-soft hover:bg-primary/40'
+            ? 'border-primary-ink bg-primary-soft hover:brightness-[0.97] dark:hover:brightness-110'
             : 'cursor-default border-transparent bg-transparent';
 
   return (
@@ -93,7 +93,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         <span
           className={cn(
             'grid size-6 place-items-center rounded-full text-[13px] font-semibold leading-none',
-            cell.isToday ? 'bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]' : interactive ? 'text-ink' : 'text-muted/70',
+            cell.isToday ? 'bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]' : interactive ? 'text-ink' : 'text-muted',
           )}
         >
           {day}
@@ -268,19 +268,19 @@ export function CalendarView() {
 
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-border pt-4 text-[11.5px] font-medium text-muted">
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] bg-accent-soft ring-1 ring-inset ring-accent/40" aria-hidden />
+            <span className="size-3 rounded-[5px] border border-accent-strong bg-accent-soft" aria-hidden />
             Saved
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] border border-dashed border-warning/60 bg-warning-soft/60" aria-hidden />
+            <span className="size-3 rounded-[5px] border border-dashed border-warning-strong bg-warning-soft" aria-hidden />
             Pending roll
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] border border-dashed border-border-strong" aria-hidden />
+            <span className="size-3 rounded-[5px] border border-dashed border-border-control" aria-hidden />
             Missed
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="size-3 rounded-[5px] bg-primary-soft ring-1 ring-inset ring-primary-strong/70" aria-hidden />
+            <span className="size-3 rounded-[5px] border border-primary-ink bg-primary-soft" aria-hidden />
             Today, not rolled
           </span>
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface SegmentedOption<T extends string> {
@@ -16,6 +17,7 @@ interface SegmentedControlProps<T extends string> {
   ariaLabel: string;
   className?: string;
   size?: 'sm' | 'md';
+  disabled?: boolean;
 }
 
 /** Generic radio-group styled as a soft pill segmented control. */
@@ -26,11 +28,13 @@ export function SegmentedControl<T extends string>({
   ariaLabel,
   className,
   size = 'md',
+  disabled = false,
 }: SegmentedControlProps<T>) {
   return (
     <div
       role="radiogroup"
       aria-label={ariaLabel}
+      aria-disabled={disabled || undefined}
       className={cn('inline-flex flex-wrap items-center gap-2', className)}
     >
       {options.map((option) => {
@@ -41,17 +45,19 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border font-semibold transition-all duration-150',
+              'inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50',
               size === 'sm' ? 'h-8 px-3.5 text-xs' : 'h-10 px-4 text-sm',
               active
-                ? 'btn-3d btn-edge-ink border-transparent bg-ink text-bg'
-                : 'border-border text-muted hover:border-border-strong hover:text-ink',
+                ? 'btn-3d btn-edge-ink border-transparent bg-ink font-bold text-bg'
+                : 'border-border-control bg-surface font-semibold text-muted hover:border-ink hover:text-ink',
             )}
           >
             {option.icon}
             {option.label}
+            {active ? <Check className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
           </button>
         );
       })}

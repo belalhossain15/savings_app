@@ -80,11 +80,11 @@ function HistoryRow({
     <li className="card-3d flex flex-col gap-3 rounded-[22px] border border-border bg-surface p-3.5 transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-4">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="grid w-[52px] shrink-0 place-items-center rounded-2xl bg-primary-soft py-2 text-ink">
-          <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] opacity-70">
+          <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-ink-soft">
             {weekdayShort(entry.savedDate)}
           </span>
           <span className="mt-1 text-xl font-semibold leading-none tracking-tight">{parts.day}</span>
-          <span className="mt-1 text-[10px] font-medium leading-none opacity-70">
+          <span className="mt-1 text-[10px] font-medium leading-none text-ink-soft">
             {monthName(parts.month, true)}
           </span>
         </div>

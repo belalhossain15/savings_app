@@ -17,11 +17,21 @@ interface Particle {
   wobbleSpeed: number;
 }
 
-const COLORS = ['#6C4BF4', '#9C86FF', '#16A874', '#3DDC97', '#F5A524', '#F27BA8', '#63C5FF', '#FFFFFF'];
+const FALLBACK_COLORS = ['#c9f24d', '#27b36a', '#8fb8ff', '#ffb45c', '#ff9aa2', '#ffffff'];
+const COLOR_TOKENS = ['--primary', '--accent', '--tile-blue', '--tile-orange', '--tile-rose', '--on-ink-card'];
+
+/** Read the current theme's brand/status colours so the burst follows light/dark tokens. */
+function readPalette(): string[] {
+  const styles = getComputedStyle(document.documentElement);
+  const colors = COLOR_TOKENS.map((token) => styles.getPropertyValue(token).trim()).filter(Boolean);
+  return colors.length > 0 ? colors : FALLBACK_COLORS;
+}
 
 export function fireConfetti(): void {
   if (typeof window === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const palette = readPalette();
 
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -56,7 +66,7 @@ export function fireConfetti(): void {
       vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
       vy: Math.sin(angle) * speed,
       size: 5 + Math.random() * 7,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)] ?? '#6C4BF4',
+      color: palette[Math.floor(Math.random() * palette.length)] ?? '#c9f24d',
       rotation: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.35,
       shape: kind < 0.55 ? 'rect' : kind < 0.8 ? 'ribbon' : 'circle',

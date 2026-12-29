@@ -56,14 +56,14 @@ export function ChallengeGrid({
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden
-            className="grid size-5 place-items-center rounded-md bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
+            className="grid size-5 place-items-center rounded-md border border-primary-ink bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
           >
             7
           </span>
           Saved &amp; struck off
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-5 rounded-md border border-border bg-surface" />
+          <span aria-hidden className="size-5 rounded-md border border-border-control bg-surface" />
           Not saved yet
         </span>
         <span className="ms-auto font-semibold text-ink-soft tabular-nums">
@@ -98,12 +98,12 @@ export function ChallengeGrid({
                 else if (canAddNumber) onAddNumber(number);
               }}
               className={cn(
-                'grid h-8 place-items-center rounded-[10px] border text-[11px] font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-1 focus-visible:ring-offset-surface sm:h-9 sm:text-xs',
+                'grid h-8 place-items-center rounded-[10px] border text-[11px] font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:h-9 sm:text-xs',
                 saved
-                  ? 'border-transparent bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
+                  ? 'border-primary-ink bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
                   : canAddNumber
-                    ? 'border-border bg-surface text-ink-soft hover:border-border-strong hover:bg-surface-2'
-                    : 'cursor-default border-dashed border-border bg-surface text-muted/70',
+                    ? 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-2'
+                    : 'cursor-default border-dashed border-border-control bg-surface text-muted',
               )}
             >
               {number}

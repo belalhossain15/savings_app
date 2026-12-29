@@ -175,7 +175,7 @@ function ChallengeEditForm({
                     'grid h-8 place-items-center rounded-[10px] border text-[11.5px] font-bold tabular-nums transition-colors',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
-                      : 'border-border bg-surface text-ink-soft hover:border-border-strong hover:bg-surface-3',
+                      : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
                   )}
                 >
                   {number}

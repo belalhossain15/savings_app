@@ -38,8 +38,8 @@ function DayTile({
       className={cn(
         'flex min-w-0 flex-col items-center gap-1 rounded-[18px] border px-0 py-2.5 text-center transition-colors',
         completed && 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]',
-        pending && 'border-dashed border-warning/70 bg-warning-soft',
-        missed && 'border-dashed border-border-strong/80',
+        pending && 'border-dashed border-warning-strong bg-warning-soft',
+        missed && 'border-dashed border-border-control',
         !completed && !pending && !missed && 'border-border bg-surface-2',
       )}
       title={`${relative ?? weekdayShort(point.date)} · ${label}`}
@@ -48,7 +48,7 @@ function DayTile({
       <span
         className={cn(
           'text-[10px] font-extrabold uppercase tracking-[0.06em]',
-          completed ? 'text-on-primary/70' : pending ? 'text-warning-strong' : 'text-muted',
+          completed ? 'text-on-primary-muted' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
         {relative === 'Today' ? 'Today' : weekdayShort(point.date)}

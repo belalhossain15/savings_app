@@ -38,7 +38,7 @@ export function ProgressBar({
       aria-valuemax={100}
       aria-valuenow={Math.round(pct)}
       className={cn(
-        'w-full overflow-hidden rounded-full bg-surface-3 shadow-[inset_0_1px_2px_rgba(19,24,17,0.08)]',
+        'w-full overflow-hidden rounded-full border border-border-control bg-surface-3 shadow-[var(--progress-track-shadow)]',
         size === 'sm' ? 'h-2' : size === 'lg' ? 'h-4' : 'h-3',
         trackClassName,
         className,
@@ -46,10 +46,9 @@ export function ProgressBar({
     >
       <div
         className={cn(
-          'h-full rounded-full shadow-[inset_0_2px_0_rgba(255,255,255,0.28)] transition-[width] duration-700 ease-out',
+          'h-full rounded-full shadow-[var(--progress-fill-highlight)] transition-[width] duration-700 ease-out',
           TONES[tone],
-          striped &&
-            'bg-[linear-gradient(45deg,rgba(255,255,255,0.22)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.22)_50%,rgba(255,255,255,0.22)_75%,transparent_75%,transparent)] bg-[length:14px_14px]',
+          striped && 'progress-striped',
         )}
         style={{ width: `${pct}%` }}
       />

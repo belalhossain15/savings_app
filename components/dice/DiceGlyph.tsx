@@ -24,7 +24,7 @@ export function DiceGlyph({
         width="36"
         height="34"
         rx="10"
-        fill={muted ? 'var(--border)' : 'var(--edge-card)'}
+        fill={muted ? 'var(--border-strong)' : 'var(--edge-card)'}
       />
       <rect
         x="2"
@@ -33,7 +33,7 @@ export function DiceGlyph({
         height="34"
         rx="10"
         fill={muted ? 'var(--surface-2)' : 'var(--dice-face)'}
-        stroke={muted ? 'var(--border-strong)' : 'var(--border-strong)'}
+        stroke="var(--border-control)"
         strokeWidth="1.5"
       />
       {PIP_LAYOUTS[value].map(([row, col]) => (
@@ -43,7 +43,6 @@ export function DiceGlyph({
           cy={(COORDS[row] ?? CENTER) - 1.5}
           r="3.2"
           fill={muted ? 'var(--muted)' : 'var(--dice-pip)'}
-          fillOpacity={muted ? 0.65 : 1}
         />
       ))}
     </svg>

@@ -22,12 +22,12 @@ export function BottomNav() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className="group flex w-full min-w-0 flex-col items-center justify-center gap-1"
+                className="group flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl focus-visible:outline-ring-on-dark"
               >
                 <span
                   className={cn(
                     'grid h-10 w-full max-w-[56px] place-items-center rounded-full transition-colors duration-200',
-                    active ? 'bg-primary text-on-primary' : 'text-white/60 group-hover:text-white',
+                    active ? 'bg-primary text-on-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >
                   <Icon className="size-[21px]" strokeWidth={active ? 2.5 : 2} aria-hidden />
@@ -35,7 +35,7 @@ export function BottomNav() {
                 <span
                   className={cn(
                     'max-w-full truncate text-[10px] font-bold leading-none transition-colors',
-                    active ? 'text-primary' : 'text-white/55 group-hover:text-white/80',
+                    active ? 'text-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >
                   {item.mobileLabel ?? item.label}

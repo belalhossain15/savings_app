@@ -2,16 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { CalendarClock, Check, ListChecks, RotateCcw, Target } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Button, onDarkSurfaceClass } from '@/components/ui/Button';
 import type { ChallengeProgress } from '@/lib/challenge/engine';
 import { CHALLENGE_365_TOTAL_MINOR } from '@/lib/config';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium, toDateKey } from '@/lib/savings/dates';
 import type { ChallengeRound } from '@/types/domain';
 import { cn } from '@/lib/utils';
-
-const GHOST_ON_DARK =
-  'bg-white/10 font-bold text-white hover:bg-white/15 hover:text-white';
 
 function ProgressRing({ percent, count }: { percent: number; count: number }) {
   const radius = 52;
@@ -26,7 +23,7 @@ function ProgressRing({ percent, count }: { percent: number; count: number }) {
         role="img"
         aria-label={`${count} of 365 amounts saved, ${percent}%`}
       >
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="9" />
+        <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--ink-card-border-strong)" strokeWidth="9" />
         <circle
           cx="60"
           cy="60"
@@ -41,8 +38,8 @@ function ProgressRing({ percent, count }: { percent: number; count: number }) {
         />
       </svg>
       <div className="relative text-center">
-        <p className="text-[34px] font-extrabold leading-none tracking-tight text-white tabular-nums">{percent}%</p>
-        <p className="mt-1.5 text-xs font-semibold text-white/60 tabular-nums">{count} of 365</p>
+        <p className="text-[34px] font-extrabold leading-none tracking-tight text-on-ink-card tabular-nums">{percent}%</p>
+        <p className="mt-1.5 text-xs font-semibold text-on-ink-card-muted tabular-nums">{count} of 365</p>
       </div>
     </div>
   );
@@ -60,8 +57,8 @@ function StatusPill({
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em]',
         tone === 'complete' && 'bg-primary text-on-primary',
-        tone === 'active' && 'bg-white/10 text-[#d9fb6a]',
-        tone === 'muted' && 'bg-white/10 text-white/65',
+        tone === 'active' && 'bg-ink-card-fill text-on-ink-card-accent',
+        tone === 'muted' && 'bg-ink-card-fill text-on-ink-card-muted',
       )}
     >
       {tone === 'active' ? <span className="size-1.5 rounded-full bg-primary" aria-hidden /> : null}
@@ -72,12 +69,12 @@ function StatusPill({
 
 function HeroStat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl bg-white/[0.07] px-3.5 py-3">
-      <dt className="text-[11px] font-bold uppercase tracking-[0.07em] text-white/50">{label}</dt>
-      <dd className="mt-1.5 break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-white tabular-nums sm:text-[22px]">
+    <div className="rounded-2xl bg-ink-card-fill-subtle px-3.5 py-3">
+      <dt className="text-[11px] font-bold uppercase tracking-[0.07em] text-on-ink-card-muted">{label}</dt>
+      <dd className="mt-1.5 break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-on-ink-card tabular-nums sm:text-[22px]">
         {value}
       </dd>
-      <dd className="mt-1.5 break-words text-[11px] leading-snug text-white/45">{hint}</dd>
+      <dd className="mt-1.5 break-words text-[11px] leading-snug text-on-ink-card-muted">{hint}</dd>
     </div>
   );
 }
@@ -142,7 +139,7 @@ export function ChallengeSummary({
     body = `You saved ${formatBDT(savedMinor)} across ${activeCount} of 365 amounts in this round. It is kept as read-only history — your current challenge is tracked separately.`;
     note = 'Past rounds can’t be edited. Open the current round to keep saving.';
     actions = currentRound ? (
-      <Button size="lg" className={cn('w-full sm:w-auto', GHOST_ON_DARK)} onClick={onBackToCurrent}>
+      <Button variant="on-dark" size="lg" className="w-full font-bold sm:w-auto" onClick={onBackToCurrent}>
         <RotateCcw className="size-4" aria-hidden />
         Back to current challenge
       </Button>
@@ -172,8 +169,9 @@ export function ChallengeSummary({
         </Button>
         {missedCount > 0 ? (
           <Button
+            variant="on-dark"
             size="lg"
-            className={cn('w-full sm:w-auto', GHOST_ON_DARK)}
+            className="w-full font-bold sm:w-auto"
             onClick={onCatchUp}
           >
             <CalendarClock className="size-[18px]" aria-hidden />
@@ -201,7 +199,10 @@ export function ChallengeSummary({
     actions = (
       <a
         href="#challenge-history"
-        className="inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-white/10 px-6 text-[15px] font-bold text-white transition-colors hover:bg-white/15 sm:w-auto"
+        className={cn(
+          'inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition-colors sm:w-auto',
+          onDarkSurfaceClass,
+        )}
       >
         <ListChecks className="size-[18px]" aria-hidden />
         See all savings
@@ -214,7 +215,7 @@ export function ChallengeSummary({
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="order-2 min-w-0 flex-1 lg:order-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-card-fill px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-on-ink-card-accent">
               <Target className="size-3.5" strokeWidth={2.6} aria-hidden />
               365-Day Challenge
             </span>
@@ -223,14 +224,14 @@ export function ChallengeSummary({
 
           <h2
             id="challenge-hero-heading"
-            className="mt-3.5 break-words text-balance text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[36px]"
+            className="mt-3.5 break-words text-balance text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[36px]"
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-lg break-words text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
+          <p className="mt-2.5 max-w-lg break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
 
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">{actions}</div>
-          <p className="mt-3 break-words text-xs leading-relaxed text-white/50">{note}</p>
+          <p className="mt-3 break-words text-xs leading-relaxed text-on-ink-card-muted">{note}</p>
         </div>
 
         <div className="order-1 lg:order-2">
@@ -238,7 +239,7 @@ export function ChallengeSummary({
         </div>
       </div>
 
-      <dl className="mt-7 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-4 sm:gap-3">
+      <dl className="mt-7 grid grid-cols-2 gap-2.5 border-t border-ink-card-border pt-5 sm:grid-cols-4 sm:gap-3">
         <HeroStat
           label="Saved"
           value={formatBDT(savedMinor)}

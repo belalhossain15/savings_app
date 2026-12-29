@@ -131,14 +131,21 @@ function HistoryRow({
         <div
           className={cn(
             'grid w-[52px] shrink-0 place-items-center rounded-2xl py-2',
-            completed ? 'bg-primary-soft text-ink' : 'border border-dashed border-border-strong text-muted',
+            completed ? 'bg-primary-soft text-ink' : 'border border-dashed border-border-control text-muted',
           )}
         >
-          <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] opacity-70">
+          <span
+            className={cn(
+              'text-[10px] font-medium uppercase leading-none tracking-[0.08em]',
+              completed && 'text-ink-soft',
+            )}
+          >
             {weekdayShort(roll.rollDate)}
           </span>
           <span className="mt-1 text-xl font-semibold leading-none tracking-tight text-ink">{parts.day}</span>
-          <span className="mt-1 text-[10px] font-medium leading-none opacity-70">{monthName(parts.month, true)}</span>
+          <span className={cn('mt-1 text-[10px] font-medium leading-none', completed && 'text-ink-soft')}>
+            {monthName(parts.month, true)}
+          </span>
         </div>
 
         <DiceGlyph value={roll.diceResult} className="size-9" muted={!completed} />

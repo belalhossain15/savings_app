@@ -248,8 +248,8 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
                       ? interactive
                         ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                         : 'border-transparent bg-surface-3 text-ink'
-                      : 'border-border bg-transparent text-muted',
-                    interactive ? 'cursor-pointer hover:border-border-strong' : 'cursor-default',
+                      : 'border-border-control bg-transparent text-muted',
+                    interactive ? 'cursor-pointer hover:border-ink' : 'cursor-default',
                   )}
                 >
                   {WEEKDAYS_SHORT[day]}

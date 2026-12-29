@@ -1,11 +1,12 @@
 'use client';
 
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { CircleAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /** Shared input styling (also used by Select and Textarea). */
 export const inputBaseClass =
-  'w-full rounded-2xl border border-transparent bg-surface-2 px-4 text-[15px] font-medium text-ink placeholder:text-muted/80 outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ink/35 focus:bg-surface focus:ring-4 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-55 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/15';
+  'w-full rounded-2xl border border-border-control bg-surface-2 px-4 text-[15px] font-medium text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ring focus:bg-surface focus:ring-4 focus:ring-[color:var(--focus-ring-soft)] disabled:cursor-not-allowed disabled:bg-surface-3 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-[color:var(--danger-ring-soft)]';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;
@@ -21,7 +22,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={cn('relative', wrapperClassName)}>
       {leadingIcon ? (
-        <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]">
+        <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]" aria-hidden>
           {leadingIcon}
         </span>
       ) : null}
@@ -77,8 +78,9 @@ export function Field({ label, htmlFor, hint, error, action, className, children
       </div>
       {children}
       {error ? (
-        <p role="alert" className="text-[13px] font-medium leading-snug text-danger-strong">
-          {error}
+        <p role="alert" className="flex items-start gap-1.5 text-[13px] font-medium leading-snug text-danger-strong">
+          <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          <span className="min-w-0">{error}</span>
         </p>
       ) : hint ? (
         <p className="text-[13px] leading-snug text-muted">{hint}</p>

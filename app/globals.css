@@ -19,13 +19,14 @@
 
   --ink: #131811;
   --ink-soft: #3f4639;
-  --muted: #747b6c;
+  --muted: #5a6153;
 
   --primary: #c9f24d;
   --primary-strong: #b2e02f;
   --primary-soft: #edf9c9;
   --primary-ink: #3f5c00;
   --on-primary: #131811;
+  --on-primary-muted: #3a4129;
 
   --accent: #27b36a;
   --accent-strong: #0c7a46;
@@ -36,18 +37,41 @@
   --warning-strong: #9a4c00;
   --warning-soft: #ffefdb;
 
-  --danger: #f0565e;
+  --danger: #d23e48;
   --danger-strong: #b32630;
   --danger-soft: #ffe4e5;
   --on-danger: #ffffff;
 
   --border: #e9e5d9;
   --border-strong: #d6d0c0;
+  --border-control: #767266;
   --ring: #131811;
+  --ring-on-dark: #c9f24d;
+  --focus-ring-soft: rgba(19, 24, 17, 0.16);
+  --danger-ring-soft: rgba(210, 62, 72, 0.18);
 
   /* The near-black card surface (hero card, bottom nav, dark pills) */
   --ink-card: #141a12;
   --on-ink-card: #ffffff;
+  --on-ink-card-muted: #d3d9cc;
+  --on-ink-card-warning: #ffd9a6;
+  --on-ink-card-accent: #d9fb6a;
+  --ink-card-border: rgba(255, 255, 255, 0.1);
+  --ink-card-border-strong: rgba(255, 255, 255, 0.16);
+  --ink-card-fill: rgba(255, 255, 255, 0.1);
+  --ink-card-fill-subtle: rgba(255, 255, 255, 0.07);
+  --ink-card-fill-hover: rgba(255, 255, 255, 0.16);
+
+  /* Brand mark — kept stable across themes */
+  --logo-bg-start: #dcfb72;
+  --logo-bg-end: #b4de36;
+  --logo-lip: #86ae1d;
+  --logo-border: rgba(255, 255, 255, 0.45);
+  --logo-die-hi: #ffffff;
+  --logo-die-lo: #eef0e2;
+  --logo-shadow: #3d5405;
+  --logo-pip: #131811;
+  --logo-pip-center: #557a08;
 
   /* Saturated decorative icon tiles */
   --tile-lime: #c9f24d;
@@ -68,7 +92,6 @@
 
   /* 3D edges: the solid "side" under chunky buttons and presses */
   --edge-primary: #93bb22;
-  --edge-accent: #148a52;
   --edge-secondary: #cfc9b8;
   --edge-soft: #cfe39a;
   --edge-danger: #b8242e;
@@ -78,12 +101,19 @@
   --elevation-card: 0 16px 36px -26px rgba(24, 30, 18, 0.38), 0 1px 2px rgba(24, 30, 18, 0.05);
   --elevation-float: 0 28px 60px -24px rgba(24, 30, 18, 0.34), 0 1px 2px rgba(24, 30, 18, 0.06);
   --elevation-pop: 0 14px 30px -12px rgba(24, 30, 18, 0.25);
+  --elevation-hero: 0 26px 52px -28px rgba(8, 12, 6, 0.6);
   --elevation-button: none;
 
-  --blob-a: rgba(201, 242, 77, 0.42);
-  --blob-b: rgba(255, 196, 120, 0.24);
-  --blob-c: rgba(143, 184, 255, 0.2);
+  --hero-glow-a: rgba(201, 242, 77, 0.2);
+  --hero-glow-b: rgba(143, 184, 255, 0.12);
   --dot: rgba(19, 24, 17, 0.055);
+
+  /* Reusable control shadows */
+  --switch-track-shadow: inset 0 1px 2px rgba(19, 24, 17, 0.12);
+  --switch-knob-shadow: 0 1px 3px rgba(19, 24, 17, 0.3);
+  --progress-track-shadow: inset 0 1px 2px rgba(19, 24, 17, 0.08);
+  --progress-fill-highlight: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+  --progress-stripe: rgba(255, 255, 255, 0.22);
 
   --dice-face-hi: #ffffff;
   --dice-face: #fbfbf7;
@@ -111,13 +141,14 @@
 
   --ink: #f6f7f0;
   --ink-soft: #c9cec0;
-  --muted: #919a89;
+  --muted: #a3ac9b;
 
   --primary: #c9f24d;
   --primary-strong: #d9fb6a;
   --primary-soft: #2a3414;
   --primary-ink: #d7f56a;
   --on-primary: #131811;
+  --on-primary-muted: #3a4129;
 
   --accent: #4fe0a3;
   --accent-strong: #86efc0;
@@ -135,7 +166,10 @@
 
   --border: #2a3124;
   --border-strong: #3a4332;
+  --border-control: #839078;
   --ring: #c9f24d;
+  --focus-ring-soft: rgba(201, 242, 77, 0.24);
+  --danger-ring-soft: rgba(255, 123, 130, 0.26);
 
   --ink-card: #070a06;
   --on-ink-card: #ffffff;
@@ -156,7 +190,6 @@
   --heat-3: #c9f24d;
 
   --edge-primary: #7a9a1f;
-  --edge-accent: #1f9c6e;
   --edge-secondary: #12160f;
   --edge-soft: #3d4d18;
   --edge-danger: #b33a42;
@@ -166,12 +199,13 @@
   --elevation-card: 0 18px 40px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --elevation-float: 0 28px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.045);
   --elevation-pop: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+  --elevation-hero: 0 26px 52px -28px rgba(0, 0, 0, 0.75);
   --elevation-button: none;
 
-  --blob-a: rgba(170, 210, 60, 0.11);
-  --blob-b: rgba(255, 170, 90, 0.06);
-  --blob-c: rgba(90, 140, 255, 0.07);
   --dot: rgba(220, 240, 180, 0.045);
+
+  --switch-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  --switch-knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 
   --bar-muted: #2f3828;
   --pie-track: #262e20;
@@ -203,6 +237,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-primary-ink: var(--primary-ink);
   --color-on-primary: var(--on-primary);
+  --color-on-primary-muted: var(--on-primary-muted);
 
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
@@ -220,9 +255,20 @@
 
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-ring: var(--ring);
+  --color-ring-on-dark: var(--ring-on-dark);
 
   --color-ink-card: var(--ink-card);
   --color-on-ink-card: var(--on-ink-card);
+  --color-on-ink-card-muted: var(--on-ink-card-muted);
+  --color-on-ink-card-warning: var(--on-ink-card-warning);
+  --color-on-ink-card-accent: var(--on-ink-card-accent);
+  --color-ink-card-border: var(--ink-card-border);
+  --color-ink-card-border-strong: var(--ink-card-border-strong);
+  --color-ink-card-fill: var(--ink-card-fill);
+  --color-ink-card-fill-subtle: var(--ink-card-fill-subtle);
+  --color-ink-card-fill-hover: var(--ink-card-fill-hover);
 
   --color-tile-lime: var(--tile-lime);
   --color-tile-blue: var(--tile-blue);
@@ -288,7 +334,7 @@
   }
 
   input[type="time"]::-webkit-calendar-picker-indicator {
-    opacity: 0.55;
+    opacity: 0.7;
     cursor: pointer;
   }
 
@@ -319,7 +365,8 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   App background (warm cream paper with faint lime + warm glows)
+   App background (flat cream/forest paper with a faint dotted texture)
+   Decorative multi-colour blobs were removed so content keeps hierarchy.
    ───────────────────────────────────────────────────────────────────────────── */
 
 .app-bg {
@@ -328,11 +375,7 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(46% 34% at 98% 0%, var(--blob-a), transparent 72%),
-    radial-gradient(40% 32% at 0% 26%, var(--blob-b), transparent 74%),
-    radial-gradient(54% 40% at 50% 106%, var(--blob-c), transparent 72%),
-    var(--bg);
+  background: var(--bg);
 }
 
 .app-bg__dots {
@@ -664,11 +707,13 @@ dialog.modal--center[open] .modal-panel {
   box-shadow: 0 1px 0 0 var(--btn-edge);
 }
 
+.btn-3d:disabled {
+  box-shadow: none;
+  transform: none;
+}
+
 .btn-edge-primary {
   --btn-edge: var(--edge-primary);
-}
-.btn-edge-accent {
-  --btn-edge: var(--edge-accent);
 }
 .btn-edge-secondary {
   --btn-edge: var(--edge-secondary);
@@ -693,13 +738,42 @@ dialog.modal--center[open] .modal-panel {
   position: relative;
   overflow: hidden;
   border-radius: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  border: 1px solid var(--ink-card-border);
+  color: var(--on-ink-card);
   background:
-    radial-gradient(62% 56% at 76% 22%, rgba(201, 242, 77, 0.2), transparent 70%),
-    radial-gradient(50% 46% at 8% 100%, rgba(143, 184, 255, 0.12), transparent 72%),
+    radial-gradient(62% 56% at 76% 22%, var(--hero-glow-a), transparent 70%),
+    radial-gradient(50% 46% at 8% 100%, var(--hero-glow-b), transparent 72%),
     var(--ink-card);
-  box-shadow: 0 26px 52px -28px rgba(8, 12, 6, 0.6);
+  box-shadow: var(--elevation-hero);
+}
+
+.dice-hero :focus-visible {
+  outline-color: var(--ring-on-dark);
+}
+
+/* Hatched (non-colour-only) cue for a rolled-but-unconfirmed heatmap day. */
+.heat-pending {
+  background-color: var(--warning-soft);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--warning-strong) 0 1.2px,
+    transparent 1.2px 5px
+  );
+}
+
+/* Token-driven stripe overlay for progress bars. */
+.progress-striped {
+  background-image: linear-gradient(
+    45deg,
+    var(--progress-stripe) 25%,
+    transparent 25%,
+    transparent 50%,
+    var(--progress-stripe) 50%,
+    var(--progress-stripe) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 14px 14px;
 }
 
 /* ── 3D coin ─────────────────────────────────────────────────────────────── */

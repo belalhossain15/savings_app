@@ -24,8 +24,10 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50',
-        checked ? 'bg-primary shadow-[inset_0_1px_2px_rgba(0,0,0,0.14)]' : 'bg-surface-3 shadow-[inset_0_1px_2px_rgba(19,24,17,0.12)]',
+        'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50',
+        checked
+          ? 'border-transparent bg-primary shadow-[var(--switch-track-shadow)]'
+          : 'border-border-control bg-surface-3 shadow-[var(--switch-track-shadow)]',
         className,
       )}
       {...aria}
@@ -33,8 +35,8 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       <span
         aria-hidden
         className={cn(
-          'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[0_1px_3px_rgba(19,24,17,0.3)] transition-[inset-inline-start] duration-200 ease-out',
-          checked ? 'start-[24px] bg-ink-card' : 'start-1 bg-white',
+          'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[var(--switch-knob-shadow)] transition-[inset-inline-start] duration-200 ease-out',
+          checked ? 'start-[24px] bg-ink-card' : 'start-1 bg-on-ink-card ring-1 ring-border-control',
         )}
       />
     </button>

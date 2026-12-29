@@ -387,7 +387,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
         </Field>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <Button type="submit" variant="accent" loading={busy} className="sm:w-auto">
+          <Button type="submit" loading={busy} className="sm:w-auto">
             {busy ? null : <RefreshCw className="size-4" aria-hidden />}
             {busy ? 'Syncing…' : 'Sync now'}
           </Button>
