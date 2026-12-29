@@ -74,10 +74,10 @@ function HeroStat({ label, value, hint }: { label: string; value: string; hint: 
   return (
     <div className="rounded-2xl bg-white/[0.07] px-3.5 py-3">
       <dt className="text-[11px] font-bold uppercase tracking-[0.07em] text-white/50">{label}</dt>
-      <dd className="mt-1.5 truncate text-[19px] font-extrabold leading-none tracking-tight text-white tabular-nums sm:text-[22px]">
+      <dd className="mt-1.5 break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-white tabular-nums sm:text-[22px]">
         {value}
       </dd>
-      <dd className="mt-1.5 truncate text-[11px] leading-none text-white/45">{hint}</dd>
+      <dd className="mt-1.5 break-words text-[11px] leading-snug text-white/45">{hint}</dd>
     </div>
   );
 }
@@ -223,14 +223,14 @@ export function ChallengeSummary({
 
           <h2
             id="challenge-hero-heading"
-            className="mt-3.5 text-balance text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[36px]"
+            className="mt-3.5 break-words text-balance text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[36px]"
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
+          <p className="mt-2.5 max-w-lg break-words text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
 
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">{actions}</div>
-          <p className="mt-3 text-xs leading-relaxed text-white/50">{note}</p>
+          <p className="mt-3 break-words text-xs leading-relaxed text-white/50">{note}</p>
         </div>
 
         <div className="order-1 lg:order-2">

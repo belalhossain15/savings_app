@@ -44,7 +44,7 @@ export function ChallengeAuditDialog({
           className="py-6"
         />
       ) : (
-        <div className="max-h-[60vh] overflow-y-auto pr-1">
+        <div className="max-h-[60vh] overflow-y-auto pe-1">
           <ChallengeAuditTimeline logs={logs} timeZone={timeZone} />
         </div>
       )}

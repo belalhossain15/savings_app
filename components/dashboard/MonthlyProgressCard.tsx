@@ -48,14 +48,14 @@ export function MonthlyProgressCard({
       />
 
       <div className="mt-5 flex flex-1 flex-col justify-center">
-        <div className="flex items-end justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
             <p className="text-[13px] text-muted">Saved this month</p>
-            <p className="mt-1.5 text-[32px] font-extrabold leading-none tracking-tight text-ink">
+            <p className="mt-1.5 break-words text-[32px] font-extrabold leading-[1.05] tracking-tight text-ink">
               {formatBDT(stats.thisMonthMinor)}
             </p>
           </div>
-          <p className="pb-1 text-right text-[13px] leading-snug text-muted">
+          <p className="pb-1 text-end text-[13px] leading-snug text-muted">
             <span className="font-bold text-ink">{stats.monthCompletedDays}</span> of {stats.monthElapsedDays} days
             <br />
             saved so far
@@ -69,9 +69,9 @@ export function MonthlyProgressCard({
           label="Days saved this month"
           className="mt-4"
         />
-        <div className="mt-2.5 flex items-center justify-between text-xs text-muted">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted">
           <span>{pct}% of days elapsed</span>
-          <span>
+          <span className="text-end">
             {daysLeft === 0
               ? 'Every day so far is saved'
               : `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left`}

@@ -84,7 +84,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
       disabled={!interactive}
       aria-label={cellAriaLabel(cell)}
       className={cn(
-        'group relative flex min-h-[76px] flex-col items-center justify-between gap-1 rounded-[18px] border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-left',
+        'group relative flex min-h-[76px] flex-col items-center justify-between gap-1 rounded-[18px] border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-start',
         variant,
         interactive && 'cursor-pointer active:scale-[0.98]',
       )}
@@ -142,9 +142,9 @@ function MonthStat({
     <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
       <div className="flex items-center gap-3">
         <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
-        <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-soft">{label}</p>
+        <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
-      <p className="mt-3.5 truncate text-[22px] font-extrabold leading-none tracking-tight text-ink sm:text-[26px]">{value}</p>
+      <p className="mt-3.5 break-words text-[22px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[26px]">{value}</p>
     </div>
   );
 }
@@ -218,10 +218,13 @@ export function CalendarView() {
             onClick={goPrev}
             disabled={!canGoPrev}
           >
-            <ChevronLeft className="size-5" aria-hidden />
+            <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden />
           </IconButton>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl" aria-live="polite">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2">
+            <h2
+              className="min-w-0 break-words text-center text-xl font-extrabold tracking-tight text-ink sm:text-2xl"
+              aria-live="polite"
+            >
               {formatMonthYear(activeMonthKey)}
             </h2>
             {!isCurrentMonth ? (
@@ -237,7 +240,7 @@ export function CalendarView() {
             onClick={goNext}
             disabled={!canGoNext}
           >
-            <ChevronRight className="size-5" aria-hidden />
+            <ChevronRight className="size-5 rtl:rotate-180" aria-hidden />
           </IconButton>
         </div>
 
@@ -246,7 +249,7 @@ export function CalendarView() {
             <div
               key={label}
               role="columnheader"
-              className="pb-1 text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:pl-1 sm:text-left sm:text-[11px]"
+              className="pb-1 text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:ps-1 sm:text-start sm:text-[11px]"
             >
               <span className="sm:hidden">{label.slice(0, 1)}</span>
               <span className="hidden sm:inline">{label}</span>

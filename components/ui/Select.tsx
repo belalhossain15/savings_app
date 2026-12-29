@@ -26,7 +26,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <select
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(inputBaseClass, 'h-12 cursor-pointer appearance-none truncate pr-10', className)}
+        className={cn(inputBaseClass, 'h-12 cursor-pointer appearance-none truncate pe-10', className)}
         {...props}
       >
         {options.map((option) => (
@@ -37,7 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       </select>
       <ChevronDown
         aria-hidden
-        className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
       />
     </div>
   );

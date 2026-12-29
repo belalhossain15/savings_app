@@ -21,17 +21,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={cn('relative', wrapperClassName)}>
       {leadingIcon ? (
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]">
+        <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]">
           {leadingIcon}
         </span>
       ) : null}
       <input
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(inputBaseClass, 'h-12', leadingIcon && 'pl-11', trailing && 'pr-12', className)}
+        className={cn(inputBaseClass, 'h-12', leadingIcon && 'ps-11', trailing && 'pe-12', className)}
         {...props}
       />
-      {trailing ? <span className="absolute right-2 top-1/2 -translate-y-1/2">{trailing}</span> : null}
+      {trailing ? <span className="absolute end-2 top-1/2 -translate-y-1/2">{trailing}</span> : null}
     </div>
   );
 });
@@ -69,11 +69,11 @@ export interface FieldProps {
 export function Field({ label, htmlFor, hint, error, action, className, children }: FieldProps) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor={htmlFor} className="text-sm font-semibold text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <label htmlFor={htmlFor} className="min-w-0 break-words text-sm font-semibold text-ink">
           {label}
         </label>
-        {action}
+        {action ? <div className="shrink-0">{action}</div> : null}
       </div>
       {children}
       {error ? (

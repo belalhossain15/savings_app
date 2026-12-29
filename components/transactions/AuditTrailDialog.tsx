@@ -24,7 +24,7 @@ function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: stri
   const after = log.newValue?.amountMinor ?? null;
   return (
     <li className="relative flex gap-3.5 pb-5 last:pb-0">
-      <span className="absolute left-[17px] top-10 h-[calc(100%-2.5rem)] w-px bg-border last:hidden" aria-hidden />
+      <span className="absolute start-[17px] top-10 h-[calc(100%-2.5rem)] w-px bg-border last:hidden" aria-hidden />
       <span className={cn('relative grid size-9 shrink-0 place-items-center rounded-full', meta.tone)}>
         <Icon className="size-[18px]" aria-hidden />
       </span>

@@ -93,9 +93,9 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
             placeholder="10"
             invalid={Boolean(validationError || submitError)}
             leadingIcon={<span className="text-[15px] font-bold text-ink-soft">৳</span>}
-            className="pr-28"
+            className="pe-28"
             trailing={
-              <Button type="submit" size="sm" loading={saving} disabled={!dirty} className="mr-0.5">
+              <Button type="submit" size="sm" loading={saving} disabled={!dirty} className="me-0.5">
                 {saving ? null : 'Save'}
               </Button>
             }

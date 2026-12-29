@@ -47,7 +47,7 @@ function ErrorScreen({ message, onRetry }: { message: string | null; onRetry: ()
           <TriangleAlert className="size-5" aria-hidden />
         </span>
         <h1 className="mt-4 text-xl font-extrabold tracking-tight text-ink">We couldn&apos;t load your savings</h1>
-        <Alert tone="danger" className="mt-4 text-left">
+        <Alert tone="danger" className="mt-4 text-start">
           {message ?? 'Something went wrong while reading the data saved in this browser.'}
         </Alert>
         <Button className="mt-5 w-full" onClick={onRetry}>

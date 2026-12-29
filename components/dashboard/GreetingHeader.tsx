@@ -22,7 +22,7 @@ export function GreetingHeader({
   return (
     <header className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 truncate text-[13px] font-bold text-muted">{formatDateFull(today)}</p>
+        <p className="min-w-0 break-words text-[13px] font-bold leading-snug text-muted">{formatDateFull(today)}</p>
         <motion.span
           key={currentStreak}
           initial={{ opacity: 0, scale: 0.86 }}
@@ -36,7 +36,7 @@ export function GreetingHeader({
           {currentStreak > 0 ? `${currentStreak}-day streak` : 'Start a streak'}
         </motion.span>
       </div>
-      <h1 className="text-balance text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[38px]">
+      <h1 className="break-words text-balance text-[30px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[38px]">
         {greeting}, {firstName}
       </h1>
     </header>

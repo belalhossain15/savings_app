@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 export interface TableColumn<T> {
   key: string;
   label: string;
-  align?: 'left' | 'right';
+  align?: 'start' | 'end';
   render: (row: T, index: number) => ReactNode;
 }
 
@@ -22,7 +22,7 @@ export function MiniTable<T>({
 }) {
   return (
     <div className="max-h-[300px] overflow-auto rounded-2xl border border-border">
-      <table className="w-full border-collapse text-left text-[13px]">
+      <table className="w-full border-collapse text-start text-[13px]">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-10 bg-surface-2 text-[11px] uppercase tracking-[0.06em] text-muted">
           <tr>
@@ -30,7 +30,7 @@ export function MiniTable<T>({
               <th
                 key={column.key}
                 scope="col"
-                className={cn('whitespace-nowrap px-3.5 py-2.5 font-bold', column.align === 'right' && 'text-right')}
+                className={cn('whitespace-nowrap px-3.5 py-2.5 font-bold', column.align === 'end' && 'text-end')}
               >
                 {column.label}
               </th>
@@ -45,7 +45,7 @@ export function MiniTable<T>({
                   key={column.key}
                   className={cn(
                     'px-3.5 py-2.5 text-ink-soft',
-                    column.align === 'right' && 'text-right tabular-nums',
+                    column.align === 'end' && 'text-end tabular-nums',
                   )}
                 >
                   {column.render(row, index)}

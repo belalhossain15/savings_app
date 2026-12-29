@@ -17,10 +17,12 @@ export function PageHeader({
   return (
     <header className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
-        <h1 className="text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[36px]">{title}</h1>
-        {subtitle ? <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p> : null}
+        <h1 className="break-words text-pretty text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[36px]">
+          {title}
+        </h1>
+        {subtitle ? <p className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-muted">{subtitle}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
     </header>
   );
 }

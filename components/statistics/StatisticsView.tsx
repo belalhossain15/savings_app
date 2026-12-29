@@ -52,8 +52,8 @@ interface Kpi {
 
 const MONTHLY_COLUMNS: Array<TableColumn<MonthlyPoint>> = [
   { key: 'month', label: 'Month', render: (row) => <span className="font-semibold text-ink">{row.fullLabel}</span> },
-  { key: 'saved', label: 'Saved', align: 'right', render: (row) => formatBDT(row.totalMinor) },
-  { key: 'days', label: 'Saved days', align: 'right', render: (row) => row.completedDays },
+  { key: 'saved', label: 'Saved', align: 'end', render: (row) => formatBDT(row.totalMinor) },
+  { key: 'days', label: 'Saved days', align: 'end', render: (row) => row.completedDays },
 ];
 
 const DAILY_STATE_LABEL: Record<DailyPoint['state'], { label: string; tone: 'accent' | 'warning' | 'neutral' }> = {
@@ -65,7 +65,7 @@ const DAILY_STATE_LABEL: Record<DailyPoint['state'], { label: string; tone: 'acc
 
 const DAILY_COLUMNS: Array<TableColumn<DailyPoint>> = [
   { key: 'date', label: 'Date', render: (row) => <span className="font-semibold text-ink">{formatDateMedium(row.date)}</span> },
-  { key: 'saved', label: 'Saved', align: 'right', render: (row) => (row.state === 'completed' ? formatBDT(row.totalMinor) : '—') },
+  { key: 'saved', label: 'Saved', align: 'end', render: (row) => (row.state === 'completed' ? formatBDT(row.totalMinor) : '—') },
   {
     key: 'state',
     label: 'Status',
@@ -78,8 +78,8 @@ const DAILY_COLUMNS: Array<TableColumn<DailyPoint>> = [
 
 const WEEKLY_COLUMNS: Array<TableColumn<WeeklyPoint>> = [
   { key: 'week', label: 'Week', render: (row) => <span className="font-semibold text-ink">{row.rangeLabel}</span> },
-  { key: 'saved', label: 'Saved', align: 'right', render: (row) => formatBDT(row.totalMinor) },
-  { key: 'days', label: 'Days saved', align: 'right', render: (row) => `${row.completedDays} / 7` },
+  { key: 'saved', label: 'Saved', align: 'end', render: (row) => formatBDT(row.totalMinor) },
+  { key: 'days', label: 'Days saved', align: 'end', render: (row) => `${row.completedDays} / 7` },
   {
     key: 'note',
     label: '',
@@ -96,8 +96,8 @@ interface HeatRow {
 
 const HEAT_COLUMNS: Array<TableColumn<HeatRow>> = [
   { key: 'week', label: 'Week', render: (row) => <span className="font-semibold text-ink">{row.rangeLabel}</span> },
-  { key: 'saved', label: 'Saved', align: 'right', render: (row) => formatBDT(row.totalMinor) },
-  { key: 'days', label: 'Days saved', align: 'right', render: (row) => row.savedDays },
+  { key: 'saved', label: 'Saved', align: 'end', render: (row) => formatBDT(row.totalMinor) },
+  { key: 'days', label: 'Days saved', align: 'end', render: (row) => row.savedDays },
 ];
 
 /** Statistics: nine KPIs plus four visualisations, each with a table alternative. */
@@ -311,7 +311,7 @@ export function StatisticsView() {
           <p className="mt-3 text-xs text-muted">
             {weeklyAverageMinor > 0 ? (
               <>
-                <span className="mr-1 inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning align-middle" aria-hidden />
+                <span className="me-1 inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning align-middle" aria-hidden />
                 8-week average: <span className="font-semibold text-ink">{formatBDT(weeklyAverageMinor)}</span> · this week:{' '}
                 <span className="font-semibold text-ink">{formatBDT(stats.thisWeekMinor)}</span>
               </>

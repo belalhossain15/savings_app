@@ -84,7 +84,7 @@ export function ChallengeMissedDays({
           All 365 amounts are already saved in this challenge, so there is nothing left to add.
         </p>
       ) : !showAll && hiddenCount > 0 ? (
-        <p className="mt-2 text-center text-xs text-muted">
+        <p className="mt-2 text-start text-xs text-muted">
           {hiddenCount} more missed {hiddenCount === 1 ? 'day' : 'days'} hidden
         </p>
       ) : null}

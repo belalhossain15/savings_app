@@ -205,7 +205,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
                 key={address}
                 className="flex items-center justify-between gap-3 rounded-xl bg-surface px-3.5 py-2.5"
               >
-                <code className="min-w-0 truncate text-[14px] font-semibold tracking-tight text-ink">
+                <code className="min-w-0 break-all text-[14px] font-semibold leading-snug tracking-tight text-ink">
                   {address.replace(/^https?:\/\//i, '')}
                 </code>
                 <Button
@@ -262,7 +262,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
       {/* Steps */}
       <div className="rounded-2xl bg-surface-2 p-4">
         <p className="text-sm font-medium text-ink">How to sync</p>
-        <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-[13px] leading-relaxed text-muted">
+        <ol className="mt-2 flex list-decimal flex-col gap-1.5 ps-5 text-[13px] leading-relaxed text-muted">
           <li>Connect the phone and this laptop to the same Wi-Fi network.</li>
           <li>
             On the phone, open RollSave → <span className="font-medium text-ink-soft">Settings → Sync laptop &amp;

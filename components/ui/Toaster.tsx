@@ -32,7 +32,7 @@ export function Toaster() {
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               role={toast.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink-card py-2.5 pl-5 pr-3 text-sm font-semibold text-on-ink-card shadow-float"
+              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink-card py-2.5 pe-3 ps-5 text-start text-sm font-semibold text-on-ink-card shadow-float"
             >
               <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
               <span className="min-w-0 flex-1 py-1 leading-snug">{toast.message}</span>

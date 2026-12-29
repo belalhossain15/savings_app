@@ -309,7 +309,7 @@ export function DataSection() {
 
         {importErrors ? (
           <Alert tone="danger" title="That backup could not be imported" className="mt-4">
-            <ul className="list-disc space-y-1 pl-4">
+            <ul className="list-disc space-y-1 ps-4">
               {importErrors.map((message, index) => (
                 <li key={index}>{message}</li>
               ))}
@@ -414,7 +414,7 @@ export function DataSection() {
             </dl>
 
             <Alert tone="info" title="How merging works">
-              <ul className="list-disc space-y-1 pl-4 text-[13px]">
+              <ul className="list-disc space-y-1 ps-4 text-[13px]">
                 <li>A roll is only added if you don’t already have one for that date — existing rolls are never replaced.</li>
                 <li>A dice saving is only added for a roll from the file that has no confirmed saving yet.</li>
                 <li>

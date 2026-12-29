@@ -68,7 +68,7 @@ export function ChallengeDetailDialog({
       }
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} className="sm:mr-auto">
+          <Button variant="secondary" onClick={onClose} className="sm:me-auto">
             Close
           </Button>
           {editable ? (
@@ -127,7 +127,7 @@ export function ChallengeDetailDialog({
               No audit entries were recorded for this saving.
             </p>
           ) : (
-            <div className="mt-3 max-h-[260px] overflow-y-auto pr-1">
+            <div className="mt-3 max-h-[260px] overflow-y-auto pe-1">
               <ChallengeAuditTimeline logs={logs} timeZone={timeZone} />
             </div>
           )}

@@ -277,7 +277,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
           {!dirty ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted sm:mr-auto">
+            <span className="inline-flex items-start gap-1.5 text-xs font-medium leading-snug text-muted sm:me-auto">
               <Info className="size-3.5" aria-hidden />
               {enabled ? 'Schedule saved — nothing to update.' : 'Reminders are off.'}
             </span>

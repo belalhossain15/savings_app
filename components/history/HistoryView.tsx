@@ -97,9 +97,9 @@ function SummaryChip({
     <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
       <div className="flex items-center gap-3">
         <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
-        <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-soft">{label}</p>
+        <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
-      <p className="mt-3.5 truncate text-[26px] font-extrabold leading-none tracking-tight text-ink">{value}</p>
+      <p className="mt-3.5 break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
     </div>
   );
 }
@@ -165,7 +165,7 @@ function HistoryRow({
               </Badge>
             )}
           </div>
-          <p className="mt-1 truncate text-xs text-muted">
+          <p className="mt-1 break-words text-xs leading-snug text-muted">
             Rolled {roll.diceResult} × {formatBDT(roll.multiplierMinor)} = {formatBDT(roll.targetAmountMinor)}
             {completed && txn.amountMinor !== roll.targetAmountMinor
               ? ` · target was ${formatBDT(roll.targetAmountMinor)}`
@@ -174,7 +174,7 @@ function HistoryRow({
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5 pl-[64px] sm:justify-end sm:pl-0">
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5 ps-[64px] sm:justify-end sm:ps-0">
         {completed ? (
           <>
             <Button variant="soft" size="sm" onClick={onEdit}>
@@ -481,9 +481,9 @@ export function HistoryView() {
         <div className="flex flex-col gap-5">
           {groups.map((group) => (
             <section key={group.monthKey} aria-label={formatMonthYear(group.monthKey)}>
-              <div className="mb-2.5 flex items-baseline justify-between gap-3 px-1">
+              <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1">
                 <h2 className="text-sm font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
-                <p className="text-xs text-muted">
+                <p className="text-xs text-muted sm:text-end">
                   {group.count} {group.count === 1 ? 'roll' : 'rolls'} · {formatBDT(group.savedMinor)} saved
                 </p>
               </div>

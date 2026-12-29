@@ -97,11 +97,11 @@ export function ChallengeCard() {
                     value={progress.savedMinor}
                     format={(value) => formatBDT(Math.round(value))}
                   />
-                  <span className="ml-1.5 text-[13px] font-medium text-muted">
+                  <span className="ms-1.5 text-[13px] font-medium text-muted">
                     of {formatBDT(progress.totalMinor)}
                   </span>
                 </p>
-                <p className="text-xs font-semibold text-muted">
+                <p className="text-xs font-semibold text-muted sm:ms-auto sm:text-end">
                   {progress.activeCount} of 365 struck off
                 </p>
               </div>
@@ -121,11 +121,11 @@ export function ChallengeCard() {
           )}
         </div>
 
-        <div className="shrink-0 sm:pl-2">
+        <div className="shrink-0 sm:ps-2">
           <Link href="/challenge" className="block">
             <Button variant={buttonVariant} className="w-full sm:w-auto">
               {buttonLabel}
-              <ArrowRight className="size-4" aria-hidden />
+              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
             </Button>
           </Link>
         </div>

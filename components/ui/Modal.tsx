@@ -91,18 +91,18 @@ export function Modal({
             {icon ? <div className="shrink-0">{icon}</div> : null}
             <div className="min-w-0 flex-1">
               {title ? (
-                <h2 id={titleId} className="text-lg font-semibold leading-7 tracking-tight text-ink">
+                <h2 id={titleId} className="break-words text-lg font-semibold leading-7 tracking-tight text-ink">
                   {title}
                 </h2>
               ) : null}
               {description ? (
-                <p id={descriptionId} className="mt-1 text-sm leading-relaxed text-muted">
+                <p id={descriptionId} className="mt-1 break-words text-sm leading-relaxed text-muted">
                   {description}
                 </p>
               ) : null}
             </div>
             {!hideClose ? (
-              <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-mr-2 -mt-1.5">
+              <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-me-2 -mt-1.5">
                 <X className="size-[18px]" aria-hidden />
               </IconButton>
             ) : null}
@@ -110,7 +110,7 @@ export function Modal({
         ) : null}
         <div className="px-6 pb-6 pt-3">{children}</div>
         {footer ? (
-          <div className="flex flex-col-reverse gap-2 border-t border-border px-6 py-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-border px-6 py-4 sm:flex-row sm:flex-wrap sm:justify-end">
             {footer}
           </div>
         ) : null}

@@ -53,9 +53,9 @@ const STATE_BADGE: Record<CalendarDayState, { label: string; tone: 'accent' | 'w
 
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2">
-      <dt className="text-[13px] font-medium text-muted">{label}</dt>
-      <dd className="text-right text-sm font-semibold text-ink">{children}</dd>
+    <div className="flex items-start justify-between gap-3 py-2">
+      <dt className="min-w-0 shrink-0 text-[13px] font-medium text-muted">{label}</dt>
+      <dd className="min-w-0 break-words text-end text-sm font-semibold text-ink">{children}</dd>
     </div>
   );
 }
@@ -141,7 +141,7 @@ export function DayDetailDialog({
       }
     >
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Badge tone={badge.tone}>{badge.label}</Badge>
           {savedOnLaterDay && state === 'completed' ? (
             <Badge tone="outline">Confirmed on a later day</Badge>
@@ -164,7 +164,7 @@ export function DayDetailDialog({
                 <InfoRow label="Amount saved">
                   <span className="text-accent-strong">{formatBDT(txn.amountMinor)}</span>
                   {txn.amountMinor !== roll.targetAmountMinor ? (
-                    <span className="ml-1.5 text-xs font-medium text-muted line-through">
+                    <span className="ms-1.5 text-xs font-medium text-muted line-through">
                       {formatBDT(roll.targetAmountMinor)}
                     </span>
                   ) : null}

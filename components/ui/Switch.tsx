@@ -33,8 +33,8 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       <span
         aria-hidden
         className={cn(
-          'inline-block size-5 rounded-full shadow-[0_1px_3px_rgba(19,24,17,0.3)] transition-transform duration-200 ease-out',
-          checked ? 'translate-x-[24px] bg-ink-card' : 'translate-x-[4px] bg-white',
+          'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[0_1px_3px_rgba(19,24,17,0.3)] transition-[inset-inline-start] duration-200 ease-out',
+          checked ? 'start-[24px] bg-ink-card' : 'start-1 bg-white',
         )}
       />
     </button>

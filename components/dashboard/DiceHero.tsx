@@ -144,17 +144,17 @@ export function DiceHero({
         </div>
 
         {/* Copy + actions */}
-        <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+        <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:items-start lg:text-start">
           <h2
             id="dice-hero-heading"
-            className="max-w-md text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[38px]"
+            className="max-w-md break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[38px]"
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
+          <p className="mt-2.5 max-w-sm break-words text-sm leading-relaxed text-white/65 sm:text-[15px]">{body}</p>
 
           {atRisk ? (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-[13px] font-bold text-[#ffd9a6]">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-start text-[13px] font-bold text-[#ffd9a6]">
               <TriangleAlert className="size-4 shrink-0" aria-hidden />
               You missed yesterday — save today to start a fresh streak.
             </p>
@@ -190,7 +190,7 @@ export function DiceHero({
                   >
                     <CircleCheck className="size-[18px]" aria-hidden />
                     View in history
-                    <ArrowRight className="size-4" aria-hidden />
+                    <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
                   </Button>
                 </Link>
                 <span className="text-xs leading-relaxed text-white/55">A fresh roll unlocks tomorrow.</span>

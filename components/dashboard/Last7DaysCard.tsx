@@ -69,7 +69,7 @@ function DayTile({
 
       <span
         className={cn(
-          'max-w-full truncate text-[10px] font-extrabold leading-none sm:text-[11px]',
+          'max-w-full break-words text-center text-[10px] font-extrabold leading-tight sm:text-[11px]',
           completed ? 'text-on-primary' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
@@ -108,7 +108,7 @@ export function Last7DaysCard({
             className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             History
-            <ArrowRight className="size-3.5" aria-hidden />
+            <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
           </Link>
         }
       />

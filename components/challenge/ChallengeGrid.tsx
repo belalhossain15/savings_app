@@ -66,7 +66,7 @@ export function ChallengeGrid({
           <span aria-hidden className="size-5 rounded-md border border-border bg-surface" />
           Not saved yet
         </span>
-        <span className="ml-auto font-semibold text-ink-soft tabular-nums">
+        <span className="ms-auto font-semibold text-ink-soft tabular-nums">
           {savedCount} saved · {remainingCount} to go
         </span>
       </div>

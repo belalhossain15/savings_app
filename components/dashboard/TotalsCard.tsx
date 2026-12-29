@@ -23,11 +23,11 @@ function MiniStat({
 }) {
   return (
     <div className={cn('rounded-[20px] px-3 py-3 sm:px-3.5', TILE_TONES[tone])}>
-      <p className="flex items-center gap-1.5 text-[11.5px] font-bold">
-        <Icon className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden />
+      <p className="flex items-start gap-1.5 break-words text-[11.5px] font-bold leading-snug">
+        <Icon className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.6} aria-hidden />
         {label}
       </p>
-      <p className="mt-1.5 truncate text-[17px] font-extrabold leading-none tracking-tight">{value}</p>
+      <p className="mt-1.5 break-words text-[17px] font-extrabold leading-[1.05] tracking-tight">{value}</p>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function TotalsCard({
           <AnimatedNumber
             value={stats.totalMinor}
             format={(value) => formatBDT(Math.round(value))}
-            className="block text-[40px] font-extrabold leading-none tracking-[-0.035em] text-ink sm:text-[48px]"
+            className="block break-words text-[40px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[48px]"
           />
           <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
             {stats.completedDays === 0

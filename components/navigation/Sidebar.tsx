@@ -16,7 +16,7 @@ export function Sidebar() {
   const displayName = useSavingsStore((state) => state.profile?.displayName ?? 'Saver');
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-r border-border px-4 py-6 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-e border-border px-4 py-6 lg:flex">
       <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-2 rounded-2xl px-2 py-1">
         <Logo />
       </Link>
@@ -52,9 +52,9 @@ export function Sidebar() {
               {initials(displayName)}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-extrabold leading-tight text-ink">{displayName}</p>
-              <p className="mt-1 flex items-center gap-1 truncate text-[11.5px] font-medium text-muted">
-                <HardDrive className="size-3 shrink-0" aria-hidden />
+              <p className="break-words text-sm font-extrabold leading-tight text-ink">{displayName}</p>
+              <p className="mt-1 flex items-start gap-1 break-words text-[11.5px] font-medium leading-snug text-muted">
+                <HardDrive className="mt-0.5 size-3 shrink-0" aria-hidden />
                 Saved on this device
               </p>
             </div>

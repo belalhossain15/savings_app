@@ -56,16 +56,16 @@ export function CardTitle({
 }) {
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5', className)}>
-      <div className="flex min-w-[190px] flex-1 items-start gap-3">
+      <div className="flex min-w-0 flex-1 basis-[190px] items-start gap-3">
         {Icon ? <IconTile icon={Icon} tone={tone} /> : null}
         <div className="min-w-0">
-          <h2 id={id} className="text-base font-extrabold leading-6 tracking-tight text-ink">
+          <h2 id={id} className="break-words text-base font-extrabold leading-6 tracking-tight text-ink">
             {title}
           </h2>
-          {description ? <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{description}</p> : null}
+          {description ? <p className="mt-0.5 break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
         </div>
       </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? <div className="max-w-full shrink-0">{action}</div> : null}
     </div>
   );
 }

@@ -47,7 +47,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
       >
         <div className="min-w-max">
           {/* Month labels */}
-          <div className="mb-1.5 flex gap-[3px] pl-[30px]">
+          <div className="mb-1.5 flex gap-[3px] ps-[30px]">
             {weeks.map((week) => (
               <div key={week.weekStart} className="w-4 whitespace-nowrap text-[10px] font-medium leading-none text-muted">
                 {week.monthLabel ?? '\u00A0'}
@@ -56,7 +56,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
           </div>
           <div className="flex gap-[3px]">
             {/* Weekday labels */}
-            <div className="mr-0.5 flex w-[26px] flex-col gap-[3px] pr-1">
+            <div className="me-0.5 flex w-[26px] flex-col gap-[3px] pe-1">
               {ROW_LABELS.map((label, index) => (
                 <span
                   key={index}
@@ -103,7 +103,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
           <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
           No roll
         </span>
-        <span className="ml-auto hidden sm:inline">
+        <span className="ms-auto hidden sm:inline">
           {savedDays} saved {savedDays === 1 ? 'day' : 'days'} in {weeks.length} weeks
         </span>
       </div>

@@ -109,7 +109,7 @@ function HistoryRow({
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5 pl-[64px] sm:justify-end sm:pl-0">
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5 ps-[64px] sm:justify-end sm:ps-0">
         {editable ? (
           <Button variant="soft" size="sm" onClick={onEdit}>
             <Pencil className="size-3.5" aria-hidden />
