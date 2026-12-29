@@ -4,14 +4,14 @@ RollSave is available as a normal Windows program built with Electron. It
 bundles the same web app inside the installer, runs entirely offline, and adds
 one desktop extra: **two-way Wi-Fi sync with the RollSave Android app**.
 
-The ready-to-install file is **`RollSave-Setup-1.1.0.exe`** (in the repository
+The ready-to-install file is **`RollSave-Setup-1.2.0.exe`** (in the repository
 root after a build). The desktop project lives in `desktop/`.
 
 ---
 
 ## 1. Install on your laptop
 
-1. Run **`RollSave-Setup-1.1.0.exe`**.
+1. Run **`RollSave-Setup-1.2.0.exe`**.
 2. If Windows shows **“Windows protected your PC”** (SmartScreen), click
    **More info → Run anyway**. This installer is built locally and is not signed
    with a paid publisher certificate, so Windows does not recognise its
@@ -65,7 +65,7 @@ npm install                # root web app dependencies
 npm run desktop:install    # Electron + electron-builder into desktop/
 npm run desktop:sync       # static export → desktop/app + desktop/assets icons
 npm run desktop:dist       # package the NSIS installer
-Copy-Item release\RollSave-Setup-1.1.0.exe .\RollSave-Setup-1.1.0.exe
+Copy-Item release\RollSave-Setup-1.2.0.exe .\RollSave-Setup-1.2.0.exe
 ```
 
 `npm run desktop:sync` builds the static Next.js export (`ROLLSAVE_STATIC_EXPORT=1`),
@@ -129,6 +129,10 @@ npm --prefix desktop start
 
 ## Version history
 
+- **1.2.0** — adds the separate **365-Day Challenge** tracker (৳1–৳365 in any
+  order, one amount per calendar day, late catch-ups, ৳66,795 total, restartable
+  rounds, own history and audit trail), included in JSON backups, CSV export
+  and two-way Wi-Fi sync; reminder schedule is shared by both trackers.
 - **1.1.0** — first Windows desktop build; two-way Wi-Fi sync with the Android
   app (pairing code, deterministic merge, conflict resolution).
 - **1.0.0** — web PWA and offline Android WebView app.

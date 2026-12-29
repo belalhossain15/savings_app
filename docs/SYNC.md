@@ -5,17 +5,20 @@ step without an account, a cloud server or the internet. The two apps talk
 directly to each other over your own Wi-Fi: the laptop runs a small local sync
 server, and the phone sends its data to it when you tap **Sync now**.
 
-- **Both ways:** rolls, confirmed savings, edits/deletions, the audit trail,
-  your profile and shared settings (multiplier and reminder schedule) are merged.
-  After a sync both devices have the complete set.
+- **Both ways:** rolls, confirmed savings, 365-Day Challenge rounds and
+  savings, edits/deletions, the audit trail, your profile and shared settings
+  (multiplier and reminder schedule) are merged. After a sync both devices have
+  the complete set.
 - **Kept separate:** light/dark theme and sound effects stay local to each
   device.
 - **No cloud:** nothing is sent to the internet. If the two devices cannot meet
   on the same network, nothing is lost — each keeps working offline and you can
   use a JSON backup as a fallback.
 
-> **Version needed:** RollSave **1.1.0 or newer** on both the laptop
-> (`RollSave-Setup-1.1.0.exe`) and the phone (`RollSave-1.1.0.apk`).
+> **Version needed:** RollSave **1.2.0** on both the laptop
+> (`RollSave-Setup-1.2.0.exe`) and the phone (`RollSave-1.2.0.apk`) for the
+> 365-Day Challenge. Older 1.1.x apps still sync dice data with each other, but
+> update both devices to sync challenge records too.
 
 ---
 
@@ -82,7 +85,10 @@ same result:
 | Two active savings exist for the same roll | The earliest confirmation wins; extras are removed. |
 | A saving was edited on both devices | The version with the newest `updatedAt` wins. |
 | A saving was deleted on one device | The deletion is kept as a timestamped tombstone so it wins over an older edit. |
-| Audit trail | Entries for surviving savings from both devices are kept, de-duplicated and numbered in chronological order. |
+| Audit trail | Entries for surviving savings from both devices are kept, de-duplicated and numbered in chronological order. Challenge audit logs are de-duplicated the same way. |
+| 365-Day Challenge round exists only on one device | It is copied to the other device. If both devices started or completed different rounds, the most progressed active round stays active and the other is archived; completed rounds are kept in history. |
+| Two active challenge savings use the same number or day | The earliest confirmation wins; the duplicate is removed and counted as a conflict. |
+| A challenge saving was edited or deleted on both devices | The newest `updatedAt` wins; deletions stay as tombstones, matching the dice-saving rules. |
 | Profile or shared setting changed on both devices (different fields) | Both changes are kept (field-by-field three-way merge against the last synced values). |
 | Same profile field or setting changed on both devices | The newest change wins. |
 
@@ -114,7 +120,7 @@ the saved laptop address. Those always stay on the device where you set them.
 | **“Wrong pairing code.”** | Check the 6 digits shown in Settings → Sync on the laptop. If you clicked **New code**, type the new one on the phone. |
 | **“Too many wrong codes.”** | Wait one minute, then try again with the current code. |
 | **“RollSave on your laptop did not answer in time.”** | Keep the laptop’s RollSave window open (not minimized to a closed app) and try again. A busy or sleeping laptop can miss the 20-second window. |
-| **“Make sure both RollSave apps are updated.”** | Install RollSave 1.1.0 or newer on both devices. |
+| **“Make sure both RollSave apps are updated.”** | Install RollSave 1.2.0 on both devices. |
 | Laptop says **“No Wi-Fi network found”** | Connect the laptop to Wi-Fi, then reopen RollSave (or leave and re-enter Settings → Sync). |
 | It works on one Wi-Fi but not another | Many guest, office or campus networks block devices from talking to each other. Use a home network or a phone hotspot that both devices join. |
 | Still stuck | Use a JSON backup instead: **Settings → Your data → Download JSON** on one device, then **Import JSON** on the other. |

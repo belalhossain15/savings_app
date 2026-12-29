@@ -1,4 +1,10 @@
-import type { DailyRoll, SavingsTransaction, TransactionSnapshot } from '@/types/domain';
+import type {
+  ChallengeSaving,
+  ChallengeSavingSnapshot,
+  DailyRoll,
+  SavingsTransaction,
+  TransactionSnapshot,
+} from '@/types/domain';
 
 /** Immutable snapshot of a transaction's money-relevant fields, stored in audit logs. */
 export function transactionSnapshot(roll: DailyRoll, txn: SavingsTransaction): TransactionSnapshot {
@@ -9,6 +15,17 @@ export function transactionSnapshot(roll: DailyRoll, txn: SavingsTransaction): T
     amountMinor: txn.amountMinor,
     savedAt: txn.savedAt,
     deletedAt: txn.deletedAt,
+  };
+}
+
+/** Immutable snapshot of a 365-Day Challenge saving, stored in challenge audit logs. */
+export function challengeSavingSnapshot(saving: ChallengeSaving): ChallengeSavingSnapshot {
+  return {
+    number: saving.number,
+    amountMinor: saving.amountMinor,
+    savedDate: saving.savedDate,
+    savedAt: saving.savedAt,
+    deletedAt: saving.deletedAt,
   };
 }
 

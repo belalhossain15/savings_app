@@ -147,7 +147,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       id="notifications"
       icon={Bell}
       title="Notifications"
-      description="Choose when RollSave should nudge you. Your schedule is saved on this device with the rest of your settings."
+      description="Choose when RollSave should nudge you. This one schedule is shared by your daily dice roll and your 365-Day Challenge, and is saved on this device with the rest of your settings."
       tone="warning"
     >
       {/* Honest status of reminder delivery */}
@@ -171,7 +171,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
         <SettingRow
           title="Daily reminder"
-          description="A gentle nudge on the days you choose, at the times below."
+          description="A gentle nudge on the days you choose, at the times below — shared by the dice game and the 365-Day Challenge."
         >
           <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Reminder enabled" />
         </SettingRow>

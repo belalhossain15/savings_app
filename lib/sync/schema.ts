@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import {
+  CHALLENGE_365_MAX_NUMBER,
+  MAX_IMPORT_CHALLENGE_ROUNDS,
+  MAX_IMPORT_CHALLENGE_SAVINGS,
   MAX_IMPORT_ROLLS,
   MAX_IMPORT_TRANSACTIONS,
   MAX_MULTIPLIER_MINOR,
@@ -76,6 +79,66 @@ const syncAuditLogSchema = z.object({
   createdAt: isoTimestampSchema,
 });
 
+const syncChallengeRoundSchema = z.object({
+  id: z.string().min(1).max(64),
+  userId: z.string().max(64).optional(),
+  startDate: dateKeySchema,
+  status: z.enum(['active', 'completed', 'archived']),
+  startedAt: isoTimestampSchema,
+  completedAt: isoTimestampSchema.nullable(),
+  createdAt: isoTimestampSchema,
+  updatedAt: isoTimestampSchema,
+});
+
+const syncChallengeSavingSchema = z
+  .object({
+    id: z.string().min(1).max(64),
+    userId: z.string().max(64).optional(),
+    challengeId: z.string().min(1).max(64),
+    number: z.number().int().min(1).max(CHALLENGE_365_MAX_NUMBER),
+    amountMinor: z.number().int().min(100).max(CHALLENGE_365_MAX_NUMBER * 100),
+    savedDate: dateKeySchema,
+    savedAt: isoTimestampSchema,
+    createdAt: isoTimestampSchema,
+    updatedAt: isoTimestampSchema,
+    deletedAt: isoTimestampSchema.nullable(),
+    source: z.enum(['online', 'offline_sync', 'import']).optional(),
+    syncState: z.enum(['synced', 'pending', 'failed']).optional(),
+  })
+  .superRefine((saving, ctx) => {
+    if (saving.amountMinor !== saving.number * 100) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['amountMinor'],
+        message: 'Challenge amount must equal the chosen number × ৳1',
+      });
+    }
+  });
+
+const challengeSnapshotSchema = z.object({
+  number: z.number().int().min(1).max(CHALLENGE_365_MAX_NUMBER),
+  amountMinor: z.number().int().min(100).max(CHALLENGE_365_MAX_NUMBER * 100),
+  savedDate: dateKeySchema,
+  savedAt: isoTimestampSchema,
+  deletedAt: isoTimestampSchema.nullable(),
+});
+
+const syncChallengeAuditLogSchema = z.object({
+  id: z.string().min(1).max(64),
+  userId: z.string().max(64).optional(),
+  challengeId: z.string().min(1).max(64),
+  savingId: z.string().min(1).max(64),
+  action: z.enum(['created', 'edited', 'deleted']),
+  previousValue: challengeSnapshotSchema.nullable(),
+  newValue: challengeSnapshotSchema.nullable(),
+  metadata: z.object({
+    reason: z.string().max(200).nullable().optional(),
+    source: z.enum(['online', 'offline_sync', 'import']).optional(),
+    late: z.boolean().optional(),
+  }),
+  createdAt: isoTimestampSchema,
+});
+
 /** Validates a sync snapshot coming from another device (phone or laptop). */
 export const syncPayloadSchema = z.object({
   schemaVersion: z.literal(1),
@@ -101,6 +164,10 @@ export const syncPayloadSchema = z.object({
   rolls: z.array(syncRollSchema).max(MAX_IMPORT_ROLLS),
   transactions: z.array(syncTransactionSchema).max(MAX_IMPORT_TRANSACTIONS),
   auditLogs: z.array(syncAuditLogSchema).max(MAX_SYNC_AUDIT_LOGS),
+  // Optional so older v1.1 devices can still sync their dice data.
+  challenges: z.array(syncChallengeRoundSchema).max(MAX_IMPORT_CHALLENGE_ROUNDS).optional(),
+  challengeSavings: z.array(syncChallengeSavingSchema).max(MAX_IMPORT_CHALLENGE_SAVINGS).optional(),
+  challengeAuditLogs: z.array(syncChallengeAuditLogSchema).max(MAX_SYNC_AUDIT_LOGS).optional(),
 });
 
 export type SyncPayloadInput = z.infer<typeof syncPayloadSchema>;

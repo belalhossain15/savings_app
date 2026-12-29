@@ -9,6 +9,7 @@ import {
   profileStartDate,
 } from '@/lib/savings/engine';
 import { useSavingsStore } from '@/stores/useSavingsStore';
+import { ChallengeCard } from './ChallengeCard';
 import { DiceHero } from './DiceHero';
 import { GreetingHeader } from './GreetingHeader';
 import { Last7DaysCard } from './Last7DaysCard';
@@ -49,6 +50,8 @@ export function DashboardView() {
 
       {/* key: a new calendar day (or returning from another tab) starts fresh */}
       <DiceHero key={today} view={view} multiplierMinor={settings.savingsMultiplierMinor} />
+
+      <ChallengeCard />
 
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="order-1 lg:col-span-7">

@@ -1,9 +1,18 @@
 import { create } from 'zustand';
 import { getLocalRepository } from '@/lib/local/local-repository';
 import { clearSyncHistory } from '@/lib/sync/meta';
-import type { ProfilePatch, SavingsRepository, SettingsPatch } from '@/lib/savings/repository';
+import type {
+  AddChallengeSavingInput,
+  EditChallengeSavingPatch,
+  ProfilePatch,
+  SavingsRepository,
+  SettingsPatch,
+} from '@/lib/savings/repository';
 import type {
   AuditLog,
+  ChallengeAuditLog,
+  ChallengeRound,
+  ChallengeSaving,
   DailyRoll,
   ExportPayload,
   ImportSummary,
@@ -24,6 +33,9 @@ interface SavingsState {
   rolls: DailyRoll[];
   transactions: SavingsTransaction[];
   auditLogs: AuditLog[];
+  challenges: ChallengeRound[];
+  challengeSavings: ChallengeSaving[];
+  challengeAuditLogs: ChallengeAuditLog[];
 
   /** Load everything stored in this browser. Safe to call repeatedly. */
   hydrate: () => Promise<void>;
@@ -31,6 +43,13 @@ interface SavingsState {
   confirmSaving: (rollId: string, options?: { amountMinor?: number }) => Promise<SavingsTransaction>;
   editTransaction: (transactionId: string, amountMinor: number, reason?: string) => Promise<SavingsTransaction>;
   deleteTransaction: (transactionId: string, reason?: string) => Promise<void>;
+  addChallengeSaving: (input: AddChallengeSavingInput) => Promise<ChallengeSaving>;
+  editChallengeSaving: (
+    savingId: string,
+    patch: EditChallengeSavingPatch,
+    reason?: string,
+  ) => Promise<ChallengeSaving>;
+  deleteChallengeSaving: (savingId: string, reason?: string) => Promise<void>;
   updateSettings: (patch: SettingsPatch) => Promise<UserSettings>;
   updateProfile: (patch: ProfilePatch) => Promise<Profile>;
   importData: (payload: unknown) => Promise<ImportSummary>;
@@ -53,6 +72,9 @@ function pickSnapshot(snapshot: SavingsSnapshot) {
     rolls: snapshot.rolls,
     transactions: snapshot.transactions,
     auditLogs: snapshot.auditLogs,
+    challenges: snapshot.challenges,
+    challengeSavings: snapshot.challengeSavings,
+    challengeAuditLogs: snapshot.challengeAuditLogs,
   };
 }
 
@@ -85,6 +107,9 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
     rolls: [],
     transactions: [],
     auditLogs: [],
+    challenges: [],
+    challengeSavings: [],
+    challengeAuditLogs: [],
 
     hydrate: async () => {
       if (repository && get().status === 'ready') return;
@@ -169,6 +194,26 @@ export const useSavingsStore = create<SavingsState>((set, get) => {
         };
       });
       void revalidate(repo, version);
+    },
+
+    addChallengeSaving: async (input) => {
+      const repo = requireRepository();
+      const saving = await repo.addChallengeSaving(input);
+      await get().refresh();
+      return saving;
+    },
+
+    editChallengeSaving: async (savingId, patch, reason) => {
+      const repo = requireRepository();
+      const saving = await repo.editChallengeSaving(savingId, patch, reason);
+      await get().refresh();
+      return saving;
+    },
+
+    deleteChallengeSaving: async (savingId, reason) => {
+      const repo = requireRepository();
+      await repo.deleteChallengeSaving(savingId, reason);
+      await get().refresh();
     },
 
     updateSettings: async (patch) => {

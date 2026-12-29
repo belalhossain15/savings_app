@@ -79,6 +79,10 @@ function readRaw(): SyncMeta {
         rollsUpdated: n(s.rollsUpdated),
         savingsAdded: n(s.savingsAdded),
         savingsUpdated: n(s.savingsUpdated),
+        challengeRoundsAdded: n(s.challengeRoundsAdded),
+        challengeRoundsUpdated: n(s.challengeRoundsUpdated),
+        challengeSavingsAdded: n(s.challengeSavingsAdded),
+        challengeSavingsUpdated: n(s.challengeSavingsUpdated),
         sharedUpdated: s.sharedUpdated === true,
         conflicts: n(s.conflicts),
       };

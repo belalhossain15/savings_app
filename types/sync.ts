@@ -1,5 +1,8 @@
 import type {
   AuditLog,
+  ChallengeAuditLog,
+  ChallengeRound,
+  ChallengeSaving,
   DailyRoll,
   ReminderFrequency,
   SavingsSnapshot,
@@ -43,6 +46,9 @@ export interface SyncPayload {
   rolls: DailyRoll[];
   transactions: SavingsTransaction[];
   auditLogs: AuditLog[];
+  challenges: ChallengeRound[];
+  challengeSavings: ChallengeSaving[];
+  challengeAuditLogs: ChallengeAuditLog[];
 }
 
 export interface SyncSummary {
@@ -50,9 +56,13 @@ export interface SyncSummary {
   rollsUpdated: number;
   savingsAdded: number;
   savingsUpdated: number;
+  challengeRoundsAdded: number;
+  challengeRoundsUpdated: number;
+  challengeSavingsAdded: number;
+  challengeSavingsUpdated: number;
   /** True when this device's profile or shared settings changed during the merge. */
   sharedUpdated: boolean;
-  /** Same-day rolls or duplicate confirmations that were resolved deterministically. */
+  /** Same-day rolls, duplicate confirmations or challenge clashes resolved deterministically. */
   conflicts: number;
 }
 

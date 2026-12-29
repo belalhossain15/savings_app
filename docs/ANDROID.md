@@ -6,8 +6,9 @@ internet, no server and no login**. Your savings stay in the app on that phone.
 
 Since **v1.1.0** the app can also optionally sync both ways with the RollSave
 Windows desktop app over your own Wi-Fi (still no cloud or account — see
-[SYNC.md](SYNC.md)). The ready-to-install release is
-`RollSave-1.1.0.apk` in the repository root.
+[SYNC.md](SYNC.md)). **v1.2.0** adds the separate 365-Day Challenge tracker,
+including in sync, JSON backups and CSV export. The ready-to-install release is
+`RollSave-1.2.0.apk` in the repository root.
 
 The Android project lives in the `android/` folder of this repository.
 
@@ -112,7 +113,7 @@ Results:
 
 - Debug build (for testing): `android\app\build\outputs\apk\debug\app-debug.apk`
 - Signed release build: `android\app\build\outputs\apk\release\app-release.apk`
-  (copy it to the repository root as `RollSave-1.1.0.apk`)
+  (copy it to the repository root as `RollSave-1.2.0.apk`)
 
 > Debug and release builds are signed with different keys, so uninstall a debug
 > build before installing the release APK on the same phone.
@@ -122,7 +123,7 @@ Results:
 ## Syncing with the Windows laptop app
 
 1. Install and open the RollSave desktop app on your laptop
-   (`RollSave-Setup-1.1.0.exe`, see [DESKTOP.md](DESKTOP.md)).
+   (`RollSave-Setup-1.2.0.exe`, see [DESKTOP.md](DESKTOP.md)).
 2. On the laptop open **Settings → Sync laptop & phone** and note the Wi-Fi
    address and 6-digit pairing code.
 3. On the phone open **Settings → Sync laptop & phone**, type that address (for

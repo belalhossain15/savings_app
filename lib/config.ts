@@ -3,7 +3,7 @@
  */
 
 export const APP_NAME = 'RollSave';
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 export const APP_DESCRIPTION =
   'Roll the dice once a day and save whatever it lands on. A playful, open-source daily savings habit.';
 
@@ -20,6 +20,12 @@ export const MAX_TXN_MINOR = 100_000_000; // ৳1,000,000.00
 
 export const MAX_IMPORT_ROLLS = 5000;
 export const MAX_IMPORT_TRANSACTIONS = 10_000;
+
+/** 365-Day Challenge: save ৳1–৳365 in any order, once each (total ৳66,795). */
+export const CHALLENGE_365_MAX_NUMBER = 365;
+export const CHALLENGE_365_TOTAL_MINOR = ((CHALLENGE_365_MAX_NUMBER * (CHALLENGE_365_MAX_NUMBER + 1)) / 2) * 100;
+export const MAX_IMPORT_CHALLENGE_ROUNDS = 100;
+export const MAX_IMPORT_CHALLENGE_SAVINGS = 50_000;
 
 export const DEFAULT_REMINDER_TIME = '21:00';
 

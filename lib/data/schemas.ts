@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import {
+  CHALLENGE_365_MAX_NUMBER,
+  MAX_IMPORT_CHALLENGE_ROUNDS,
+  MAX_IMPORT_CHALLENGE_SAVINGS,
   MAX_IMPORT_ROLLS,
   MAX_IMPORT_TRANSACTIONS,
   MAX_MULTIPLIER_MINOR,
@@ -50,6 +53,38 @@ export const exportTransactionSchema = z.object({
   deletedAt: isoTimestampSchema.nullable().optional(),
 });
 
+export const exportChallengeRoundSchema = z.object({
+  id: z.string().min(1).max(64),
+  startDate: dateKeySchema,
+  status: z.enum(['active', 'completed', 'archived']),
+  startedAt: isoTimestampSchema,
+  completedAt: isoTimestampSchema.nullable(),
+  createdAt: isoTimestampSchema,
+  updatedAt: isoTimestampSchema,
+});
+
+export const exportChallengeSavingSchema = z
+  .object({
+    id: z.string().min(1).max(64),
+    challengeId: z.string().min(1).max(64),
+    number: z.number().int().min(1).max(CHALLENGE_365_MAX_NUMBER),
+    amountMinor: z.number().int().min(100).max(CHALLENGE_365_MAX_NUMBER * 100),
+    savedDate: dateKeySchema,
+    savedAt: isoTimestampSchema,
+    createdAt: isoTimestampSchema,
+    updatedAt: isoTimestampSchema,
+    deletedAt: isoTimestampSchema.nullable(),
+  })
+  .superRefine((saving, ctx) => {
+    if (saving.amountMinor !== saving.number * 100) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['amountMinor'],
+        message: 'Challenge amount must equal the chosen number × ৳1',
+      });
+    }
+  });
+
 export const exportPayloadSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -76,6 +111,8 @@ export const exportPayloadSchema = z
       .optional(),
     rolls: z.array(exportRollSchema).max(MAX_IMPORT_ROLLS),
     transactions: z.array(exportTransactionSchema).max(MAX_IMPORT_TRANSACTIONS),
+    challenges: z.array(exportChallengeRoundSchema).max(MAX_IMPORT_CHALLENGE_ROUNDS).optional(),
+    challengeSavings: z.array(exportChallengeSavingSchema).max(MAX_IMPORT_CHALLENGE_SAVINGS).optional(),
   })
   .superRefine((payload, ctx) => {
     const rollIds = new Set<string>();
@@ -103,6 +140,64 @@ export const exportPayloadSchema = z
           message: `Transaction ${txn.id} references a roll that is not in the file`,
         });
       }
+    }
+
+    const challengeById = new Map<string, { startDate: string }>();
+    for (const round of payload.challenges ?? []) {
+      if (challengeById.has(round.id)) {
+        ctx.addIssue({ code: 'custom', path: ['challenges'], message: `Duplicate challenge id: ${round.id}` });
+      }
+      challengeById.set(round.id, round);
+    }
+    const challengeSavingIds = new Set<string>();
+    const activeNumbers = new Map<string, Set<number>>();
+    const activeDates = new Map<string, Set<string>>();
+    for (const saving of payload.challengeSavings ?? []) {
+      if (challengeSavingIds.has(saving.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['challengeSavings'],
+          message: `Duplicate challenge saving id: ${saving.id}`,
+        });
+      }
+      challengeSavingIds.add(saving.id);
+      const round = challengeById.get(saving.challengeId);
+      if (!round) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['challengeSavings'],
+          message: `Challenge saving ${saving.id} references a challenge that is not in the file`,
+        });
+        continue;
+      }
+      if (saving.savedDate < round.startDate) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['challengeSavings'],
+          message: `Challenge saving ${saving.id} is dated before its challenge started`,
+        });
+      }
+      if (saving.deletedAt !== null) continue;
+      const numbers = activeNumbers.get(saving.challengeId) ?? new Set<number>();
+      if (numbers.has(saving.number)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['challengeSavings'],
+          message: `৳${saving.number} is saved more than once in challenge ${saving.challengeId}`,
+        });
+      }
+      numbers.add(saving.number);
+      activeNumbers.set(saving.challengeId, numbers);
+      const dates = activeDates.get(saving.challengeId) ?? new Set<string>();
+      if (dates.has(saving.savedDate)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['challengeSavings'],
+          message: `Challenge ${saving.challengeId} has more than one saving on ${saving.savedDate}`,
+        });
+      }
+      dates.add(saving.savedDate);
+      activeDates.set(saving.challengeId, dates);
     }
   });
 

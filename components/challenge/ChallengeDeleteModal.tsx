@@ -1,0 +1,121 @@
+'use client';
+
+import { useId, useState, type FormEvent } from 'react';
+import { Trash2 } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field, Textarea } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { formatBDT } from '@/lib/savings/currency';
+import { formatDateFull } from '@/lib/savings/dates';
+import { useSavingsStore } from '@/stores/useSavingsStore';
+import { useUIStore } from '@/stores/useUIStore';
+import { getErrorMessage } from '@/lib/utils';
+import type { ChallengeSavingTarget } from './types';
+
+/**
+ * Soft-delete a 365-Day Challenge saving. The number and calendar day become
+ * available again; a completed current round reopens so it can be filled.
+ */
+export function ChallengeDeleteModal({
+  open,
+  onClose,
+  target,
+}: {
+  open: boolean;
+  onClose: () => void;
+  target: ChallengeSavingTarget | null;
+}) {
+  if (!target) return null;
+  return (
+    <ChallengeDeleteForm
+      key={`${target.saving.id}:${target.saving.updatedAt}:${open ? 'open' : 'closed'}`}
+      open={open}
+      onClose={onClose}
+      target={target}
+    />
+  );
+}
+
+function ChallengeDeleteForm({
+  open,
+  onClose,
+  target,
+}: {
+  open: boolean;
+  onClose: () => void;
+  target: ChallengeSavingTarget;
+}) {
+  const { saving, round } = target;
+  const deleteChallengeSaving = useSavingsStore((state) => state.deleteChallengeSaving);
+  const toast = useUIStore((state) => state.toast);
+  const [reason, setReason] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const reasonId = useId();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    if (deleting) return;
+    setDeleting(true);
+    setError(null);
+    try {
+      await deleteChallengeSaving(saving.id, reason.trim() || undefined);
+      toast(`Removed ${formatBDT(saving.amountMinor)} (#${saving.number}). That amount and day are available again.`, 'info');
+      onClose();
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not delete this challenge saving. Please try again.'));
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Delete this challenge saving?"
+      description={`${formatBDT(saving.amountMinor)} (#${saving.number}) for ${formatDateFull(saving.savedDate)}`}
+      dismissible={!deleting}
+      icon={
+        <span className="grid size-10 place-items-center rounded-full bg-danger-soft text-danger-strong">
+          <Trash2 className="size-5" aria-hidden />
+        </span>
+      }
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <Alert tone="warning" title="This reduces your 365-Day Challenge totals">
+          <p>
+            {formatBDT(saving.amountMinor)} (#{saving.number}) will be removed from this challenge’s total, streak and
+            progress. Number {saving.number} and {formatDateFull(saving.savedDate)} become available again.
+            {round.status === 'completed'
+              ? ' Because the challenge is currently complete, deleting this saving reopens it.'
+              : ''}{' '}
+            The audit trail is kept.
+          </p>
+        </Alert>
+
+        <Field label="Reason (optional)" htmlFor={reasonId} error={error}>
+          <Textarea
+            id={reasonId}
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            maxLength={200}
+            placeholder="e.g. Logged on the wrong day."
+            invalid={Boolean(error)}
+            disabled={deleting}
+          />
+        </Field>
+
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={onClose} disabled={deleting}>
+            Keep saving
+          </Button>
+          <Button type="submit" variant="danger" loading={deleting}>
+            Delete saving
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

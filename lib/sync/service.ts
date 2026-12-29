@@ -272,8 +272,10 @@ export async function syncWithLaptop(input: {
 
 /** Human sentence for a sync result. */
 export function describeSyncSummary(summary: SyncSummary): string {
-  const added = summary.rollsAdded + summary.savingsAdded;
-  const updated = summary.rollsUpdated + summary.savingsUpdated;
+  const challengeAdded = (summary.challengeRoundsAdded ?? 0) + (summary.challengeSavingsAdded ?? 0);
+  const challengeUpdated = (summary.challengeRoundsUpdated ?? 0) + (summary.challengeSavingsUpdated ?? 0);
+  const added = summary.rollsAdded + summary.savingsAdded + challengeAdded;
+  const updated = summary.rollsUpdated + summary.savingsUpdated + challengeUpdated;
   if (added === 0 && updated === 0 && !summary.sharedUpdated) {
     return 'Everything is already in sync.';
   }
@@ -284,8 +286,18 @@ export function describeSyncSummary(summary: SyncSummary): string {
   if (summary.savingsAdded > 0) {
     parts.push(`${summary.savingsAdded} new ${summary.savingsAdded === 1 ? 'saving' : 'savings'}`);
   }
-  if (summary.rollsUpdated + summary.savingsUpdated > 0) {
-    parts.push(`${summary.rollsUpdated + summary.savingsUpdated} updated`);
+  if ((summary.challengeSavingsAdded ?? 0) > 0) {
+    parts.push(
+      `${summary.challengeSavingsAdded} new 365 Challenge ${summary.challengeSavingsAdded === 1 ? 'saving' : 'savings'}`,
+    );
+  }
+  if ((summary.challengeRoundsAdded ?? 0) > 0) {
+    parts.push(
+      `${summary.challengeRoundsAdded} new ${summary.challengeRoundsAdded === 1 ? 'challenge' : 'challenges'}`,
+    );
+  }
+  if (summary.rollsUpdated + summary.savingsUpdated + challengeUpdated > 0) {
+    parts.push(`${summary.rollsUpdated + summary.savingsUpdated + challengeUpdated} updated`);
   }
   if (summary.sharedUpdated) {
     parts.push('profile & settings');

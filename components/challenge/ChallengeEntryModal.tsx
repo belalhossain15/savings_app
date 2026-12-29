@@ -1,0 +1,259 @@
+'use client';
+
+import { useId, useState, type FormEvent } from 'react';
+import { CircleCheck, Target } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Field } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { Select } from '@/components/ui/Select';
+import { fireConfetti } from '@/lib/confetti';
+import { CHALLENGE_365_NUMBERS } from '@/lib/challenge/engine';
+import { CHALLENGE_365_TOTAL_MINOR } from '@/lib/config';
+import { formatBDT } from '@/lib/savings/currency';
+import { formatDateMedium } from '@/lib/savings/dates';
+import { playConfirmSound } from '@/lib/sound/synth';
+import { useSavingsStore } from '@/stores/useSavingsStore';
+import { useUIStore } from '@/stores/useUIStore';
+import type { ChallengeRound } from '@/types/domain';
+import { cn, getErrorMessage } from '@/lib/utils';
+
+export interface ChallengeEntryModalProps {
+  open: boolean;
+  onClose: () => void;
+  onSaved: () => void;
+  today: string;
+  /** The active round, or null when the first saving will start a new challenge. */
+  activeRound: ChallengeRound | null;
+  availableNumbers: number[];
+  availableDates: string[];
+  activeCount: number;
+  initialNumber?: number | null;
+  initialDate?: string | null;
+  timeZone: string;
+}
+
+function dateOptionLabel(date: string, today: string): string {
+  if (date === today) return `Today — ${formatDateMedium(date)}`;
+  return `Missed day — ${formatDateMedium(date)} (late)`;
+}
+
+/**
+ * Explicit "I've Saved It" confirmation for one 365-Day Challenge amount.
+ * Picking the first amount starts a new challenge; later amounts can be saved
+ * for today or used to catch up a missed day (marked late).
+ */
+export function ChallengeEntryModal(props: ChallengeEntryModalProps) {
+  if (!props.open) return null;
+  return (
+    <ChallengeEntryForm
+      key={`${props.initialNumber ?? 'none'}:${props.initialDate ?? 'none'}:${props.activeRound?.id ?? 'new'}:${props.open}`}
+      {...props}
+    />
+  );
+}
+
+function ChallengeEntryForm({
+  onClose,
+  onSaved,
+  today,
+  activeRound,
+  availableNumbers,
+  availableDates,
+  activeCount,
+  initialNumber,
+  initialDate,
+  timeZone,
+}: ChallengeEntryModalProps) {
+  const addChallengeSaving = useSavingsStore((state) => state.addChallengeSaving);
+  const toast = useUIStore((state) => state.toast);
+  const numberLabelId = useId();
+  const dateId = useId();
+
+  const [selectedNumber, setSelectedNumber] = useState<number | null>(() =>
+    initialNumber !== null && initialNumber !== undefined && availableNumbers.includes(initialNumber)
+      ? initialNumber
+      : null,
+  );
+  const [selectedDate, setSelectedDate] = useState<string>(() => {
+    if (initialDate && availableDates.includes(initialDate)) return initialDate;
+    return availableDates[0] ?? today;
+  });
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const late = selectedDate < today;
+  const willComplete = Boolean(activeRound) && activeCount + 1 >= CHALLENGE_365_NUMBERS.length;
+  const dateOptions = availableDates.map((date) => ({ value: date, label: dateOptionLabel(date, today) }));
+  if (!dateOptions.some((option) => option.value === selectedDate)) {
+    dateOptions.unshift({ value: selectedDate, label: dateOptionLabel(selectedDate, today) });
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    if (saving) return;
+    if (selectedNumber === null) {
+      setError('Pick an amount from ৳1 to ৳365 first.');
+      return;
+    }
+    if (!availableDates.includes(selectedDate)) {
+      setError('Choose a day that still needs a saving.');
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      const saved = await addChallengeSaving({ number: selectedNumber, savedDate: selectedDate });
+      fireConfetti();
+      if (useUIStore.getState().soundEnabled) playConfirmSound();
+      if (willComplete) {
+        toast('365-Day Challenge complete — ৳66,795 saved!', 'success');
+      } else {
+        toast(
+          `Saved ${formatBDT(saved.amountMinor)} for ${formatDateMedium(saved.savedDate)}${saved.savedDate < today ? ' (late)' : ''}.`,
+          'success',
+        );
+      }
+      onSaved();
+      onClose();
+    } catch (err) {
+      setError(getErrorMessage(err, 'Could not save that amount. Please try again.'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={activeRound ? "I've Saved It" : 'Start the 365-Day Challenge'}
+      description={
+        activeRound
+          ? `Pick any remaining amount from ৳1 to ৳365 and confirm it for ${formatDateMedium(selectedDate)}.`
+          : `Save any amount from ৳1 to ৳365 for today to start. All 365 amounts add up to ${formatBDT(CHALLENGE_365_TOTAL_MINOR)}.`
+      }
+      dismissible={!saving}
+      size="lg"
+      icon={
+        <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary-ink">
+          <Target className="size-5" aria-hidden />
+        </span>
+      }
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <dl className="flex flex-wrap items-stretch gap-2.5">
+          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-4 py-3">
+            <dt className="text-xs font-semibold text-muted">Amount to save</dt>
+            <dd className="mt-1 text-[28px] font-extrabold leading-none tracking-tight text-ink tabular-nums">
+              {selectedNumber === null ? '—' : formatBDT(selectedNumber * 100)}
+            </dd>
+          </div>
+          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-4 py-3">
+            <dt className="text-xs font-semibold text-muted">Saving day</dt>
+            <dd className="mt-1.5 text-sm font-bold leading-tight text-ink">
+              {selectedDate === today ? 'Today' : 'Missed day'}
+              <span className="block text-[13px] font-medium text-muted">{formatDateMedium(selectedDate)}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div>
+          <p id={numberLabelId} className="text-sm font-semibold text-ink">
+            Choose an amount <span className="font-medium text-muted">({availableNumbers.length} left)</span>
+          </p>
+          <div
+            role="group"
+            aria-labelledby={numberLabelId}
+            className="mt-2 grid max-h-[228px] grid-cols-8 gap-1.5 overflow-y-auto rounded-2xl bg-surface-2 p-2.5 sm:grid-cols-12 md:grid-cols-14"
+          >
+            {availableNumbers.map((number) => {
+              const selected = number === selectedNumber;
+              return (
+                <button
+                  key={number}
+                  type="button"
+                  aria-pressed={selected}
+                  aria-label={`Save ${formatBDT(number * 100)}`}
+                  onClick={() => {
+                    setSelectedNumber(number);
+                    setError(null);
+                  }}
+                  className={cn(
+                    'grid h-8 place-items-center rounded-[10px] border text-[11.5px] font-bold tabular-nums transition-colors',
+                    selected
+                      ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
+                      : 'border-border bg-surface text-ink-soft hover:border-border-strong hover:bg-surface-3',
+                  )}
+                >
+                  {number}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <Field
+          label="Saving day"
+          htmlFor={dateId}
+          hint={
+            activeRound
+              ? 'Today is free, or pick a missed day to catch up (recorded as late).'
+              : 'A new challenge starts today with its first saving.'
+          }
+        >
+          <Select
+            id={dateId}
+            value={selectedDate}
+            onChange={(event) => {
+              setSelectedDate(event.target.value);
+              setError(null);
+            }}
+            options={dateOptions}
+            wrapperClassName="sm:max-w-sm"
+            disabled={saving}
+          />
+        </Field>
+
+        {late ? (
+          <Alert tone="warning" title="Late catch-up">
+            <p className="text-[13px] leading-relaxed">
+              This saving will count for {formatDateMedium(selectedDate)} and be marked as late. Use it for a day you
+              saved but forgot to log.
+            </p>
+          </Alert>
+        ) : null}
+
+        {willComplete ? (
+          <Alert tone="success" title="Final amount">
+            <p className="text-[13px] leading-relaxed">
+              This is the last remaining amount. Confirming it completes the challenge with{' '}
+              {formatBDT(CHALLENGE_365_TOTAL_MINOR)} saved.
+            </p>
+          </Alert>
+        ) : null}
+
+        {error ? (
+          <p role="alert" className="text-[13px] font-medium leading-snug text-danger-strong">
+            {error}
+          </p>
+        ) : null}
+
+        <p className="text-[12.5px] leading-relaxed text-muted">
+          Confirmed time will be {formatDateMedium(today)} in {timeZone}. One saving per calendar day; each amount 1–365
+          is used once.
+        </p>
+
+        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={onClose} disabled={saving}>
+            Cancel
+          </Button>
+          <Button type="submit" loading={saving} disabled={selectedNumber === null}>
+            {saving ? null : <CircleCheck className="size-4" aria-hidden />}
+            I&apos;ve Saved It
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

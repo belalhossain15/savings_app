@@ -1,4 +1,5 @@
 import type {
+  ChallengeSaving,
   DailyRoll,
   ExportPayload,
   ImportSummary,
@@ -25,6 +26,18 @@ export type SettingsPatch = Partial<
 
 export type ProfilePatch = Partial<Pick<Profile, 'displayName' | 'timezone'>>;
 
+export interface AddChallengeSavingInput {
+  /** Chosen amount number from 1 to 365 (the saved amount is number × ৳1). */
+  number: number;
+  /** Calendar day (YYYY-MM-DD) the saving counts for: today or a missed past day. */
+  savedDate: string;
+}
+
+export interface EditChallengeSavingPatch {
+  number?: number;
+  savedDate?: string;
+}
+
 /**
  * Data-access boundary used by the savings store.
  *
@@ -40,6 +53,16 @@ export interface SavingsRepository {
   confirmSaving(rollId: string, options?: { amountMinor?: number }): Promise<SavingsTransaction>;
   editTransaction(transactionId: string, amountMinor: number, reason?: string): Promise<SavingsTransaction>;
   deleteTransaction(transactionId: string, reason?: string): Promise<void>;
+  /** Start the challenge (if needed) and mark one number as saved for today or a missed day. */
+  addChallengeSaving(input: AddChallengeSavingInput): Promise<ChallengeSaving>;
+  /** Correct a challenge saving's chosen number and/or calendar day (audit-logged). */
+  editChallengeSaving(
+    savingId: string,
+    patch: EditChallengeSavingPatch,
+    reason?: string,
+  ): Promise<ChallengeSaving>;
+  /** Soft-delete a challenge saving; the number/day become available again (audit-logged). */
+  deleteChallengeSaving(savingId: string, reason?: string): Promise<void>;
   updateSettings(patch: SettingsPatch): Promise<UserSettings>;
   updateProfile(patch: ProfilePatch): Promise<Profile>;
   importData(payload: unknown): Promise<ImportSummary>;

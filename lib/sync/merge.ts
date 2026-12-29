@@ -18,12 +18,17 @@
 
 import type {
   AuditLog,
+  ChallengeAuditLog,
+  ChallengeRound,
+  ChallengeSaving,
+  ChallengeStatus,
   DailyRoll,
   Profile,
   RollStatus,
   SavingsTransaction,
   UserSettings,
 } from '@/types/domain';
+import { CHALLENGE_365_MAX_NUMBER } from '@/lib/config';
 import type {
   LocalSyncState,
   SyncBase,
@@ -140,6 +145,24 @@ function normalizeTransaction(txn: SavingsTransaction): SavingsTransaction {
 }
 
 function normalizeLog(log: AuditLog): AuditLog {
+  return { ...log, userId: LOCAL_USER_ID, metadata: { ...log.metadata } };
+}
+
+function normalizeChallengeRound(round: ChallengeRound): ChallengeRound {
+  return { ...round, userId: LOCAL_USER_ID, completedAt: round.completedAt ?? null };
+}
+
+function normalizeChallengeSaving(saving: ChallengeSaving): ChallengeSaving {
+  return {
+    ...saving,
+    userId: LOCAL_USER_ID,
+    deletedAt: saving.deletedAt ?? null,
+    source: saving.source ?? 'online',
+    syncState: 'synced',
+  };
+}
+
+function normalizeChallengeLog(log: ChallengeAuditLog): ChallengeAuditLog {
   return { ...log, userId: LOCAL_USER_ID, metadata: { ...log.metadata } };
 }
 
@@ -413,6 +436,163 @@ export function mergeSyncState(
     userId: LOCAL_USER_ID,
   }));
 
+  /* 365-Day Challenge rounds: union by id, newest version wins. */
+  const challengeById = new Map<string, ChallengeRound>();
+  for (const raw of [...(localInput.challenges ?? []), ...(remoteInput.challenges ?? [])]) {
+    const round = normalizeChallengeRound(raw);
+    const existing = challengeById.get(round.id);
+    challengeById.set(round.id, existing ? pickLatest(existing, round) : round);
+  }
+
+  const challengeSavingById = new Map<string, ChallengeSaving>();
+  for (const raw of [...(localInput.challengeSavings ?? []), ...(remoteInput.challengeSavings ?? [])]) {
+    const saving = normalizeChallengeSaving(raw);
+    const existing = challengeSavingById.get(saving.id);
+    challengeSavingById.set(
+      saving.id,
+      existing ? pickLatest(existing, saving, (value) => value.deletedAt !== null) : saving,
+    );
+  }
+
+  /* Drop challenge savings whose round is missing (e.g. from an older device's payload). */
+  for (const [id, saving] of challengeSavingById) {
+    if (!challengeById.has(saving.challengeId)) challengeSavingById.delete(id);
+  }
+
+  const challengeSavingOrder = (a: ChallengeSaving, b: ChallengeSaving): number => {
+    const ta = tsMs(a.createdAt);
+    const tb = tsMs(b.createdAt);
+    if (ta !== tb) return ta - tb; // earliest confirmation wins
+    const byStamp = compareStrings(a.createdAt, b.createdAt);
+    if (byStamp !== 0) return byStamp;
+    return compareStrings(a.id, b.id);
+  };
+
+  const activeChallengeByRound = (): Map<string, ChallengeSaving[]> => {
+    const map = new Map<string, ChallengeSaving[]>();
+    for (const saving of challengeSavingById.values()) {
+      if (saving.deletedAt !== null) continue;
+      const list = map.get(saving.challengeId);
+      if (list) list.push(saving);
+      else map.set(saving.challengeId, [saving]);
+    }
+    return map;
+  };
+
+  /* At most one active saving per number within a round. */
+  for (const list of activeChallengeByRound().values()) {
+    const byNumber = new Map<number, ChallengeSaving[]>();
+    for (const saving of list) {
+      const group = byNumber.get(saving.number);
+      if (group) group.push(saving);
+      else byNumber.set(saving.number, [saving]);
+    }
+    for (const group of byNumber.values()) {
+      if (group.length <= 1) continue;
+      group.sort(challengeSavingOrder);
+      for (const loser of group.slice(1)) {
+        challengeSavingById.delete(loser.id);
+        conflicts += 1;
+      }
+    }
+  }
+
+  /* At most one active saving per calendar day within a round. */
+  for (const list of activeChallengeByRound().values()) {
+    const byDate = new Map<string, ChallengeSaving[]>();
+    for (const saving of list) {
+      const group = byDate.get(saving.savedDate);
+      if (group) group.push(saving);
+      else byDate.set(saving.savedDate, [saving]);
+    }
+    for (const group of byDate.values()) {
+      if (group.length <= 1) continue;
+      group.sort(challengeSavingOrder);
+      for (const loser of group.slice(1)) {
+        challengeSavingById.delete(loser.id);
+        conflicts += 1;
+      }
+    }
+  }
+
+  /* Recompute each round's status from its merged active savings. */
+  const finalChallengeByRound = activeChallengeByRound();
+  for (const [roundId, round] of challengeById) {
+    const active = finalChallengeByRound.get(roundId) ?? [];
+    let status: ChallengeStatus = round.status;
+    let completedAt = round.completedAt ?? null;
+    if (active.length >= CHALLENGE_365_MAX_NUMBER) {
+      status = 'completed';
+      if (!completedAt) {
+        let latest = round.updatedAt;
+        for (const saving of active) latest = laterIso(latest, saving.savedAt);
+        completedAt = latest;
+      }
+    } else if (status === 'completed') {
+      status = 'active';
+      completedAt = null;
+    }
+    if (status !== round.status || completedAt !== (round.completedAt ?? null)) {
+      challengeById.set(roundId, { ...round, status, completedAt });
+    }
+  }
+
+  /* Only one active round: most progress wins, then earliest start, then id. */
+  const activeRounds = [...challengeById.values()].filter((round) => round.status === 'active');
+  if (activeRounds.length > 1) {
+    activeRounds.sort((a, b) => {
+      const countA = (finalChallengeByRound.get(a.id) ?? []).length;
+      const countB = (finalChallengeByRound.get(b.id) ?? []).length;
+      if (countA !== countB) return countB - countA;
+      const ta = tsMs(a.startedAt);
+      const tb = tsMs(b.startedAt);
+      if (ta !== tb) return ta - tb;
+      return compareStrings(a.id, b.id);
+    });
+    for (const loser of activeRounds.slice(1)) {
+      challengeById.set(loser.id, { ...loser, status: 'archived', completedAt: null });
+      conflicts += 1;
+    }
+  }
+
+  const challenges = [...challengeById.values()].sort(
+    (a, b) => compareStrings(a.startDate, b.startDate) || compareStrings(a.id, b.id),
+  );
+  const challengeSavings = [...challengeSavingById.values()].sort(
+    (a, b) =>
+      compareStrings(a.challengeId, b.challengeId) ||
+      compareStrings(a.savedDate, b.savedDate) ||
+      a.number - b.number ||
+      compareStrings(a.id, b.id),
+  );
+
+  /* Challenge audit trail: keep entries for surviving savings, de-duplicate, renumber. */
+  const keptChallengeSavingIds = new Set(challengeSavings.map((saving) => saving.id));
+  const challengeLogByContent = new Map<string, ChallengeAuditLog>();
+  for (const raw of [...(localInput.challengeAuditLogs ?? []), ...(remoteInput.challengeAuditLogs ?? [])]) {
+    const log = normalizeChallengeLog(raw);
+    if (!keptChallengeSavingIds.has(log.savingId)) continue;
+    const { id: _id, ...content } = log;
+    const key = stableStringify(content);
+    if (!challengeLogByContent.has(key)) challengeLogByContent.set(key, log);
+  }
+  const sortedChallengeLogs = [...challengeLogByContent.entries()].sort(([keyA, a], [keyB, b]) => {
+    const ta = tsMs(a.createdAt);
+    const tb = tsMs(b.createdAt);
+    if (ta !== tb) return ta - tb;
+    return (
+      compareStrings(a.createdAt, b.createdAt) ||
+      compareStrings(a.savingId, b.savingId) ||
+      compareStrings(a.action, b.action) ||
+      compareStrings(keyA, keyB)
+    );
+  });
+  const challengeAuditLogs: ChallengeAuditLog[] = sortedChallengeLogs.map(([, log], index) => ({
+    ...log,
+    id: String(index + 1),
+    userId: LOCAL_USER_ID,
+  }));
+
   /* Summary relative to what this device had before the merge. */
   const localRollsById = new Map(localInput.rolls.map((roll) => [roll.id, roll]));
   const localTxnsById = new Map(localInput.transactions.map((txn) => [txn.id, txn]));
@@ -420,9 +600,41 @@ export function mergeSyncState(
   let rollsUpdated = 0;
   let savingsAdded = 0;
   let savingsUpdated = 0;
+  const localChallengeById = new Map((localInput.challenges ?? []).map((round) => [round.id, round]));
+  const localChallengeSavingById = new Map(
+    (localInput.challengeSavings ?? []).map((saving) => [saving.id, saving]),
+  );
+  let challengeRoundsAdded = 0;
+  let challengeRoundsUpdated = 0;
+  let challengeSavingsAdded = 0;
+  let challengeSavingsUpdated = 0;
   const sharedUpdated =
     stableStringify(mergedProfileShared) !== stableStringify(localProfileShared) ||
     stableStringify(mergedSharedSettings) !== stableStringify(localSettingsShared);
+
+  for (const round of challenges) {
+    const previous = localChallengeById.get(round.id);
+    if (!previous) challengeRoundsAdded += 1;
+    else if (
+      previous.status !== round.status ||
+      (previous.completedAt ?? null) !== (round.completedAt ?? null) ||
+      tsMs(previous.updatedAt) !== tsMs(round.updatedAt)
+    ) {
+      challengeRoundsUpdated += 1;
+    }
+  }
+  for (const saving of challengeSavings) {
+    const previous = localChallengeSavingById.get(saving.id);
+    if (!previous) challengeSavingsAdded += 1;
+    else if (
+      previous.number !== saving.number ||
+      previous.savedDate !== saving.savedDate ||
+      (previous.deletedAt ?? null) !== (saving.deletedAt ?? null) ||
+      tsMs(previous.updatedAt) !== tsMs(saving.updatedAt)
+    ) {
+      challengeSavingsUpdated += 1;
+    }
+  }
 
   for (const roll of rolls) {
     const previous = localRollsById.get(roll.id);
@@ -444,9 +656,29 @@ export function mergeSyncState(
   }
 
   return {
-    state: { profile, settings, rolls, transactions, auditLogs },
+    state: {
+      profile,
+      settings,
+      rolls,
+      transactions,
+      auditLogs,
+      challenges,
+      challengeSavings,
+      challengeAuditLogs,
+    },
     base: { profile: mergedProfileShared, settings: mergedSharedSettings },
-    summary: { rollsAdded, rollsUpdated, savingsAdded, savingsUpdated, sharedUpdated, conflicts },
+    summary: {
+      rollsAdded,
+      rollsUpdated,
+      savingsAdded,
+      savingsUpdated,
+      challengeRoundsAdded,
+      challengeRoundsUpdated,
+      challengeSavingsAdded,
+      challengeSavingsUpdated,
+      sharedUpdated,
+      conflicts,
+    },
   };
 }
 
@@ -477,6 +709,17 @@ export function buildSyncPayload(state: LocalSyncState, exportedAt: string): Syn
         compareStrings(a.id, b.id),
     ),
     auditLogs: [...state.auditLogs].sort((a, b) => compareStrings(a.id, b.id)),
+    challenges: [...state.challenges].sort(
+      (a, b) => compareStrings(a.startedAt, b.startedAt) || compareStrings(a.id, b.id),
+    ),
+    challengeSavings: [...state.challengeSavings].sort(
+      (a, b) =>
+        compareStrings(a.challengeId, b.challengeId) ||
+        compareStrings(a.savedDate, b.savedDate) ||
+        a.number - b.number ||
+        compareStrings(a.id, b.id),
+    ),
+    challengeAuditLogs: [...state.challengeAuditLogs].sort((a, b) => compareStrings(a.id, b.id)),
   };
 }
 
@@ -532,6 +775,45 @@ export function payloadToLocalState(
       id: log.id,
       userId: LOCAL_USER_ID,
       transactionId: log.transactionId,
+      action: log.action,
+      previousValue: log.previousValue,
+      newValue: log.newValue,
+      metadata: {
+        ...(log.metadata.reason !== undefined ? { reason: log.metadata.reason } : {}),
+        ...(log.metadata.source !== undefined ? { source: log.metadata.source } : {}),
+        ...(log.metadata.late !== undefined ? { late: log.metadata.late } : {}),
+      },
+      createdAt: log.createdAt,
+    })),
+    challenges: (payload.challenges ?? []).map((round) => ({
+      id: round.id,
+      userId: LOCAL_USER_ID,
+      startDate: round.startDate,
+      status: round.status,
+      startedAt: round.startedAt,
+      completedAt: round.completedAt ?? null,
+      createdAt: round.createdAt,
+      updatedAt: round.updatedAt,
+    })),
+    challengeSavings: (payload.challengeSavings ?? []).map((saving) => ({
+      id: saving.id,
+      userId: LOCAL_USER_ID,
+      challengeId: saving.challengeId,
+      number: saving.number,
+      amountMinor: saving.amountMinor,
+      savedDate: saving.savedDate,
+      savedAt: saving.savedAt,
+      createdAt: saving.createdAt,
+      updatedAt: saving.updatedAt,
+      deletedAt: saving.deletedAt ?? null,
+      source: saving.source ?? ('online' as const),
+      syncState: 'synced' as const,
+    })),
+    challengeAuditLogs: (payload.challengeAuditLogs ?? []).map((log) => ({
+      id: log.id,
+      userId: LOCAL_USER_ID,
+      challengeId: log.challengeId,
+      savingId: log.savingId,
       action: log.action,
       previousValue: log.previousValue,
       newValue: log.newValue,

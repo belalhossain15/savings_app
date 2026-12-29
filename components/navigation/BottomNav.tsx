@@ -13,20 +13,20 @@ export function BottomNav() {
       aria-label="Main navigation"
       className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto max-w-md lg:hidden"
     >
-      <ul className="grid h-[72px] grid-cols-5 items-center gap-0.5 rounded-[30px] bg-ink-card px-2.5 shadow-float">
+      <ul className="grid h-[72px] grid-cols-6 items-center gap-0.5 rounded-[30px] bg-ink-card px-2 shadow-float">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           const Icon = item.icon;
           return (
-            <li key={item.href} className="flex">
+            <li key={item.href} className="flex min-w-0">
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className="group flex w-full flex-col items-center justify-center gap-1"
+                className="group flex w-full min-w-0 flex-col items-center justify-center gap-1"
               >
                 <span
                   className={cn(
-                    'grid h-10 w-full max-w-[58px] place-items-center rounded-full transition-colors duration-200',
+                    'grid h-10 w-full max-w-[56px] place-items-center rounded-full transition-colors duration-200',
                     active ? 'bg-primary text-on-primary' : 'text-white/60 group-hover:text-white',
                   )}
                 >
@@ -34,11 +34,11 @@ export function BottomNav() {
                 </span>
                 <span
                   className={cn(
-                    'text-[10px] font-bold leading-none transition-colors',
+                    'max-w-full truncate text-[10px] font-bold leading-none transition-colors',
                     active ? 'text-primary' : 'text-white/55 group-hover:text-white/80',
                   )}
                 >
-                  {item.label}
+                  {item.mobileLabel ?? item.label}
                 </span>
               </Link>
             </li>

@@ -14,7 +14,7 @@ A playful, open-source gamified savings app built with Next.js, a three.js WebGL
 
 ---
 
-> **Status: v1.1.0 — local-first release with optional laptop ↔ phone sync.** RollSave is a single-person app that saves your profile, rolls, savings and settings on each device (`localStorage`). There is no sign-in, no cloud and no server to run. The Windows desktop app and the Android app can optionally merge their data directly over your own Wi-Fi (**Settings → Sync laptop & phone**); JSON backups in **Settings → Your data** remain the manual fallback.
+> **Status: v1.2.0 — local-first release with the 365-Day Challenge and optional laptop ↔ phone sync.** RollSave is a single-person app that saves your profile, rolls, savings, settings and 365-Day Challenge records on each device (`localStorage`). There is no sign-in, no cloud and no server to run. The Windows desktop app and the Android app can optionally merge their data directly over your own Wi-Fi (**Settings → Sync laptop & phone**); JSON backups in **Settings → Your data** remain the manual fallback.
 
 ## What is RollSave?
 
@@ -32,13 +32,14 @@ The interface is an app, not a website: `/` opens the dashboard directly, and th
 
 - **Realistic 3D dice** — a WebGL die (three.js) with rounded bevels, studio lighting, a physical throw, bounce and landing, plus a CSS-3D fallback when WebGL is unavailable. Gentle throw under `prefers-reduced-motion`.
 - **Playful dashboard** — greeting and streak pill, a dark dice hero with the roll → confirm flow, total saved with a tappable 3D flip coin, this month's progress, and the last 7 days at a glance.
+- **365-Day Challenge** — a dedicated tracker (its own nav tab, page, totals, streak, history and audit trail) separate from the dice game: save any amount from **৳1 to ৳365** in any order, one amount per calendar day; strike each number off on the interactive 1–365 chart; fill missed days later as late catch-ups (future days are never allowed); finish all 365 to reach **৳66,795** and start a new round while old rounds stay read-only. First confirmation starts the round for today, and a final saving completes it on the 365th amount.
 - **History** — search, month and status filters, every roll and confirmed saving, late confirm, edit, delete and audit trail.
 - **Statistics** — key metrics, daily / weekly / monthly charts, and a consistency heatmap.
 - **Calendar** — month view with per-day status, month summary, and a day-detail sheet for confirming, editing, deleting or viewing audit history.
-- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences, local profile (display name only), optional **laptop ↔ phone Wi-Fi sync**, data tools (export CSV / JSON, validated import, clear all local data) and an About section with app install controls.
+- **Settings** — savings multiplier with live per-face preview, appearance (light / dark / system and sound effects, off by default), timezone, reminder schedule preferences (shared by the dice game and the 365-Day Challenge), local profile (display name only), optional **laptop ↔ phone Wi-Fi sync**, data tools (dice CSV, 365 Challenge CSV, JSON export, validated import including challenge records, clear all local data) and an About section with app install controls.
 - **PWA** — web manifest, icons, standalone display, service worker app-shell caching, an `/offline` page and install prompts (Chromium install button plus iOS / browser instructions).
 - **Windows desktop app** — Electron shell serving the bundled app from `app://rollsave`, with a tray-free single window, exports saved to `Downloads\RollSave`, and the local sync server for the phone app.
-- **Laptop ↔ phone sync** — two-way merge over your own Wi-Fi with a 6-digit pairing code and no cloud: rolls, savings, edits/deletions, audit trail, profile and shared settings (multiplier, reminders) converge on both devices; theme and sound stay local.
+- **Laptop ↔ phone sync** — two-way merge over your own Wi-Fi with a 6-digit pairing code and no cloud: rolls, savings, 365-Day Challenge rounds and savings, edits/deletions, audit trail, profile and shared settings (multiplier, reminders) converge on both devices; theme and sound stay local. Only one active challenge round is kept per device; duplicates are archived and reported in the sync summary.
 - **Playful design system** — warm cream canvas, near-black cards, electric-lime accents, saturated icon tiles, chunky pressable buttons, light + dark tokens, accessible dialogs, toasts, empty / loading / error states and reduced-motion support.
 - **Honest by default** — no fake data, no fake notifications. Reminder schedules are saved locally, and the UI clearly says that notification delivery is not built yet.
 
@@ -108,19 +109,21 @@ Nothing is required. Every variable is optional and `NEXT_PUBLIC_*` values are i
 ```text
 app/
   page.tsx            Launch screen → redirects straight to /dashboard
-  (app)/              App screens: dashboard, history, statistics, calendar, settings
+  (app)/              App screens: dashboard, challenge, history, statistics, calendar, settings
   layout.tsx          Plus Jakarta Sans, metadata, viewport, theme boot script
   manifest.ts         Web app manifest (standalone, shortcuts, icons)
   globals.css         Design tokens (light + dark), 3D surfaces, dice and coin styles
   offline/            Offline fallback page
 components/
-  dashboard/          Dice hero, totals, monthly progress, last 7 days, greeting
+  dashboard/          Dice hero, 365-Day Challenge card, totals, monthly progress, last 7 days, greeting
+  challenge/          365-Day Challenge hero, 1–365 grid, missed days, history, entry/edit/delete/audit dialogs
   dice/               WebGL die (Dice3D, die-scene.ts), CSS fallback, DiceGlyph
   history/ statistics/ calendar/ settings/ navigation/ pwa/
   ui/                 Primitives: Button, Card, Modal, Input, Switch, Toaster, Coin3D, Logo, …
 lib/
   local/              LocalRepository — the single localStorage-backed data store
   savings/            Pure domain logic: engine, dice, dates, currency, repository contract
+  challenge/          Pure 365-Day Challenge logic: progress, streaks, missed days, round editability, audit helpers
   data/ sound/        CSV/JSON export, validated import, Web Audio sound synth
   sync/               Wire schema, deterministic merge, sync meta + phone/laptop orchestration
   config.ts theme.ts  App constants, storage keys, theme tokens
@@ -159,13 +162,13 @@ Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live
 
 ## Android app (APK)
 
-Install **`RollSave-1.1.0.apk`** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
+Install **`RollSave-1.2.0.apk`** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
 
 To build it yourself, run `npm run android:sync` (and optionally `npm run android:icons`), then open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, or run `.\gradlew.bat assembleRelease` from `android/`. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
 
 ## Windows desktop app (EXE)
 
-Install **`RollSave-Setup-1.1.0.exe`** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
+Install **`RollSave-Setup-1.2.0.exe`** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
 
 If Windows SmartScreen says “Windows protected your PC”, click **More info → Run anyway** (the installer is not signed with a paid certificate). To build it from source:
 
@@ -184,11 +187,11 @@ The installer is written to `release\RollSave-Setup-<version>.exe`. See **[docs/
 2. On the laptop: **Settings → Sync laptop & phone** — note the address (for example `192.168.0.5:47810`) and the 6-digit pairing code. Allow RollSave on **Private networks** if Windows Firewall asks.
 3. On the phone: **Settings → Sync laptop & phone** — enter the address and code, then tap **Sync now**.
 
-Both apps merge rolls, savings, edits/deletions, the audit trail, profile and shared settings, so each ends up with the complete set. Theme and sound stay local. Nothing leaves your Wi-Fi; there is no cloud relay. The phone remembers the address and code for next time. Detailed steps, conflict rules and troubleshooting are in **[docs/SYNC.md](docs/SYNC.md)**.
+Both apps merge rolls, savings, 365-Day Challenge rounds and savings, edits/deletions, the audit trail, profile and shared settings, so each ends up with the complete set. Theme and sound stay local. Nothing leaves your Wi-Fi; there is no cloud relay. The phone remembers the address and code for next time. Detailed steps, conflict rules and troubleshooting are in **[docs/SYNC.md](docs/SYNC.md)**.
 
 ## Data & privacy
 
-- Your display name, rolls, savings, audit log and settings are stored under the `rollsave.data.v1` key in this device's `localStorage`. Theme and sound preferences use `rollsave.theme` and `rollsave.sound`; the last-sync bookkeeping uses `rollsave.sync.v1`.
+- Your display name, rolls, savings, 365-Day Challenge rounds and savings, audit logs and settings are stored under the `rollsave.data.v1` key in this device's `localStorage`. Theme and sound preferences use `rollsave.theme` and `rollsave.sound`; the last-sync bookkeeping uses `rollsave.sync.v1`.
 - Nothing is sent to an internet server. The app works fully offline once loaded. Optional Wi-Fi sync exchanges data directly between your own desktop and Android apps on the same local network.
 - **Export JSON** creates a complete backup; **Import JSON** validates the file before merging and never overwrites existing records.
 - **Clear all data** wipes the local store, starts fresh with an empty profile and forgets the last-sync history.

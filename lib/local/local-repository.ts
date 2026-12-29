@@ -15,6 +15,7 @@
  */
 
 import {
+  CHALLENGE_365_MAX_NUMBER,
   CURRENCY_CODE,
   DEFAULT_MULTIPLIER_MINOR,
   DEFAULT_REMINDER_TIME,
@@ -23,19 +24,29 @@ import {
   MIN_TXN_MINOR,
   STORAGE_KEYS,
 } from '@/lib/config';
+import {
+  activeChallengeRound,
+  challengeAmountMinor,
+  isChallengeRoundEditable,
+} from '@/lib/challenge/engine';
 import { buildExportPayload, mergeImport, parseImportText } from '@/lib/data/import-json';
 import { profilePatchSchema, settingsPatchSchema } from '@/lib/data/schemas';
-import { nowIso, todayInTimeZone } from '@/lib/savings/dates';
+import { isValidDateKey, nowIso, todayInTimeZone } from '@/lib/savings/dates';
 import { computeTargetMinor, rollDiceValue } from '@/lib/savings/dice';
 import {
   RepositoryError,
+  type AddChallengeSavingInput,
+  type EditChallengeSavingPatch,
   type ProfilePatch,
   type SavingsRepository,
   type SettingsPatch,
 } from '@/lib/savings/repository';
-import { nextAuditLogId, transactionSnapshot } from '@/lib/savings/snapshot';
+import { challengeSavingSnapshot, nextAuditLogId, transactionSnapshot } from '@/lib/savings/snapshot';
 import type {
   AuditLog,
+  ChallengeAuditLog,
+  ChallengeRound,
+  ChallengeSaving,
   DailyRoll,
   ExportPayload,
   ImportSummary,
@@ -58,6 +69,9 @@ interface StoredData {
   rolls: DailyRoll[];
   transactions: SavingsTransaction[];
   auditLogs: AuditLog[];
+  challenges: ChallengeRound[];
+  challengeSavings: ChallengeSaving[];
+  challengeAuditLogs: ChallengeAuditLog[];
 }
 
 type LocalData = Omit<StoredData, 'version'>;
@@ -113,7 +127,22 @@ function createEmptyData(): LocalData {
     reminderDays: [0, 1, 2, 3, 4, 5, 6],
     updatedAt: now,
   };
-  return { profile, settings, rolls: [], transactions: [], auditLogs: [] };
+  return {
+    profile,
+    settings,
+    rolls: [],
+    transactions: [],
+    auditLogs: [],
+    challenges: [],
+    challengeSavings: [],
+    challengeAuditLogs: [],
+  };
+}
+
+function assertChallengeNumber(number: number): void {
+  if (!Number.isInteger(number) || number < 1 || number > CHALLENGE_365_MAX_NUMBER) {
+    throw new RepositoryError(`Choose an amount between ৳1 and ৳${CHALLENGE_365_MAX_NUMBER}.`);
+  }
 }
 
 function isStoredData(value: unknown): value is StoredData {
@@ -157,10 +186,18 @@ export class LocalRepository implements SavingsRepository {
         const parsed: unknown = JSON.parse(raw);
         if (isStoredData(parsed)) {
           const { version: _version, ...data } = parsed;
-          // Records are always owned by the single local profile.
-          data.profile = { ...data.profile, id: LOCAL_USER_ID, email: '' };
-          data.settings = { ...data.settings, userId: LOCAL_USER_ID };
-          this.state = data;
+          // Older v1.1 data does not have the 365-Day Challenge arrays yet.
+          const normalized: LocalData = {
+            profile: { ...data.profile, id: LOCAL_USER_ID, email: '' },
+            settings: { ...data.settings, userId: LOCAL_USER_ID },
+            rolls: data.rolls,
+            transactions: data.transactions,
+            auditLogs: data.auditLogs,
+            challenges: Array.isArray(data.challenges) ? data.challenges : [],
+            challengeSavings: Array.isArray(data.challengeSavings) ? data.challengeSavings : [],
+            challengeAuditLogs: Array.isArray(data.challengeAuditLogs) ? data.challengeAuditLogs : [],
+          };
+          this.state = normalized;
           return this.state;
         }
       } catch {
@@ -201,6 +238,9 @@ export class LocalRepository implements SavingsRepository {
       rolls: s.rolls,
       transactions: s.transactions,
       auditLogs: s.auditLogs,
+      challenges: s.challenges,
+      challengeSavings: s.challengeSavings,
+      challengeAuditLogs: s.challengeAuditLogs,
     });
   }
 
@@ -385,6 +425,213 @@ export class LocalRepository implements SavingsRepository {
     }
   }
 
+  /* ── 365-Day Challenge (separate tracker) ───────────────────────────────── */
+
+  async addChallengeSaving(input: AddChallengeSavingInput): Promise<ChallengeSaving> {
+    const s = this.load();
+    const now = nowIso();
+    const today = todayInTimeZone(s.profile.timezone);
+    assertChallengeNumber(input.number);
+    if (!isValidDateKey(input.savedDate)) {
+      throw new RepositoryError('Choose a valid saving date.');
+    }
+    if (input.savedDate > today) {
+      throw new RepositoryError('You cannot save for a future day.');
+    }
+
+    const draft = clone(s);
+    let round = activeChallengeRound(draft.challenges);
+    if (!round) {
+      if (input.savedDate !== today) {
+        throw new RepositoryError('Start a new challenge with today’s saving.');
+      }
+      round = {
+        id: crypto.randomUUID(),
+        userId: draft.profile.id,
+        startDate: today,
+        status: 'active',
+        startedAt: now,
+        completedAt: null,
+        createdAt: now,
+        updatedAt: now,
+      };
+      draft.challenges.push(round);
+    } else if (input.savedDate < round.startDate) {
+      throw new RepositoryError('That day is before this challenge started.');
+    }
+
+    const roundRef = round;
+    const activeEntries = draft.challengeSavings.filter(
+      (entry) => entry.challengeId === roundRef.id && entry.deletedAt === null,
+    );
+    if (activeEntries.length >= CHALLENGE_365_MAX_NUMBER) {
+      throw new RepositoryError('This challenge is already complete. Start a new challenge to keep going.');
+    }
+    if (activeEntries.some((entry) => entry.number === input.number)) {
+      throw new RepositoryError(`৳${input.number} has already been saved in this challenge.`);
+    }
+    if (activeEntries.some((entry) => entry.savedDate === input.savedDate)) {
+      throw new RepositoryError('You already have a saving for that day. One saving per calendar day.');
+    }
+
+    const saving: ChallengeSaving = {
+      id: crypto.randomUUID(),
+      userId: draft.profile.id,
+      challengeId: roundRef.id,
+      number: input.number,
+      amountMinor: challengeAmountMinor(input.number),
+      savedDate: input.savedDate,
+      savedAt: now,
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+      source: 'online',
+      syncState: 'synced',
+    };
+    const log: ChallengeAuditLog = {
+      id: nextAuditLogId(draft.challengeAuditLogs),
+      userId: draft.profile.id,
+      challengeId: roundRef.id,
+      savingId: saving.id,
+      action: 'created',
+      previousValue: null,
+      newValue: challengeSavingSnapshot(saving),
+      metadata: { source: 'online', late: input.savedDate < today },
+      createdAt: now,
+    };
+
+    draft.challengeSavings.push(saving);
+    draft.challengeAuditLogs.push(log);
+    roundRef.updatedAt = now;
+    if (activeEntries.length + 1 >= CHALLENGE_365_MAX_NUMBER) {
+      roundRef.status = 'completed';
+      roundRef.completedAt = now;
+    }
+
+    this.state = draft;
+    try {
+      this.persist();
+    } catch (error) {
+      this.state = s;
+      throw error;
+    }
+    return clone(saving);
+  }
+
+  async editChallengeSaving(
+    savingId: string,
+    patch: EditChallengeSavingPatch,
+    reason?: string,
+  ): Promise<ChallengeSaving> {
+    const s = this.load();
+    const draft = clone(s);
+    const saving = draft.challengeSavings.find((entry) => entry.id === savingId);
+    if (!saving) throw new RepositoryError('That challenge saving could not be found.');
+    if (saving.deletedAt !== null) throw new RepositoryError('Deleted challenge savings cannot be edited.');
+    const round = draft.challenges.find((item) => item.id === saving.challengeId);
+    if (!round) throw new RepositoryError('The challenge for this saving could not be found.');
+    if (!isChallengeRoundEditable(draft.challenges, round.id)) {
+      throw new RepositoryError('Only the current challenge can be corrected.');
+    }
+
+    const nextNumber = patch.number ?? saving.number;
+    const nextDate = patch.savedDate ?? saving.savedDate;
+    const today = todayInTimeZone(draft.profile.timezone);
+    assertChallengeNumber(nextNumber);
+    if (!isValidDateKey(nextDate)) throw new RepositoryError('Choose a valid saving date.');
+    if (nextDate > today) throw new RepositoryError('You cannot save for a future day.');
+    if (nextDate < round.startDate) {
+      throw new RepositoryError('That day is before this challenge started.');
+    }
+    if (nextNumber === saving.number && nextDate === saving.savedDate) return clone(saving);
+
+    const others = draft.challengeSavings.filter(
+      (entry) =>
+        entry.challengeId === round.id && entry.deletedAt === null && entry.id !== saving.id,
+    );
+    if (nextNumber !== saving.number && others.some((entry) => entry.number === nextNumber)) {
+      throw new RepositoryError(`৳${nextNumber} is already saved in this challenge.`);
+    }
+    if (nextDate !== saving.savedDate && others.some((entry) => entry.savedDate === nextDate)) {
+      throw new RepositoryError('There is already a saving for that day. One saving per calendar day.');
+    }
+
+    const now = nowIso();
+    const previous = challengeSavingSnapshot(saving);
+    saving.number = nextNumber;
+    saving.amountMinor = challengeAmountMinor(nextNumber);
+    saving.savedDate = nextDate;
+    saving.updatedAt = now;
+    round.updatedAt = now;
+    draft.challengeAuditLogs.push({
+      id: nextAuditLogId(draft.challengeAuditLogs),
+      userId: draft.profile.id,
+      challengeId: round.id,
+      savingId: saving.id,
+      action: 'edited',
+      previousValue: previous,
+      newValue: challengeSavingSnapshot(saving),
+      metadata: { reason: cleanReason(reason), source: 'online', late: nextDate < today },
+      createdAt: now,
+    });
+
+    this.state = draft;
+    try {
+      this.persist();
+    } catch (error) {
+      this.state = s;
+      throw error;
+    }
+    return clone(saving);
+  }
+
+  async deleteChallengeSaving(savingId: string, reason?: string): Promise<void> {
+    const s = this.load();
+    const draft = clone(s);
+    const saving = draft.challengeSavings.find((entry) => entry.id === savingId);
+    if (!saving) throw new RepositoryError('That challenge saving could not be found.');
+    if (saving.deletedAt !== null) return;
+    const round = draft.challenges.find((item) => item.id === saving.challengeId);
+    if (!round) throw new RepositoryError('The challenge for this saving could not be found.');
+    if (!isChallengeRoundEditable(draft.challenges, round.id)) {
+      throw new RepositoryError('Only the current challenge can be corrected.');
+    }
+
+    const now = nowIso();
+    const previous = challengeSavingSnapshot(saving);
+    const today = todayInTimeZone(draft.profile.timezone);
+    saving.deletedAt = now;
+    saving.updatedAt = now;
+    round.updatedAt = now;
+    draft.challengeAuditLogs.push({
+      id: nextAuditLogId(draft.challengeAuditLogs),
+      userId: draft.profile.id,
+      challengeId: round.id,
+      savingId: saving.id,
+      action: 'deleted',
+      previousValue: previous,
+      newValue: challengeSavingSnapshot(saving),
+      metadata: { reason: cleanReason(reason), source: 'online', late: saving.savedDate < today },
+      createdAt: now,
+    });
+
+    const remaining = draft.challengeSavings.filter(
+      (entry) => entry.challengeId === round.id && entry.deletedAt === null,
+    ).length;
+    if (round.status === 'completed' && remaining < CHALLENGE_365_MAX_NUMBER) {
+      round.status = 'active';
+      round.completedAt = null;
+    }
+
+    this.state = draft;
+    try {
+      this.persist();
+    } catch (error) {
+      this.state = s;
+      throw error;
+    }
+  }
+
   async updateSettings(patch: SettingsPatch): Promise<UserSettings> {
     const s = this.load();
     const parsed = settingsPatchSchema.safeParse(patch);
@@ -465,6 +712,8 @@ export class LocalRepository implements SavingsRepository {
         },
         rolls: s.rolls,
         transactions: s.transactions,
+        challenges: s.challenges,
+        challengeSavings: s.challengeSavings,
       },
       nowIso(),
     );
@@ -488,6 +737,9 @@ export class LocalRepository implements SavingsRepository {
     rolls: DailyRoll[];
     transactions: SavingsTransaction[];
     auditLogs: AuditLog[];
+    challenges: ChallengeRound[];
+    challengeSavings: ChallengeSaving[];
+    challengeAuditLogs: ChallengeAuditLog[];
   }): void {
     const current = this.load();
     const previous = this.state;
@@ -502,6 +754,9 @@ export class LocalRepository implements SavingsRepository {
       rolls: next.rolls,
       transactions: next.transactions,
       auditLogs: next.auditLogs,
+      challenges: next.challenges ?? [],
+      challengeSavings: next.challengeSavings ?? [],
+      challengeAuditLogs: next.challengeAuditLogs ?? [],
     });
     this.state = draft;
     try {
