@@ -11,7 +11,7 @@ import { formatDateFull, formatTime, toDateKey } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import { getErrorMessage } from '@/lib/utils';
-import { SettingsSection } from './SettingsSection';
+import { SettingNote, SettingsSection } from './SettingsSection';
 
 /** Profile timezone: defines what "today" means for rolls, streaks and reminders. */
 export function RegionSection() {
@@ -103,10 +103,10 @@ function RegionForm({ saved }: { saved: string }) {
             wrapperClassName="sm:max-w-md"
           />
         </Field>
-        <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+        <SettingNote className="flex items-start gap-s-xs">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>Past rolls keep the date they were made. Reminder times also use this timezone.</p>
-        </div>
+        </SettingNote>
         <div className="flex justify-end">
           <Button type="submit" loading={saving} disabled={!dirty}>
             Save timezone

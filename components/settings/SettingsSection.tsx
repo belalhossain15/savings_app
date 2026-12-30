@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Card, CardTitle, type TileTone } from '@/components/ui/Card';
+import { cn } from '@/lib/utils';
 
-/** One settings card with a stable anchor id for the in-page section links. */
+/** One grouped settings section with a stable anchor id for the in-page section links. */
 export function SettingsSection({
   id,
   icon,
@@ -30,7 +31,31 @@ export function SettingsSection({
   );
 }
 
-/** Label + description on the left, control on the right. */
+const NOTE_TONES = {
+  neutral: 'border-border-strong text-muted',
+  primary: 'border-primary-ink text-primary-ink',
+  accent: 'border-accent-strong text-ink-soft',
+  warning: 'border-warning-strong text-ink-soft',
+} as const;
+
+/** Flat helper note / callout inside a settings section: a hairline rule, never a nested card. */
+export function SettingNote({
+  tone = 'neutral',
+  className,
+  children,
+}: {
+  tone?: keyof typeof NOTE_TONES;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn('border-s-2 ps-s-sm text-[13px] leading-relaxed', NOTE_TONES[tone], className)}>
+      {children}
+    </div>
+  );
+}
+
+/** Label + description on the left, control on the right; flat row separated by a hairline. */
 export function SettingRow({
   title,
   description,
@@ -45,7 +70,12 @@ export function SettingRow({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between sm:gap-s-sm ${className ?? ''}`}>
+    <div
+      className={cn(
+        'flex flex-col gap-s-xs border-t border-border pt-s-md first:border-t-0 first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-s-sm',
+        className,
+      )}
+    >
       <div className="min-w-0">
         {htmlFor ? (
           <label htmlFor={htmlFor} className="block cursor-pointer break-words text-sm font-semibold text-ink">

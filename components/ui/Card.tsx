@@ -2,9 +2,13 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-/** The signature RollSave surface: big soft radius, hairline border, diffuse ambient shadow. */
+/**
+ * Grouped surface used only for meaningful cards: interactive items, grouped
+ * lists, data visualisations and settings sections. Simple stats and plain text
+ * blocks stay flat (whitespace, hairlines and dividers) instead.
+ */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('card-3d rounded-[28px] border border-border bg-surface', className)} {...props} />;
+  return <div className={cn('rounded-card border border-border bg-surface shadow-raised', className)} {...props} />;
 }
 
 export type TileTone = 'primary' | 'accent' | 'warning' | 'danger' | 'neutral';
@@ -30,7 +34,7 @@ export function IconTile({
   iconClassName?: string;
 }) {
   return (
-    <span className={cn('grid size-10 shrink-0 place-items-center rounded-[15px]', TILE_TONES[tone], className)}>
+    <span className={cn('grid size-10 shrink-0 place-items-center rounded-tile', TILE_TONES[tone], className)}>
       <Icon className={cn('size-5', iconClassName)} strokeWidth={2.4} aria-hidden />
     </span>
   );

@@ -97,7 +97,7 @@ function AuditEntry({
         ) : null}
 
         {log.metadata.reason ? (
-          <p className="mt-s-2xs rounded-xl bg-surface-2 px-s-xs py-s-2xs text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-xs py-s-2xs text-[13px] leading-relaxed text-ink-soft">
             “{log.metadata.reason}”
           </p>
         ) : null}

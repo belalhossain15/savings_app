@@ -74,7 +74,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
                     key={day.date}
                     title={`${formatDateMedium(day.date)} · ${dayDescription(day)}`}
                     className={cn(
-                      'size-4 rounded-[5px]',
+                      'size-4 rounded-swatch',
                       cellClass(day, maxMinor),
                       day.isToday && 'outline outline-2 outline-offset-1 outline-[var(--ring)]',
                     )}
@@ -89,18 +89,18 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
       <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-[11.5px] font-medium text-muted">
         <span className="inline-flex items-center gap-s-2xs">
           Less
-          <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-[var(--heat-1)]" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-[var(--heat-2)]" aria-hidden />
-          <span className="size-3 rounded-[4px] bg-[var(--heat-3)]" aria-hidden />
+          <span className="size-3 rounded-swatch bg-surface-2" aria-hidden />
+          <span className="size-3 rounded-swatch bg-[var(--heat-1)]" aria-hidden />
+          <span className="size-3 rounded-swatch bg-[var(--heat-2)]" aria-hidden />
+          <span className="size-3 rounded-swatch bg-[var(--heat-3)]" aria-hidden />
           More
         </span>
         <span className="inline-flex items-center gap-s-2xs">
-          <span className="heat-pending size-3 rounded-[4px]" aria-hidden />
+          <span className="heat-pending size-3 rounded-swatch" aria-hidden />
           Rolled, not confirmed
         </span>
         <span className="inline-flex items-center gap-s-2xs">
-          <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
+          <span className="size-3 rounded-swatch bg-surface-2" aria-hidden />
           No roll
         </span>
         <span className="ms-auto hidden sm:inline">

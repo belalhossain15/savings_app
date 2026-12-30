@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { Skeleton } from '@/components/ui/Skeleton';
 
 function ChartSkeleton() {
-  return <Skeleton className="h-[280px] w-full rounded-2xl" />;
+  return <Skeleton className="h-[280px] w-full rounded-tile" />;
 }
 
 /**

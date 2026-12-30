@@ -130,7 +130,7 @@ export function DiceHero({
                   ? `Dice showing ${view.roll.diceResult}. Today’s roll is locked in.`
                   : 'Roll today’s dice'
             }
-            className="cursor-pointer rounded-[36px] disabled:cursor-wait"
+            className="cursor-pointer rounded-hero disabled:cursor-wait"
           >
             <Dice3D
               value={view.roll?.diceResult ?? null}

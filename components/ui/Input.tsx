@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /** Shared input styling (also used by Select and Textarea). */
 export const inputBaseClass =
-  'w-full rounded-2xl border border-border-control bg-surface-2 px-s-sm text-[15px] font-medium text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ring focus:bg-surface focus:ring-4 focus:ring-[color:var(--focus-ring-soft)] disabled:cursor-not-allowed disabled:bg-surface-3 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-[color:var(--danger-ring-soft)]';
+  'w-full rounded-control border border-border-control bg-surface-2 px-s-sm text-[15px] font-medium text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ring focus:bg-surface focus:ring-4 focus:ring-[color:var(--focus-ring-soft)] disabled:cursor-not-allowed disabled:bg-surface-3 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-[color:var(--danger-ring-soft)]';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;

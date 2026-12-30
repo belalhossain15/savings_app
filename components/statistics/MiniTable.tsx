@@ -21,7 +21,7 @@ export function MiniTable<T>({
   rowKey: (row: T, index: number) => string;
 }) {
   return (
-    <div className="max-h-[300px] overflow-auto rounded-2xl border border-border">
+    <div className="max-h-[300px] overflow-auto rounded-tile border border-border">
       <table className="w-full border-collapse text-start text-[13px]">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 z-10 bg-surface-2 text-[11px] uppercase tracking-[0.06em] text-muted">

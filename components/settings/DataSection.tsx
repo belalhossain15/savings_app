@@ -24,7 +24,7 @@ import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import type { ExportPayload, ImportSummary } from '@/types/domain';
 import { getErrorMessage, readFileAsText } from '@/lib/utils';
-import { SettingsSection } from './SettingsSection';
+import { SettingNote, SettingsSection } from './SettingsSection';
 
 const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
@@ -209,7 +209,7 @@ export function DataSection() {
       title="Your data"
       description="Export a backup or CSV. Imports are validated before anything changes."
     >
-      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+      <SettingNote>
         Stored on this device right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
         {rolls.length === 1 ? 'roll' : 'rolls'}, <span className="font-medium text-ink-soft">{confirmedCount}</span>{' '}
         confirmed {confirmedCount === 1 ? 'saving' : 'savings'},{' '}
@@ -217,11 +217,11 @@ export function DataSection() {
         {confirmedChallengeCount === 1 ? 'saving' : 'savings'} and{' '}
         <span className="font-medium text-ink-soft">{auditLogs.length + challengeAuditLogs.length}</span> audit{' '}
         {auditLogs.length + challengeAuditLogs.length === 1 ? 'entry' : 'entries'}.
-      </p>
+      </SettingNote>
 
       {/* Export */}
       <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-3">
-        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileSpreadsheet className="size-[18px]" aria-hidden />
@@ -238,7 +238,7 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Target className="size-[18px]" aria-hidden />
@@ -259,7 +259,7 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
+        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileJson className="size-[18px]" aria-hidden />
@@ -278,7 +278,7 @@ export function DataSection() {
       </div>
 
       {/* Import */}
-      <div className="rounded-2xl bg-surface-2 p-s-sm">
+      <div className="border-t border-border pt-s-md">
         <div className="flex flex-col gap-s-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">Import JSON backup</p>
@@ -316,7 +316,7 @@ export function DataSection() {
             <button
               type="button"
               onClick={() => setImportErrors(null)}
-              className="mt-s-2xs inline-flex min-h-11 items-center rounded-lg px-s-2xs text-xs font-medium text-danger-strong underline underline-offset-2"
+              className="mt-s-2xs inline-flex min-h-11 items-center rounded-control px-s-2xs text-xs font-medium text-danger-strong underline underline-offset-2"
             >
               Dismiss
             </button>
@@ -343,7 +343,7 @@ export function DataSection() {
       </div>
 
       {/* Reset local data */}
-      <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-s-xs border-t border-border pt-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-s-xs">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-soft text-danger-strong">
             <ShieldAlert className="size-5" aria-hidden />
@@ -380,15 +380,15 @@ export function DataSection() {
         {previewInfo ? (
           <div className="flex flex-col gap-s-sm">
             <dl className="grid grid-cols-2 gap-s-xs">
-              <div className="rounded-2xl bg-surface-2 p-s-sm">
+              <div className="rounded-tile bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Rolls in file</dt>
                 <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.rolls}</dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-s-sm">
+              <div className="rounded-tile bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Dice savings in file</dt>
                 <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.savings}</dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-s-sm">
+              <div className="rounded-tile bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">365 Challenge savings in file</dt>
                 <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.challengeSavings}</dd>
                 <dd className="mt-s-3xs text-[12px] leading-snug text-muted">
@@ -396,7 +396,7 @@ export function DataSection() {
                   {formatBDT(previewInfo.challengeTotalMinor)}
                 </dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-s-sm">
+              <div className="rounded-tile bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Dice roll date range</dt>
                 <dd className="mt-s-3xs text-sm font-medium text-ink">
                   {previewInfo.firstDate && previewInfo.lastDate

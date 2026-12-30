@@ -143,13 +143,13 @@ function ChallengeEntryForm({
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <dl className="flex flex-wrap items-stretch gap-s-xs">
-          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-s-sm py-s-xs">
+          <div className="min-w-[140px] flex-1 rounded-tile bg-surface-2 px-s-sm py-s-xs">
             <dt className="text-xs font-semibold text-muted">Amount to save</dt>
             <dd className="mt-s-3xs text-[28px] font-extrabold leading-none tracking-tight text-ink tabular-nums">
               {selectedNumber === null ? '—' : formatBDT(selectedNumber * 100)}
             </dd>
           </div>
-          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-s-sm py-s-xs">
+          <div className="min-w-[140px] flex-1 rounded-tile bg-surface-2 px-s-sm py-s-xs">
             <dt className="text-xs font-semibold text-muted">Saving day</dt>
             <dd className="mt-s-2xs text-sm font-bold leading-tight text-ink">
               {selectedDate === today ? 'Today' : 'Missed day'}
@@ -165,7 +165,7 @@ function ChallengeEntryForm({
           <div
             role="group"
             aria-labelledby={numberLabelId}
-            className="mt-s-2xs grid max-h-[264px] grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs overflow-y-auto rounded-2xl bg-surface-2 p-s-xs"
+            className="mt-s-2xs grid max-h-[264px] grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs overflow-y-auto rounded-tile bg-surface-2 p-s-xs"
           >
             {availableNumbers.map((number) => {
               const selected = number === selectedNumber;
@@ -180,7 +180,7 @@ function ChallengeEntryForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-[10px] border px-s-3xs text-xs font-bold tabular-nums transition-colors',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',

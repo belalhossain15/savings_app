@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, CalendarClock, CircleCheck, CircleDashed, Hourglass, X } from 'lucide-react';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
-import { Card, CardTitle } from '@/components/ui/Card';
+import { CardTitle } from '@/components/ui/Card';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
 import { partsOf, relativeDayLabel, weekdayShort } from '@/lib/savings/dates';
 import type { DailyPoint } from '@/lib/savings/engine';
@@ -36,7 +36,7 @@ function DayTile({
   return (
     <li
       className={cn(
-        'flex min-w-0 flex-col items-center gap-s-3xs rounded-[18px] border px-0 py-s-xs text-center transition-colors',
+        'flex min-w-0 flex-col items-center gap-s-3xs rounded-tile border px-0 py-s-xs text-center transition-colors',
         completed && 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]',
         pending && 'border-dashed border-warning-strong bg-warning-soft',
         missed && 'border-dashed border-border-control',
@@ -96,8 +96,12 @@ export function Last7DaysCard({
   const pendingCount = points.filter((point) => point.state === 'pending').length;
 
   return (
-    <Card className={`flex h-full flex-col p-s-md sm:p-s-md ${className ?? ''}`}>
+    <section
+      aria-labelledby="last7-heading"
+      className={cn('flex h-full flex-col border-t border-border pt-s-md', className)}
+    >
       <CardTitle
+        id="last7-heading"
         icon={CalendarClock}
         title="Last 7 days"
         description="Saved, pending and missed days"
@@ -129,6 +133,6 @@ export function Last7DaysCard({
           {pendingCount} pending
         </span>
       </div>
-    </Card>
+    </section>
   );
 }

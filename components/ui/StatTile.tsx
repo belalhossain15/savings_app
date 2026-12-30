@@ -3,7 +3,11 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { IconTile, type TileTone } from './Card';
 
-/** KPI tile used on Statistics: a colorful icon tile, a label, a big number and a hint. */
+/**
+ * Flat KPI tile used for summary statistics: a colorful icon tile, a label, a
+ * big number and a hint. A hairline top rule separates it from its neighbours
+ * instead of wrapping every number in its own card.
+ */
 export function StatTile({
   icon: Icon,
   label,
@@ -24,14 +28,14 @@ export function StatTile({
   footer?: ReactNode;
 }) {
   return (
-    <div className={cn('card-3d rounded-[26px] border border-border bg-surface p-s-sm sm:p-s-md', className)}>
+    <div className={cn('border-t border-border pt-s-sm', className)}>
       <div className="flex items-center gap-s-xs">
-        <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
+        <IconTile icon={Icon} tone={tone} className="size-9" iconClassName="size-[18px]" />
         <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
       <p
         className={cn(
-          'mt-s-sm break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[30px]',
+          'mt-s-xs break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[30px]',
           valueClassName,
         )}
       >

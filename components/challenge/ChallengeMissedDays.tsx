@@ -42,14 +42,14 @@ export function ChallengeMissedDays({
         }
       />
 
-      <ul className="mt-s-sm flex flex-col gap-s-2xs">
+      <ul className="mt-s-sm divide-y divide-border">
         {visible.map((date) => (
           <li
             key={date}
-            className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-s-xs py-s-sm last:pb-0 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex min-w-0 items-center gap-s-xs">
-              <span className="grid size-9 shrink-0 place-items-center rounded-[13px] bg-warning-soft text-warning-strong">
+              <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-warning-soft text-warning-strong">
                 <Clock className="size-[18px]" aria-hidden />
               </span>
               <div className="min-w-0">

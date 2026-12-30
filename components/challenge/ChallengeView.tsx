@@ -190,7 +190,10 @@ export function ChallengeView() {
       />
 
       {challenges.length > 1 && round ? (
-        <Card className="flex flex-col gap-s-xs p-s-sm sm:flex-row sm:items-center sm:justify-between">
+        <section
+          aria-label="Challenge rounds"
+          className="flex flex-col gap-s-xs border-y border-border py-s-sm sm:flex-row sm:items-center sm:justify-between"
+        >
           <div className="min-w-0">
             <p className="text-sm font-bold text-ink">Challenge rounds</p>
             <p className="mt-s-2xs text-[13px] leading-relaxed text-muted">
@@ -207,7 +210,7 @@ export function ChallengeView() {
             options={roundOptions}
             wrapperClassName="w-full sm:w-[320px]"
           />
-        </Card>
+        </section>
       ) : null}
 
       <ChallengeSummary
@@ -256,9 +259,9 @@ export function ChallengeView() {
             title="How the 365-Day Challenge works"
             description="Four rules for a simple, honest challenge."
           />
-          <ol className="mt-s-sm grid gap-s-xs sm:grid-cols-2">
+          <ol className="mt-s-sm grid gap-s-sm sm:grid-cols-2">
             {HOW_IT_WORKS.map((text, index) => (
-              <li key={index} className="flex items-start gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+              <li key={index} className="flex items-start gap-s-xs">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tile-lime text-[13px] font-extrabold text-on-tile">
                   {index + 1}
                 </span>

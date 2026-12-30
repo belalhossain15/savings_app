@@ -2,14 +2,14 @@
 
 import { CalendarDays, Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
-import { Card, CardTitle } from '@/components/ui/Card';
+import { CardTitle } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatMonthYear } from '@/lib/savings/dates';
 import type { SavingsStats } from '@/lib/savings/engine';
-import { percent } from '@/lib/utils';
+import { cn, percent } from '@/lib/utils';
 
-/** This month's progress: days saved vs days elapsed, and pace vs last month. */
+/** Flat this-month progress: days saved vs days elapsed, and pace vs last month. */
 export function MonthlyProgressCard({
   stats,
   today,
@@ -25,8 +25,12 @@ export function MonthlyProgressCard({
   const trend = stats.monthTrendPct;
 
   return (
-    <Card className={`flex h-full flex-col p-s-md sm:p-s-md ${className ?? ''}`}>
+    <section
+      aria-labelledby="monthly-heading"
+      className={cn('flex h-full flex-col border-t border-border pt-s-md', className)}
+    >
       <CardTitle
+        id="monthly-heading"
         icon={CalendarDays}
         title="This month"
         description={formatMonthYear(monthKey)}
@@ -78,6 +82,6 @@ export function MonthlyProgressCard({
           </span>
         </div>
       </div>
-    </Card>
+    </section>
   );
 }

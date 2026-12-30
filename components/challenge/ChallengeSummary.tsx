@@ -69,7 +69,7 @@ function StatusPill({
 
 function HeroStat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl bg-ink-card-fill-subtle px-s-sm py-s-xs">
+    <div className="min-w-0">
       <dt className="text-[11px] font-bold uppercase tracking-[0.07em] text-on-ink-card-muted">{label}</dt>
       <dd className="mt-s-2xs break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-on-ink-card tabular-nums sm:text-[22px]">
         {value}
@@ -238,7 +238,7 @@ export function ChallengeSummary({
         </div>
       </div>
 
-      <dl className="mt-s-lg grid grid-cols-2 gap-s-xs border-t border-ink-card-border pt-s-md sm:grid-cols-4 sm:gap-s-xs">
+      <dl className="mt-s-lg grid grid-cols-2 gap-s-sm border-t border-ink-card-border pt-s-md sm:grid-cols-4 sm:gap-s-sm">
         <HeroStat
           label="Saved"
           value={formatBDT(savedMinor)}

@@ -13,7 +13,7 @@ export function BottomNav() {
       aria-label="Main navigation"
       className="fixed inset-x-s-xs bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto max-w-md lg:hidden"
     >
-      <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-[30px] bg-ink-card px-s-3xs py-s-2xs shadow-float sm:px-s-2xs">
+      <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-panel bg-ink-card px-s-3xs py-s-2xs shadow-overlay sm:px-s-2xs">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           const Icon = item.icon;
@@ -25,7 +25,7 @@ export function BottomNav() {
                 aria-current={active ? 'page' : undefined}
                 aria-label={item.label}
                 title={item.label}
-                className="group flex w-full min-w-0 flex-col items-center justify-center gap-s-3xs rounded-2xl py-s-3xs focus-visible:outline-ring-on-dark"
+                className="group flex w-full min-w-0 flex-col items-center justify-center gap-s-3xs rounded-tile py-s-3xs focus-visible:outline-ring-on-dark"
               >
                 <span
                   className={cn(

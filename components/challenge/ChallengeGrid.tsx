@@ -56,14 +56,14 @@ export function ChallengeGrid({
         <span className="inline-flex items-center gap-s-2xs">
           <span
             aria-hidden
-            className="grid size-5 place-items-center rounded-md border border-primary-ink bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
+            className="grid size-5 place-items-center rounded-swatch border border-primary-ink bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
           >
             7
           </span>
           Saved &amp; struck off
         </span>
         <span className="inline-flex items-center gap-s-2xs">
-          <span aria-hidden className="size-5 rounded-md border border-border-control bg-surface" />
+          <span aria-hidden className="size-5 rounded-swatch border border-border-control bg-surface" />
           Not saved yet
         </span>
         <span className="ms-auto font-semibold text-ink-soft tabular-nums">
@@ -98,7 +98,7 @@ export function ChallengeGrid({
                 else if (canAddNumber) onAddNumber(number);
               }}
               className={cn(
-                'grid min-h-11 place-items-center rounded-[10px] border px-s-3xs text-xs font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                 saved
                   ? 'border-primary-ink bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
                   : canAddNumber

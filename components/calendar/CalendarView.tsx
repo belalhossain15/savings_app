@@ -19,8 +19,9 @@ import {
   type TransactionDialogTarget,
 } from '@/components/transactions/EditTransactionDialog';
 import { Button, IconButton } from '@/components/ui/Button';
-import { Card, IconTile } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { StatTile } from '@/components/ui/StatTile';
 import { useToday } from '@/hooks/useToday';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
 import {
@@ -84,7 +85,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
       disabled={!interactive}
       aria-label={cellAriaLabel(cell)}
       className={cn(
-        'group relative flex min-h-[76px] w-full min-w-0 flex-col items-center justify-between gap-s-3xs rounded-[18px] border p-s-2xs text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-s-xs sm:text-start',
+        'group relative flex min-h-[76px] w-full min-w-0 flex-col items-center justify-between gap-s-3xs rounded-tile border p-s-2xs text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-s-xs sm:text-start',
         variant,
         interactive && 'cursor-pointer active:scale-[0.98]',
       )}
@@ -124,28 +125,6 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         ) : null}
       </span>
     </button>
-  );
-}
-
-function MonthStat({
-  icon: Icon,
-  label,
-  value,
-  tone = 'primary',
-}: {
-  icon: typeof Wallet;
-  label: string;
-  value: string;
-  tone?: 'accent' | 'primary' | 'warning' | 'danger';
-}) {
-  return (
-    <div className="card-3d rounded-[26px] border border-border bg-surface p-s-sm sm:p-s-md">
-      <div className="flex items-center gap-s-xs">
-        <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
-        <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
-      </div>
-      <p className="mt-s-sm break-words text-[22px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[26px]">{value}</p>
-    </div>
   );
 }
 
@@ -202,11 +181,35 @@ export function CalendarView() {
         subtitle="Tap any day to confirm a pending roll, edit or delete a saving, or view its audit trail."
       />
 
-      <div className="grid grid-cols-2 gap-s-xs sm:gap-s-sm lg:grid-cols-4">
-        <MonthStat icon={Wallet} tone="accent" label="Saved this month" value={formatBDT(summary.savedMinor)} />
-        <MonthStat icon={CalendarCheck} tone="primary" label="Days saved" value={String(summary.completedDays)} />
-        <MonthStat icon={Hourglass} tone="warning" label="Pending rolls" value={String(summary.pendingDays)} />
-        <MonthStat icon={CalendarX} tone="danger" label="Missed days" value={String(summary.missedDays)} />
+      <div className="grid grid-cols-2 gap-s-sm lg:grid-cols-4">
+        <StatTile
+          icon={Wallet}
+          tone="accent"
+          label="Saved this month"
+          value={formatBDT(summary.savedMinor)}
+          valueClassName="tabular-nums"
+        />
+        <StatTile
+          icon={CalendarCheck}
+          tone="primary"
+          label="Days saved"
+          value={String(summary.completedDays)}
+          valueClassName="tabular-nums"
+        />
+        <StatTile
+          icon={Hourglass}
+          tone="warning"
+          label="Pending rolls"
+          value={String(summary.pendingDays)}
+          valueClassName="tabular-nums"
+        />
+        <StatTile
+          icon={CalendarX}
+          tone="danger"
+          label="Missed days"
+          value={String(summary.missedDays)}
+          valueClassName="tabular-nums"
+        />
       </div>
 
       <Card className="p-s-xs sm:p-s-md">
@@ -268,19 +271,19 @@ export function CalendarView() {
 
         <div className="mt-s-md flex flex-wrap items-center gap-x-s-sm gap-y-s-xs border-t border-border pt-s-sm text-[11.5px] font-medium text-muted">
           <span className="inline-flex items-center gap-s-2xs">
-            <span className="size-3 rounded-[5px] border border-accent-strong bg-accent-soft" aria-hidden />
+            <span className="size-3 rounded-swatch border border-accent-strong bg-accent-soft" aria-hidden />
             Saved
           </span>
           <span className="inline-flex items-center gap-s-2xs">
-            <span className="size-3 rounded-[5px] border border-dashed border-warning-strong bg-warning-soft" aria-hidden />
+            <span className="size-3 rounded-swatch border border-dashed border-warning-strong bg-warning-soft" aria-hidden />
             Pending roll
           </span>
           <span className="inline-flex items-center gap-s-2xs">
-            <span className="size-3 rounded-[5px] border border-dashed border-border-control" aria-hidden />
+            <span className="size-3 rounded-swatch border border-dashed border-border-control" aria-hidden />
             Missed
           </span>
           <span className="inline-flex items-center gap-s-2xs">
-            <span className="size-3 rounded-[5px] border border-primary-ink bg-primary-soft" aria-hidden />
+            <span className="size-3 rounded-swatch border border-primary-ink bg-primary-soft" aria-hidden />
             Today, not rolled
           </span>
         </div>

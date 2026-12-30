@@ -29,7 +29,7 @@ import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import type { DesktopSyncInfo, SyncMeta } from '@/types/sync';
 import { getErrorMessage } from '@/lib/utils';
-import { SettingsSection } from './SettingsSection';
+import { SettingNote, SettingsSection } from './SettingsSection';
 
 const noopSubscribe = () => () => undefined;
 
@@ -53,7 +53,7 @@ export function SyncSection() {
       description="Merge phone and laptop savings over your own Wi-Fi. No account or cloud."
     >
       {mode === 'checking' ? (
-        <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted" role="status">
+        <p className="border-s-2 border-border-strong ps-s-sm text-[13px] text-muted" role="status">
           Checking sync options…
         </p>
       ) : mode === 'laptop' ? (
@@ -71,7 +71,7 @@ function LastSyncNote({ meta, timezone }: { meta: SyncMeta; timezone: string }) 
   if (!meta.lastSyncedAt) return null;
   const partner = meta.lastPartnerName?.trim() || 'your other device';
   return (
-    <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+    <SettingNote>
       <span className="font-medium text-ink-soft">Last synced</span> with {partner} ·{' '}
       {formatDateTime(meta.lastSyncedAt, timezone)}
       {meta.lastSummary ? (
@@ -80,7 +80,7 @@ function LastSyncNote({ meta, timezone }: { meta: SyncMeta; timezone: string }) 
           {describeSyncSummary(meta.lastSummary)}
         </>
       ) : null}
-    </p>
+    </SettingNote>
   );
 }
 
@@ -160,7 +160,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   if (!info) {
     return (
-      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted" role="status">
+      <p className="border-s-2 border-border-strong ps-s-sm text-[13px] text-muted" role="status">
         Starting sync…
       </p>
     );
@@ -177,17 +177,17 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   return (
     <>
-      <div className="flex items-start gap-s-xs rounded-2xl bg-accent-soft px-s-sm py-s-sm">
+      <SettingNote tone="accent" className="flex items-start gap-s-xs">
         <Wifi className="mt-0.5 size-[18px] shrink-0 text-accent-strong" aria-hidden />
         <p className="text-[13px] leading-relaxed text-ink-soft">
           <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open here. On your phone, go to
           Settings → Sync laptop &amp; phone and enter the address and pairing code below. Both devices must use the
           same Wi-Fi.
         </p>
-      </div>
+      </SettingNote>
 
       {/* Addresses */}
-      <div className="rounded-2xl bg-surface-2 p-s-sm">
+      <div className="border-t border-border pt-s-md">
         <div className="flex items-center gap-s-xs">
           <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Laptop className="size-[18px]" aria-hidden />
@@ -199,11 +199,11 @@ function LaptopSync({ timezone }: { timezone: string }) {
             Connect this laptop to the same Wi-Fi as your phone, then reopen RollSave (or come back to this screen).
           </Alert>
         ) : (
-          <ul className="mt-s-xs flex flex-col gap-s-2xs">
+          <ul className="mt-s-xs divide-y divide-border border-y border-border">
             {info.addresses.map((address) => (
               <li
                 key={address}
-                className="flex items-center justify-between gap-s-xs rounded-xl bg-surface px-s-sm py-s-xs"
+                className="flex items-center justify-between gap-s-xs py-s-xs"
               >
                 <code className="min-w-0 break-all text-[14px] font-semibold leading-snug tracking-tight text-ink">
                   {address.replace(/^https?:\/\//i, '')}
@@ -233,7 +233,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
       </div>
 
       {/* Pairing code */}
-      <div className="rounded-2xl bg-surface-2 p-s-sm">
+      <div className="border-t border-border pt-s-md">
         <div className="flex flex-col gap-s-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-s-xs">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
@@ -260,7 +260,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
       </div>
 
       {/* Steps */}
-      <div className="rounded-2xl bg-surface-2 p-s-sm">
+      <div className="border-t border-border pt-s-md">
         <p className="break-words text-sm font-semibold text-ink">How to sync</p>
         <ol className="mt-s-2xs flex list-decimal flex-col gap-s-2xs ps-s-md text-[13px] leading-relaxed text-muted">
           <li>Connect the phone and this laptop to the same Wi-Fi network.</li>
@@ -330,11 +330,11 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
   return (
     <>
-      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+      <SettingNote>
         <span className="font-medium text-ink-soft">On your laptop:</span> open{' '}
         <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span> to get its address and
         6-digit pairing code. Keep RollSave open and connect both devices to the same Wi-Fi.
-      </p>
+      </SettingNote>
 
       <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-s-sm" noValidate>
         <Field
@@ -411,7 +411,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
       <LastSyncNote meta={meta} timezone={timezone} />
 
-      <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-s-xs border-t border-border pt-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-s-xs">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Smartphone className="size-[18px]" aria-hidden />

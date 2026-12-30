@@ -77,9 +77,9 @@ function HistoryRow({
 }) {
   const parts = partsOf(entry.savedDate);
   return (
-    <li className="card-3d flex flex-col gap-s-xs rounded-[22px] border border-border bg-surface p-s-sm transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-s-sm">
+    <li className="flex flex-col gap-s-xs py-s-sm last:pb-0 sm:flex-row sm:items-center sm:gap-s-sm">
       <div className="flex min-w-0 flex-1 items-center gap-s-xs">
-        <div className="grid w-[52px] shrink-0 place-items-center rounded-2xl bg-primary-soft py-s-2xs text-ink">
+        <div className="grid w-[52px] shrink-0 place-items-center rounded-tile bg-primary-soft py-s-2xs text-ink">
           <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-ink-soft">
             {weekdayShort(entry.savedDate)}
           </span>
@@ -257,7 +257,7 @@ export function ChallengeHistoryCard({
         />
       ) : (
         <>
-          <ul className="mt-s-sm flex flex-col gap-s-2xs">
+          <ul className="mt-s-sm divide-y divide-border">
             {filtered.slice(0, visible).map((entry) => (
               <HistoryRow
                 key={entry.id}
@@ -273,7 +273,7 @@ export function ChallengeHistoryCard({
           </ul>
 
           {visible < filtered.length ? (
-            <div className="mt-s-sm flex flex-col items-center gap-s-2xs">
+            <div className="mt-s-md flex flex-col items-center gap-s-2xs border-t border-border pt-s-sm">
               <Button variant="secondary" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
                 Show more
               </Button>

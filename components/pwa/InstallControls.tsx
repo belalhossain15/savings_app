@@ -52,7 +52,7 @@ export function InstallAppRow() {
   }
 
   return (
-    <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-s-xs">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ink-soft" aria-hidden>
           <Smartphone className="size-[18px]" />

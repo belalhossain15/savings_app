@@ -17,7 +17,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center justify-center px-s-md py-s-xl text-center', className)}>
-      <span className="grid size-14 place-items-center rounded-[20px] bg-tile-lime text-on-tile">
+      <span className="grid size-14 place-items-center rounded-tile bg-tile-lime text-on-tile">
         <Icon className="size-6" strokeWidth={2.4} aria-hidden />
       </span>
       <h3 className="mt-s-sm break-words text-balance text-lg font-extrabold tracking-tight text-ink">{title}</h3>

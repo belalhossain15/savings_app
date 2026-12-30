@@ -22,11 +22,12 @@ import {
 } from '@/components/transactions/EditTransactionDialog';
 import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
-import { Card, IconTile } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
+import { StatTile } from '@/components/ui/StatTile';
 import { useToday } from '@/hooks/useToday';
 import { fireConfetti } from '@/lib/confetti';
 import { formatBDT, minorToInput } from '@/lib/savings/currency';
@@ -82,28 +83,6 @@ function entryMatchesQuery(entry: HistoryEntry, rawQuery: string): boolean {
   return tokens.every((token) => haystack.includes(token));
 }
 
-function SummaryChip({
-  icon: Icon,
-  label,
-  value,
-  tone = 'primary',
-}: {
-  icon: typeof CircleCheck;
-  label: string;
-  value: string;
-  tone?: 'accent' | 'primary' | 'warning';
-}) {
-  return (
-    <div className="card-3d rounded-[26px] border border-border bg-surface p-s-sm sm:p-s-md">
-      <div className="flex items-center gap-s-xs">
-        <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
-        <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
-      </div>
-      <p className="mt-s-sm break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
-    </div>
-  );
-}
-
 function HistoryRow({
   entry,
   confirming,
@@ -126,11 +105,11 @@ function HistoryRow({
   const completed = state === 'completed' && txn;
 
   return (
-    <li className="card-3d flex flex-col gap-s-xs rounded-[24px] border border-border bg-surface p-s-sm transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-s-sm">
+    <li className="flex flex-col gap-s-xs py-s-sm last:pb-0 sm:flex-row sm:items-center sm:gap-s-sm">
       <div className="flex min-w-0 flex-1 items-center gap-s-xs">
         <div
           className={cn(
-            'grid w-[52px] shrink-0 place-items-center rounded-2xl py-s-2xs',
+            'grid w-[52px] shrink-0 place-items-center rounded-tile py-s-2xs',
             completed ? 'bg-primary-soft text-ink' : 'border border-dashed border-border-control text-muted',
           )}
         >
@@ -366,28 +345,31 @@ export function HistoryView() {
         subtitle="Every roll and confirmed saving. Pending rolls don’t count toward totals until you confirm them."
       />
 
-      <div className="grid grid-cols-1 gap-s-xs sm:grid-cols-3">
-        <SummaryChip
+      <div className="grid grid-cols-1 gap-s-sm sm:grid-cols-3">
+        <StatTile
           icon={CircleCheck}
           tone="accent"
           label={hasFilters ? 'Saved in these results' : 'Total saved (all time)'}
           value={formatBDT(totals.savedMinor)}
+          valueClassName="tabular-nums"
         />
-        <SummaryChip
+        <StatTile
           icon={Dices}
           tone="primary"
           label={hasFilters ? 'Confirmed days in results' : 'Confirmed days (all time)'}
           value={String(totals.completedCount)}
+          valueClassName="tabular-nums"
         />
-        <SummaryChip
+        <StatTile
           icon={Hourglass}
           tone="warning"
           label={hasFilters ? 'Pending rolls in results' : 'Pending rolls (all time)'}
           value={String(totals.pendingCount)}
+          valueClassName="tabular-nums"
         />
       </div>
 
-      <Card className="p-s-sm sm:p-s-md">
+      <div role="search" aria-label="Filter history" className="flex flex-col">
         <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-[1fr_220px_190px]">
           <div className="relative sm:col-span-2 lg:col-span-1">
             <label htmlFor="history-search" className="sr-only">
@@ -456,60 +438,60 @@ export function HistoryView() {
             </button>
           </div>
         ) : null}
-      </Card>
+      </div>
 
       {allEntries.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon={Dices}
-            title="No rolls yet"
-            description="Your first roll will appear here. Roll today’s dice on the dashboard."
-            action={
-              <Link href="/dashboard">
-                <Button>Go to dashboard</Button>
-              </Link>
-            }
-          />
-        </Card>
+        <EmptyState
+          icon={Dices}
+          title="No rolls yet"
+          description="Your first roll will appear here. Roll today’s dice on the dashboard."
+          className="rounded-card border border-dashed border-border bg-surface"
+          action={
+            <Link href="/dashboard">
+              <Button>Go to dashboard</Button>
+            </Link>
+          }
+        />
       ) : filtered.length === 0 ? (
-        <Card>
-          <EmptyState
-            icon={SearchX}
-            title="No matching days"
-            description="Try a different search or clear the filters to see all history."
-            action={
-              <Button variant="secondary" onClick={clearFilters}>
-                Clear filters
-              </Button>
-            }
-          />
-        </Card>
+        <EmptyState
+          icon={SearchX}
+          title="No matching days"
+          description="Try a different search or clear the filters to see all history."
+          className="rounded-card border border-dashed border-border bg-surface"
+          action={
+            <Button variant="secondary" onClick={clearFilters}>
+              Clear filters
+            </Button>
+          }
+        />
       ) : (
         <div className="flex flex-col gap-s-md">
           {groups.map((group) => (
             <section key={group.monthKey} aria-label={formatMonthYear(group.monthKey)}>
-              <div className="mb-s-xs flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs px-s-3xs">
-                <h2 className="text-sm font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
-                <p className="text-xs text-muted sm:text-end">
-                  {group.count} {group.count === 1 ? 'roll' : 'rolls'} · {formatBDT(group.savedMinor)} saved
-                </p>
-              </div>
-              <ul className="flex flex-col gap-s-2xs">
-                {group.entries.map((entry) => {
-                  return (
-                    <HistoryRow
-                      key={entry.roll.id}
-                      entry={entry}
-                      confirming={confirmingId === entry.roll.id}
-                      onConfirm={() => void handleConfirm(entry)}
-                      onEdit={() => openEdit(entry)}
-                      onDelete={() => openDelete(entry)}
-                      onAudit={() => openAudit(entry)}
-                      hasAudit={auditedDates.has(entry.roll.rollDate)}
-                    />
-                  );
-                })}
-              </ul>
+              <Card className="p-s-sm sm:p-s-md">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs">
+                  <h2 className="text-sm font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
+                  <p className="text-xs text-muted sm:text-end">
+                    {group.count} {group.count === 1 ? 'roll' : 'rolls'} · {formatBDT(group.savedMinor)} saved
+                  </p>
+                </div>
+                <ul className="mt-s-2xs divide-y divide-border">
+                  {group.entries.map((entry) => {
+                    return (
+                      <HistoryRow
+                        key={entry.roll.id}
+                        entry={entry}
+                        confirming={confirmingId === entry.roll.id}
+                        onConfirm={() => void handleConfirm(entry)}
+                        onEdit={() => openEdit(entry)}
+                        onDelete={() => openDelete(entry)}
+                        onAudit={() => openAudit(entry)}
+                        hasAudit={auditedDates.has(entry.roll.rollDate)}
+                      />
+                    );
+                  })}
+                </ul>
+              </Card>
             </section>
           ))}
 

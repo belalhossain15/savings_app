@@ -11,7 +11,7 @@ import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import { DICE_VALUES } from '@/types/domain';
 import { getErrorMessage } from '@/lib/utils';
-import { SettingsSection } from './SettingsSection';
+import { SettingNote, SettingsSection } from './SettingsSection';
 
 /** Savings multiplier with a live "what each roll is worth" preview. */
 export function SavingsSection() {
@@ -109,7 +109,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
             {DICE_VALUES.map((dice) => (
               <li
                 key={dice}
-                className="flex flex-col items-center gap-s-2xs rounded-2xl bg-surface-2 px-s-2xs py-s-xs text-center"
+                className="flex flex-col items-center gap-s-2xs rounded-tile bg-surface-2 px-s-2xs py-s-xs text-center"
               >
                 <DiceGlyph value={dice} className="size-8" />
                 <span className="text-[11px] text-muted">Roll {dice}</span>
@@ -121,13 +121,13 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
           </ul>
         </div>
 
-        <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+        <SettingNote className="flex items-start gap-s-xs">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>
             Changes apply to <span className="font-semibold text-ink-soft">future rolls</span> only. Past rolls keep the
             target they were created with.
           </p>
-        </div>
+        </SettingNote>
       </form>
     </SettingsSection>
   );

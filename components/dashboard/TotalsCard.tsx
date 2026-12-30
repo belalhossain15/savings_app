@@ -3,12 +3,20 @@
 import Link from 'next/link';
 import { ArrowUpRight, CircleCheck, Flame, PiggyBank, Trophy } from 'lucide-react';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
-import { Card, CardTitle, TILE_TONES, type TileTone } from '@/components/ui/Card';
+import { CardTitle, type TileTone } from '@/components/ui/Card';
 import { Coin3D } from '@/components/ui/Coin3D';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium } from '@/lib/savings/dates';
 import type { SavingsStats } from '@/lib/savings/engine';
 import { cn } from '@/lib/utils';
+
+const MINI_STAT_ICON_TONE: Record<TileTone, string> = {
+  primary: 'text-primary-ink',
+  accent: 'text-accent-strong',
+  warning: 'text-warning-strong',
+  danger: 'text-danger-strong',
+  neutral: 'text-ink-soft',
+};
 
 function MiniStat({
   icon: Icon,
@@ -22,17 +30,17 @@ function MiniStat({
   tone: TileTone;
 }) {
   return (
-    <div className={cn('rounded-[20px] px-s-xs py-s-xs sm:px-s-sm', TILE_TONES[tone])}>
-      <p className="flex items-start gap-s-2xs break-words text-[11.5px] font-bold leading-snug">
-        <Icon className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.6} aria-hidden />
+    <div className="min-w-0">
+      <p className="flex items-start gap-s-2xs break-words text-[11.5px] font-bold leading-snug text-muted">
+        <Icon className={cn('mt-0.5 size-3.5 shrink-0', MINI_STAT_ICON_TONE[tone])} strokeWidth={2.6} aria-hidden />
         {label}
       </p>
-      <p className="mt-s-2xs break-words text-[17px] font-extrabold leading-[1.05] tracking-tight">{value}</p>
+      <p className="mt-s-2xs break-words text-[17px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
     </div>
   );
 }
 
-/** Headline total + streak stats. Only confirmed savings are included. */
+/** Flat headline total + streak stats. Only confirmed savings are included. */
 export function TotalsCard({
   stats,
   startDate,
@@ -43,8 +51,12 @@ export function TotalsCard({
   className?: string;
 }) {
   return (
-    <Card className={`flex h-full flex-col p-s-md sm:p-s-md ${className ?? ''}`}>
+    <section
+      aria-labelledby="totals-heading"
+      className={cn('flex h-full flex-col border-t border-border pt-s-md', className)}
+    >
       <CardTitle
+        id="totals-heading"
         icon={PiggyBank}
         title="Total saved"
         description={`Since ${formatDateMedium(startDate)}`}
@@ -76,7 +88,7 @@ export function TotalsCard({
         <Coin3D size={58} />
       </div>
 
-      <div className="mt-s-md grid grid-cols-3 gap-s-2xs sm:gap-s-xs">
+      <div className="mt-s-md grid grid-cols-3 gap-s-xs border-t border-border pt-s-xs">
         <MiniStat
           icon={Flame}
           label="Streak"
@@ -96,6 +108,6 @@ export function TotalsCard({
           tone="accent"
         />
       </div>
-    </Card>
+    </section>
   );
 }

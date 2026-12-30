@@ -12,7 +12,7 @@ import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import type { ReminderFrequency, UserSettings } from '@/types/domain';
 import { cn, getErrorMessage } from '@/lib/utils';
-import { SettingRow, SettingsSection } from './SettingsSection';
+import { SettingNote, SettingRow, SettingsSection } from './SettingsSection';
 
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 const WEEKDAYS = [1, 2, 3, 4, 5];
@@ -151,7 +151,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       tone="warning"
     >
       {/* Honest status of reminder delivery */}
-      <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+      <SettingNote tone="warning" className="flex items-start gap-s-xs">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-warning-soft text-warning-strong">
           <Smartphone className="size-5" aria-hidden />
         </span>
@@ -165,7 +165,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             added.
           </p>
         </div>
-      </div>
+      </SettingNote>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <SettingRow
@@ -263,10 +263,10 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+        <SettingNote className="text-ink-soft">
           <span className="font-medium text-ink">Schedule preview: </span>
           {summary}
-        </div>
+        </SettingNote>
 
         {validationError || submitError ? (
           <p role="alert" className="text-[13px] font-medium leading-snug text-danger-strong">

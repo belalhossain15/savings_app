@@ -88,7 +88,7 @@ export function ChallengeDetailDialog({
     >
       <div className="flex flex-col gap-s-sm">
         <dl className="grid gap-s-xs sm:grid-cols-2">
-          <div className="rounded-2xl bg-surface-2 p-s-sm sm:col-span-2">
+          <div className="rounded-tile bg-surface-2 p-s-sm sm:col-span-2">
             <dt className="text-xs font-semibold text-muted">Amount saved</dt>
             <dd className="mt-s-3xs flex flex-wrap items-center gap-s-2xs">
               <span className="text-[28px] font-extrabold leading-none tracking-tight text-ink">
@@ -97,7 +97,7 @@ export function ChallengeDetailDialog({
               <Badge tone="neutral">Number {saving.number} of 365</Badge>
             </dd>
           </div>
-          <div className="rounded-2xl bg-surface-2 p-s-sm">
+          <div className="rounded-tile bg-surface-2 p-s-sm">
             <dt className="text-xs font-semibold text-muted">Saving day</dt>
             <dd className="mt-s-3xs text-sm font-semibold leading-snug text-ink">{formatDateFull(saving.savedDate)}</dd>
             <dd className="mt-s-2xs flex flex-wrap gap-s-2xs">
@@ -109,7 +109,7 @@ export function ChallengeDetailDialog({
               {saving.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
             </dd>
           </div>
-          <div className="rounded-2xl bg-surface-2 p-s-sm">
+          <div className="rounded-tile bg-surface-2 p-s-sm">
             <dt className="text-xs font-semibold text-muted">Confirmed on</dt>
             <dd className="mt-s-3xs text-sm font-semibold leading-snug text-ink">
               {formatDateTime(saving.savedAt, timeZone)}
@@ -123,7 +123,7 @@ export function ChallengeDetailDialog({
         <div>
           <h3 className="text-sm font-bold text-ink">Audit trail</h3>
           {logs.length === 0 ? (
-            <p className="mt-s-2xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted">
+            <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted">
               No audit entries were recorded for this saving.
             </p>
           ) : (
@@ -134,7 +134,7 @@ export function ChallengeDetailDialog({
         </div>
 
         {!editable ? (
-          <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
             Past rounds are read-only.
           </p>
         ) : null}

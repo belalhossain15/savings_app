@@ -7,7 +7,7 @@ import { Field, Input } from '@/components/ui/Input';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import { getErrorMessage } from '@/lib/utils';
-import { SettingsSection } from './SettingsSection';
+import { SettingNote, SettingsSection } from './SettingsSection';
 
 /** Local profile: just the name shown in your greeting and sidebar. No account needed. */
 export function ProfileSection() {
@@ -82,13 +82,13 @@ function ProfileForm({ savedName }: { savedName: string }) {
         </Field>
       </form>
 
-      <div className="flex items-start gap-s-xs rounded-2xl bg-primary-soft px-s-sm py-s-sm text-[13px] leading-relaxed text-primary-ink">
+      <SettingNote tone="primary" className="flex items-start gap-s-xs">
         <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden />
         <p>
           <span className="font-bold">No account, no cloud.</span> Your data stays in this app on this device. Clearing
           app or site data erases it — download a backup from “Your data” regularly.
         </p>
-      </div>
+      </SettingNote>
     </SettingsSection>
   );
 }

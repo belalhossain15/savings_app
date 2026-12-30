@@ -222,7 +222,7 @@ export function StatisticsView() {
         subtitle="Confirmed savings only. Pending and deleted savings are excluded."
       />
 
-      <div className="grid grid-cols-2 gap-s-xs sm:gap-s-sm lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-s-sm lg:grid-cols-3">
         {kpis.map((kpi) => (
           <StatTile
             key={kpi.label}

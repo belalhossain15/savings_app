@@ -23,7 +23,7 @@ function WeeklyTooltip({ active, payload }: TooltipProps) {
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
-    <div className="rounded-2xl border border-border bg-surface px-s-sm py-s-xs shadow-pop">
+    <div className="rounded-tile border border-border bg-surface px-s-sm py-s-xs shadow-overlay">
       <p className="text-xs text-muted">
         Week of {point.rangeLabel}
         {point.isCurrent ? ' · this week' : ''}

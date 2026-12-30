@@ -29,7 +29,7 @@ export function Alert({
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
-      className={cn('flex items-start gap-s-xs rounded-2xl px-s-sm py-s-xs text-sm leading-relaxed', config.surface, className)}
+      className={cn('flex items-start gap-s-xs rounded-tile px-s-sm py-s-xs text-sm leading-relaxed', config.surface, className)}
     >
       <Icon className={cn('mt-0.5 size-[18px] shrink-0', config.iconColor)} aria-hidden />
       <div className="min-w-0 flex-1">

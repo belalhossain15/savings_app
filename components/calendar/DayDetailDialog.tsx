@@ -131,7 +131,7 @@ export function DayDetailDialog({
       title={formatDateFull(date)}
       description={state === 'pending_past' ? 'Rolled on this day, still waiting for your confirmation.' : undefined}
       icon={
-        <span className="grid size-10 place-items-center rounded-[15px] bg-primary-soft text-ink">
+        <span className="grid size-10 place-items-center rounded-tile bg-primary-soft text-ink">
           {roll && state !== 'pending_past' && state !== 'missed' ? (
             <DiceGlyph value={roll.diceResult} className="size-7" />
           ) : (
@@ -149,7 +149,7 @@ export function DayDetailDialog({
         </div>
 
         {roll ? (
-          <dl className="divide-y divide-border rounded-2xl bg-surface-2/70 px-s-sm py-s-3xs">
+          <dl className="divide-y divide-border rounded-tile bg-surface-2/70 px-s-sm py-s-3xs">
             <InfoRow label="Dice roll">
               <span className="inline-flex items-center gap-s-2xs">
                 <DiceGlyph value={roll.diceResult} className="size-6" />
@@ -177,7 +177,7 @@ export function DayDetailDialog({
 
         {state === 'completed' && txn && roll ? (
           <>
-            <div className="flex items-center gap-s-2xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
+            <div className="flex items-center gap-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
               <CircleCheck className="size-[18px] shrink-0 text-accent-strong" aria-hidden />
               Confirmed and counted toward your totals and streak.
             </div>
@@ -214,7 +214,7 @@ export function DayDetailDialog({
                 </p>
               </Alert>
             ) : (
-              <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+              <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
                 <Hourglass className="mt-0.5 size-4 shrink-0 text-warning-strong" aria-hidden />
                 <p>Set aside {formatBDT(roll.targetAmountMinor)}, then confirm. Pending rolls don’t count until you do.</p>
               </div>
@@ -234,7 +234,7 @@ export function DayDetailDialog({
 
         {state === 'not_rolled' ? (
           <>
-            <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+            <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
               <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
               <p>Roll today’s dice on the dashboard to set today’s target.</p>
             </div>
@@ -247,7 +247,7 @@ export function DayDetailDialog({
         ) : null}
 
         {state === 'missed' ? (
-          <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <p>
               No roll was made on this day. Past dates can’t be rolled; only pending rolls can still be confirmed
@@ -257,14 +257,14 @@ export function DayDetailDialog({
         ) : null}
 
         {state === 'future' ? (
-          <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <p>This day hasn’t happened yet. Come back on {formatDateFull(date)} for a fresh roll.</p>
           </div>
         ) : null}
 
         {state === 'no_activity' ? (
-          <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <p>This day is before you started using RollSave.</p>
           </div>

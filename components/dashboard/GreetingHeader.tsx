@@ -29,7 +29,7 @@ export function GreetingHeader({
           animate={{ opacity: 1, scale: 1 }}
           whileTap={{ scale: 0.94, rotate: -2 }}
           transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-          className="inline-flex shrink-0 items-center gap-s-2xs rounded-full bg-ink-card px-s-sm py-s-2xs text-xs font-extrabold text-primary shadow-card"
+          className="inline-flex shrink-0 items-center gap-s-2xs rounded-full bg-ink-card px-s-sm py-s-2xs text-xs font-extrabold text-primary"
           title="Consecutive days with a confirmed saving"
         >
           <Flame className="size-3.5" strokeWidth={2.6} aria-hidden />

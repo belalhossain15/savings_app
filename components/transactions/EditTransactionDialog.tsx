@@ -175,7 +175,7 @@ function EditTransactionForm({
         </div>
 
         {targetChanged && parsedPreview.minor !== transaction.amountMinor ? (
-          <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
+          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
             New amount: <span className="font-semibold text-ink">{formatBDT(parsedPreview.minor)}</span>
             {parsedPreview.minor !== roll.targetAmountMinor ? (
               <span className="text-muted"> · target {formatBDT(roll.targetAmountMinor)}</span>

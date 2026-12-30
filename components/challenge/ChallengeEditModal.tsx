@@ -157,7 +157,7 @@ function ChallengeEditForm({
           <div
             role="group"
             aria-label="Choose a different amount number"
-            className="mt-s-2xs grid max-h-[264px] grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs overflow-y-auto rounded-2xl bg-surface-2 p-s-xs"
+            className="mt-s-2xs grid max-h-[264px] grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs overflow-y-auto rounded-tile bg-surface-2 p-s-xs"
           >
             {availableNumbers.map((number) => {
               const selected = number === selectedNumber;
@@ -172,7 +172,7 @@ function ChallengeEditForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-[10px] border px-s-3xs text-xs font-bold tabular-nums transition-colors',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
