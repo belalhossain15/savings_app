@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Flame } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { formatDateFull } from '@/lib/savings/dates';
 import { greetingForMinutes, minutesInTimeZone } from '@/hooks/useToday';
 
@@ -32,7 +33,7 @@ export function GreetingHeader({
           className="inline-flex shrink-0 items-center gap-s-2xs rounded-full bg-ink-card px-s-sm py-s-2xs text-xs font-extrabold text-primary"
           title="Consecutive days with a confirmed saving"
         >
-          <Flame className="size-3.5" strokeWidth={2.6} aria-hidden />
+          <Icon icon={Flame} size="xs" active={currentStreak > 0} filled={currentStreak > 0} />
           {currentStreak > 0 ? `${currentStreak}-day streak` : 'Start a streak'}
         </motion.span>
       </div>

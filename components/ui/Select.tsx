@@ -3,6 +3,7 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 import { inputBaseClass } from './Input';
 
 export interface SelectOption {
@@ -35,9 +36,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           </option>
         ))}
       </select>
-      <ChevronDown
-        aria-hidden
-        className="pointer-events-none absolute end-s-sm top-1/2 size-4 -translate-y-1/2 text-muted"
+      <Icon
+        icon={ChevronDown}
+        size="sm"
+        className="pointer-events-none absolute end-s-sm top-1/2 -translate-y-1/2 text-muted"
       />
     </div>
   );

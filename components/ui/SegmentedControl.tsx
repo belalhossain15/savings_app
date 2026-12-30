@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -57,7 +58,7 @@ export function SegmentedControl<T extends string>({
           >
             {option.icon}
             {option.label}
-            {active ? <Check className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
+            {active ? <Icon icon={Check} size="xs" active /> : null}
           </button>
         );
       })}

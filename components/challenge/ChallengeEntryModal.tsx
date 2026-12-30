@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { CircleCheck, Target } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
@@ -137,7 +138,7 @@ function ChallengeEntryForm({
       size="lg"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary-ink">
-          <Target className="size-5" aria-hidden />
+          <Icon icon={Target} size="lg" />
         </span>
       }
     >
@@ -249,7 +250,7 @@ function ChallengeEntryForm({
             Cancel
           </Button>
           <Button type="submit" loading={saving} disabled={selectedNumber === null}>
-            {saving ? null : <CircleCheck className="size-4" aria-hidden />}
+            {saving ? null : <Icon icon={CircleCheck} size="sm" />}
             I&apos;ve Saved It
           </Button>
         </div>

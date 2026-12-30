@@ -2,6 +2,7 @@
 
 import { Download, Smartphone } from 'lucide-react';
 import { Button, IconButton } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { usePwaStore } from '@/stores/usePwaStore';
 import { useUIStore } from '@/stores/useUIStore';
 
@@ -26,7 +27,7 @@ export function InstallIconButton() {
   if (!canInstall || installed) return null;
   return (
     <IconButton label="Install RollSave app" variant="secondary" size="icon-sm" onClick={() => void install()}>
-      <Download className="size-[18px]" aria-hidden />
+      <Icon icon={Download} size="md" />
     </IconButton>
   );
 }
@@ -55,7 +56,7 @@ export function InstallAppRow() {
     <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-s-xs">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ink-soft" aria-hidden>
-          <Smartphone className="size-[18px]" />
+          <Icon icon={Smartphone} size="lg" />
         </span>
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-ink">Install the app</p>
@@ -64,7 +65,7 @@ export function InstallAppRow() {
       </div>
       {canInstall && !installed ? (
         <Button size="sm" className="shrink-0 self-start sm:self-auto" onClick={() => void install()}>
-          <Download className="size-4" aria-hidden />
+          <Icon icon={Download} size="sm" />
           Install app
         </Button>
       ) : null}

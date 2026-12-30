@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { Coins, Info } from 'lucide-react';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
 import { MAX_MULTIPLIER_MINOR, MIN_MULTIPLIER_MINOR } from '@/lib/config';
 import { formatBDT, minorToInput, parseBDT } from '@/lib/savings/currency';
@@ -122,7 +123,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
         </div>
 
         <SettingNote className="flex items-start gap-s-xs">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <Icon icon={Info} size="sm" className="mt-0.5" />
           <p>
             Changes apply to <span className="font-semibold text-ink-soft">future rolls</span> only. Past rolls keep the
             target they were created with.

@@ -1,6 +1,7 @@
 'use client';
 
 import { ChartColumn, Table2 } from 'lucide-react';
+import { Icon } from './Icon';
 import { SegmentedControl } from './SegmentedControl';
 
 export type ChartViewMode = 'chart' | 'table';
@@ -26,12 +27,12 @@ export function ChartViewToggle({
         {
           value: 'chart',
           label: 'Chart',
-          icon: <ChartColumn className="size-3.5" aria-hidden />,
+          icon: <Icon icon={ChartColumn} size="xs" />,
         },
         {
           value: 'table',
           label: 'Table',
-          icon: <Table2 className="size-3.5" aria-hidden />,
+          icon: <Icon icon={Table2} size="xs" />,
         },
       ]}
     />

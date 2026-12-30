@@ -5,6 +5,7 @@ import { CalendarClock, Clock } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardTitle } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { formatDateMedium, weekdayLong, type DateKey } from '@/lib/savings/dates';
 
 const INITIAL_VISIBLE = 5;
@@ -50,7 +51,7 @@ export function ChallengeMissedDays({
           >
             <div className="flex min-w-0 items-center gap-s-xs">
               <span className="grid size-9 shrink-0 place-items-center rounded-tile bg-warning-soft text-warning-strong">
-                <Clock className="size-[18px]" aria-hidden />
+                <Icon icon={Clock} size="md" />
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-tight text-ink">{formatDateMedium(date)}</p>
@@ -64,7 +65,7 @@ export function ChallengeMissedDays({
               disabled={remainingCount === 0}
               onClick={() => onPickDate(date)}
             >
-              <CalendarClock className="size-3.5" aria-hidden />
+              <Icon icon={CalendarClock} size="xs" />
               Fill late
             </Button>
           </li>

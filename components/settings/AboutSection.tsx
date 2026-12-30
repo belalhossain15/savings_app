@@ -3,6 +3,7 @@
 import { HardDrive, Info } from 'lucide-react';
 import { InstallAppRow } from '@/components/pwa/InstallControls';
 import { Badge } from '@/components/ui/Badge';
+import { Icon } from '@/components/ui/Icon';
 import { APP_DESCRIPTION, APP_NAME, APP_VERSION } from '@/lib/config';
 import { SettingNote, SettingsSection } from './SettingsSection';
 
@@ -20,7 +21,7 @@ export function AboutSection() {
       <InstallAppRow />
 
       <SettingNote className="flex items-start gap-s-xs text-ink-soft">
-        <HardDrive className="mt-0.5 size-[18px] shrink-0 text-ink-soft" aria-hidden />
+        <Icon icon={HardDrive} size="md" className="mt-0.5 text-ink-soft" />
         <p>
           <span className="font-bold text-ink">Saved on this device.</span> Works fully offline with no account or
           cloud. Optionally sync your own phone and laptop over home Wi-Fi, or move data with JSON backups.

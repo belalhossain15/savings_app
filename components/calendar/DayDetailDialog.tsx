@@ -16,6 +16,7 @@ import type { TransactionDialogTarget } from '@/components/transactions/EditTran
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { fireConfetti } from '@/lib/confetti';
 import { formatBDT } from '@/lib/savings/currency';
@@ -135,7 +136,7 @@ export function DayDetailDialog({
           {roll && state !== 'pending_past' && state !== 'missed' ? (
             <DiceGlyph value={roll.diceResult} className="size-7" />
           ) : (
-            <CalendarClock className="size-5" aria-hidden />
+            <Icon icon={CalendarClock} size="lg" />
           )}
         </span>
       }
@@ -178,16 +179,16 @@ export function DayDetailDialog({
         {state === 'completed' && txn && roll ? (
           <>
             <div className="flex items-center gap-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
-              <CircleCheck className="size-[18px] shrink-0 text-accent-strong" aria-hidden />
+              <Icon icon={CircleCheck} size="md" className="text-accent-strong" />
               Confirmed and counted toward your totals and streak.
             </div>
             <div className="grid grid-cols-2 gap-s-2xs">
               <Button variant="soft" onClick={() => onEdit({ roll, transaction: txn })}>
-                <Pencil className="size-4" aria-hidden />
+                <Icon icon={Pencil} size="sm" />
                 Edit saving
               </Button>
               <Button variant="danger-soft" onClick={() => onDelete({ roll, transaction: txn })}>
-                <Trash2 className="size-4" aria-hidden />
+                <Icon icon={Trash2} size="sm" />
                 Delete saving
               </Button>
               <Button
@@ -197,7 +198,7 @@ export function DayDetailDialog({
                 disabled={!hasAudit}
                 title={hasAudit ? undefined : 'No audit entries recorded yet'}
               >
-                <HistoryIcon className="size-4" aria-hidden />
+                <Icon icon={HistoryIcon} size="sm" />
                 View audit trail
               </Button>
             </div>
@@ -215,17 +216,17 @@ export function DayDetailDialog({
               </Alert>
             ) : (
               <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
-                <Hourglass className="mt-0.5 size-4 shrink-0 text-warning-strong" aria-hidden />
+                <Icon icon={Hourglass} size="sm" className="mt-0.5 text-warning-strong" />
                 <p>Set aside {formatBDT(roll.targetAmountMinor)}, then confirm. Pending rolls don’t count until you do.</p>
               </div>
             )}
             <Button variant="primary" size="lg" className="w-full" loading={confirming} onClick={() => void handleConfirm()}>
-              {confirming ? null : <CircleCheck className="size-5" aria-hidden />}
+              {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
               I’ve Saved It · {formatBDT(roll.targetAmountMinor)}
             </Button>
             {hasAudit ? (
               <Button variant="ghost" onClick={() => onAudit(dayKey)}>
-                <HistoryIcon className="size-4" aria-hidden />
+                <Icon icon={HistoryIcon} size="sm" />
                 View audit trail
               </Button>
             ) : null}
@@ -235,7 +236,7 @@ export function DayDetailDialog({
         {state === 'not_rolled' ? (
           <>
             <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
-              <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
+              <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
               <p>Roll today’s dice on the dashboard to set today’s target.</p>
             </div>
             <Link href="/dashboard" onClick={onClose} className="block">
@@ -248,7 +249,7 @@ export function DayDetailDialog({
 
         {state === 'missed' ? (
           <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
-            <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
+            <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>
               No roll was made on this day. Past dates can’t be rolled; only pending rolls can still be confirmed
               later.
@@ -258,14 +259,14 @@ export function DayDetailDialog({
 
         {state === 'future' ? (
           <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
-            <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
+            <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>This day hasn’t happened yet. Come back on {formatDateFull(date)} for a fresh roll.</p>
           </div>
         ) : null}
 
         {state === 'no_activity' ? (
           <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
-            <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
+            <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>This day is before you started using RollSave.</p>
           </div>
         ) : null}

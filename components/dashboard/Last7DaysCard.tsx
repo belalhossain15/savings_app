@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarClock, CircleCheck, CircleDashed, Hourglass, X } from 'lucide-react';
+import { ArrowRight, CalendarClock, CircleCheck, CircleDashed, CircleX, Hourglass } from 'lucide-react';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { CardTitle } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
 import { partsOf, relativeDayLabel, weekdayShort } from '@/lib/savings/dates';
 import type { DailyPoint } from '@/lib/savings/engine';
@@ -61,9 +62,9 @@ function DayTile({
         {roll ? (
           <DiceGlyph value={roll.diceResult} className="size-7" muted={pending} />
         ) : missed ? (
-          <X className="size-4 text-muted" aria-hidden />
+          <Icon icon={CircleX} size="sm" className="text-muted" />
         ) : (
-          <CircleDashed className="size-4 text-muted" aria-hidden />
+          <Icon icon={CircleDashed} size="sm" className="text-muted" />
         )}
       </span>
 
@@ -112,7 +113,7 @@ export function Last7DaysCard({
             className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             History
-            <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
+            <Icon icon={ArrowRight} size="xs" className="rtl:rotate-180" />
           </Link>
         }
       />
@@ -125,11 +126,11 @@ export function Last7DaysCard({
 
       <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs border-t border-border pt-s-sm text-xs font-semibold text-muted">
         <span className="inline-flex items-center gap-s-2xs">
-          <CircleCheck className="size-3.5 text-accent-strong" aria-hidden />
+          <Icon icon={CircleCheck} size="xs" className="text-accent-strong" />
           {completedCount} saved
         </span>
         <span className="inline-flex items-center gap-s-2xs">
-          <Hourglass className="size-3.5 text-warning-strong" aria-hidden />
+          <Icon icon={Hourglass} size="xs" className="text-warning-strong" />
           {pendingCount} pending
         </span>
       </div>

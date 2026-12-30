@@ -3,6 +3,7 @@
 import { useTransition } from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { IconButton } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { changeTheme, nextThemePreference } from '@/lib/theme-actions';
 import { useUIStore } from '@/stores/useUIStore';
 
@@ -18,7 +19,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const resolvedTheme = useUIStore((state) => state.resolvedTheme);
   const [, startTransition] = useTransition();
   const next = nextThemePreference(theme, resolvedTheme);
-  const Icon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
+  const themeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
 
   return (
     <IconButton
@@ -32,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         });
       }}
     >
-      <Icon className="size-[18px]" aria-hidden />
+      <Icon icon={themeIcon} size="md" />
     </IconButton>
   );
 }

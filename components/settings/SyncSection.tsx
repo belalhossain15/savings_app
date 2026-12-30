@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
 import { formatDateTime } from '@/lib/savings/dates';
 import { describeSyncSummary, syncWithLaptop } from '@/lib/sync/service';
@@ -178,7 +179,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
   return (
     <>
       <SettingNote tone="accent" className="flex items-start gap-s-xs">
-        <Wifi className="mt-0.5 size-[18px] shrink-0 text-accent-strong" aria-hidden />
+        <Icon icon={Wifi} size="md" className="mt-0.5 text-accent-strong" />
         <p className="text-[13px] leading-relaxed text-ink-soft">
           <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open here. On your phone, go to
           Settings → Sync laptop &amp; phone and enter the address and pairing code below. Both devices must use the
@@ -190,7 +191,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
       <div className="border-t border-border pt-s-md">
         <div className="flex items-center gap-s-xs">
           <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
-            <Laptop className="size-[18px]" aria-hidden />
+            <Icon icon={Laptop} size="md" />
           </span>
           <p className="break-words text-sm font-semibold text-ink">This laptop’s address</p>
         </div>
@@ -215,9 +216,9 @@ function LaptopSync({ timezone }: { timezone: string }) {
                   aria-label={`Copy address ${address}`}
                 >
                   {copied === address ? (
-                    <Check className="size-4" aria-hidden />
+                    <Icon icon={Check} size="sm" />
                   ) : (
-                    <Copy className="size-4" aria-hidden />
+                    <Icon icon={Copy} size="sm" />
                   )}
                   {copied === address ? 'Copied' : 'Copy'}
                 </Button>
@@ -237,7 +238,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
         <div className="flex flex-col gap-s-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-s-xs">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
-              <KeyRound className="size-[18px]" aria-hidden />
+              <Icon icon={KeyRound} size="md" />
             </span>
             <div className="min-w-0">
               <p className="break-words text-sm font-semibold text-ink">Pairing code</p>
@@ -253,7 +254,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
             </div>
           </div>
           <Button variant="secondary" size="sm" onClick={() => void handleRotate()} loading={rotating} className="shrink-0 self-start sm:self-center">
-            {rotating ? null : <RefreshCw className="size-4" aria-hidden />}
+            {rotating ? null : <Icon icon={RefreshCw} size="sm" />}
             New code
           </Button>
         </div>
@@ -271,7 +272,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           <li>If Windows asks to allow RollSave on the network, tick “Private networks” and click “Allow access”.</li>
         </ol>
         <p className="mt-s-xs flex items-start gap-s-2xs text-[12px] leading-relaxed text-muted">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <Icon icon={ShieldCheck} size="sm" className="mt-0.5" />
           Both devices merge rolls, savings and shared settings. Theme and sound stay device-specific.
         </p>
       </div>
@@ -353,11 +354,11 @@ function PhoneSync({ timezone }: { timezone: string }) {
             autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
-            leadingIcon={<Laptop aria-hidden />}
+            leadingIcon={<Icon icon={Laptop} size="md" />}
             disabled={busy}
             trailing={
               <span className="grid size-8 place-items-center text-muted" aria-hidden>
-                <Wifi className="size-4" />
+                <Icon icon={Wifi} size="sm" />
               </span>
             }
           />
@@ -377,7 +378,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
             inputMode="numeric"
             autoComplete="off"
             maxLength={6}
-            leadingIcon={<KeyRound aria-hidden />}
+            leadingIcon={<Icon icon={KeyRound} size="md" />}
             disabled={busy}
             className="tracking-[0.3em] placeholder:tracking-[0.3em]"
           />
@@ -385,7 +386,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
         <div className="flex flex-col gap-s-2xs sm:flex-row sm:items-center">
           <Button type="submit" loading={busy} className="sm:w-auto">
-            {busy ? null : <RefreshCw className="size-4" aria-hidden />}
+            {busy ? null : <Icon icon={RefreshCw} size="sm" />}
             {busy ? 'Syncing…' : 'Sync now'}
           </Button>
           <p className="text-[12px] leading-relaxed text-muted">
@@ -403,7 +404,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
       {result ? (
         <Alert tone="success" title={`Synced with ${result.partnerName}`} className="mt-0">
           <p className="flex items-start gap-s-2xs">
-            <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <Icon icon={CircleCheck} size="sm" className="mt-0.5" />
             {result.message}
           </p>
         </Alert>
@@ -414,7 +415,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
       <div className="flex flex-col gap-s-xs border-t border-border pt-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-s-xs">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
-            <Smartphone className="size-[18px]" aria-hidden />
+            <Icon icon={Smartphone} size="md" />
           </span>
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">No Wi-Fi handy?</p>

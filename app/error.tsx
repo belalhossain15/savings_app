@@ -2,9 +2,10 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { House, RefreshCw, TriangleAlert } from 'lucide-react';
+import { CircleAlert, House, RefreshCw } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 
 /** Route-level error boundary: something threw while rendering a page. */
 export default function GlobalRouteError({
@@ -22,7 +23,7 @@ export default function GlobalRouteError({
     <div className="grid min-h-dvh place-items-center px-s-sm py-s-xl">
       <main id="main-content" className="w-full max-w-md">
         <span className="grid size-12 place-items-center rounded-full bg-surface-2 text-danger-strong">
-          <TriangleAlert className="size-5" aria-hidden />
+          <Icon icon={CircleAlert} size="lg" />
         </span>
         <h1 className="mt-s-md break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
           That roll didn’t land as expected
@@ -39,12 +40,12 @@ export default function GlobalRouteError({
 
         <div className="mt-s-md flex flex-col gap-s-xs sm:flex-row">
           <Button onClick={reset} className="w-full sm:w-auto">
-            <RefreshCw className="size-4" aria-hidden />
+            <Icon icon={RefreshCw} size="sm" />
             Try again
           </Button>
           <Link href="/dashboard" className="w-full sm:w-auto">
             <Button variant="secondary" className="w-full sm:w-auto">
-              <House className="size-4" aria-hidden />
+              <Icon icon={House} size="sm" />
               Back to dashboard
             </Button>
           </Link>

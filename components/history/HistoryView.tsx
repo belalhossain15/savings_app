@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  CalendarCheck,
   CircleCheck,
   Dices,
   History as HistoryIcon,
@@ -24,6 +25,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
 import { Input } from '@/components/ui/Input';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
@@ -136,17 +138,17 @@ function HistoryRow({
             </p>
             {completed ? (
               <Badge tone="accent">
-                <CircleCheck className="size-3" aria-hidden />
+                <Icon icon={CircleCheck} size="xs" />
                 Saved
               </Badge>
             ) : state === 'pending_past' ? (
               <Badge tone="warning">
-                <Hourglass className="size-3" aria-hidden />
+                <Icon icon={Hourglass} size="xs" />
                 Pending · confirm late
               </Badge>
             ) : (
               <Badge tone="primary">
-                <Hourglass className="size-3" aria-hidden />
+                <Icon icon={Hourglass} size="xs" />
                 Pending · confirm today
               </Badge>
             )}
@@ -164,11 +166,11 @@ function HistoryRow({
         {completed ? (
           <>
             <Button variant="soft" size="sm" onClick={onEdit}>
-              <Pencil className="size-3.5" aria-hidden />
+              <Icon icon={Pencil} size="sm" />
               Edit
             </Button>
             <IconButton label={`Audit trail for ${formatDateLong(roll.rollDate)}`} variant="secondary" size="icon-sm" onClick={onAudit}>
-              <HistoryIcon className="size-4" aria-hidden />
+              <Icon icon={HistoryIcon} size="md" />
             </IconButton>
             <IconButton
               label={`Delete saving for ${formatDateLong(roll.rollDate)}`}
@@ -176,13 +178,13 @@ function HistoryRow({
               size="icon-sm"
               onClick={onDelete}
             >
-              <Trash2 className="size-4" aria-hidden />
+              <Icon icon={Trash2} size="md" />
             </IconButton>
           </>
         ) : (
           <>
             <Button variant="primary" size="sm" loading={confirming} onClick={onConfirm}>
-              {confirming ? null : <CircleCheck className="size-4" aria-hidden />}
+              {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
               I’ve Saved It
             </Button>
             {hasAudit ? (
@@ -192,7 +194,7 @@ function HistoryRow({
                 size="icon-sm"
                 onClick={onAudit}
               >
-                <HistoryIcon className="size-4" aria-hidden />
+                <Icon icon={HistoryIcon} size="md" />
               </IconButton>
             ) : null}
           </>
@@ -354,7 +356,7 @@ export function HistoryView() {
           valueClassName="tabular-nums"
         />
         <StatTile
-          icon={Dices}
+          icon={CalendarCheck}
           tone="primary"
           label={hasFilters ? 'Confirmed days in results' : 'Confirmed days (all time)'}
           value={String(totals.completedCount)}
@@ -380,13 +382,13 @@ export function HistoryView() {
               value={query}
               onChange={(event) => handleQueryChange(event.target.value)}
               placeholder="Search date, dice, amount or status…"
-              leadingIcon={<Search />}
+              leadingIcon={<Icon icon={Search} size="md" />}
               type="search"
               autoComplete="off"
               trailing={
                 query ? (
                   <IconButton label="Clear search" size="icon-sm" onClick={() => handleQueryChange('')}>
-                    <X className="size-4" aria-hidden />
+                    <Icon icon={X} size="md" />
                   </IconButton>
                 ) : undefined
               }

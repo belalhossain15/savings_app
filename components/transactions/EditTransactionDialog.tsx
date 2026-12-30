@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Input, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { MAX_TXN_MINOR, MIN_TXN_MINOR } from '@/lib/config';
@@ -117,7 +118,7 @@ function EditTransactionForm({
       dismissible={!saving}
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink">
-          <Pencil className="size-5" aria-hidden />
+          <Icon icon={Pencil} size="lg" />
         </span>
       }
     >

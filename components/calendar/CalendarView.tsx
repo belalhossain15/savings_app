@@ -20,6 +20,7 @@ import {
 } from '@/components/transactions/EditTransactionDialog';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatTile } from '@/components/ui/StatTile';
 import { useToday } from '@/hooks/useToday';
@@ -111,7 +112,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
             <span className="text-[10.5px] font-bold leading-none text-ink sm:text-[13px]">
               {formatCompactBDT(cell.txn.amountMinor)}
             </span>
-            <CircleCheck className="hidden size-4 shrink-0 text-accent-strong sm:block" aria-hidden />
+            <Icon icon={CircleCheck} size="sm" className="hidden text-accent-strong sm:block" />
           </>
         ) : cell.state === 'pending_today' || cell.state === 'pending_past' ? (
           <>
@@ -221,7 +222,7 @@ export function CalendarView() {
             onClick={goPrev}
             disabled={!canGoPrev}
           >
-            <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden />
+            <Icon icon={ChevronLeft} size="lg" className="rtl:rotate-180" />
           </IconButton>
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-s-2xs">
             <h2
@@ -243,7 +244,7 @@ export function CalendarView() {
             onClick={goNext}
             disabled={!canGoNext}
           >
-            <ChevronRight className="size-5 rtl:rotate-180" aria-hidden />
+            <Icon icon={ChevronRight} size="lg" className="rtl:rotate-180" />
           </IconButton>
         </div>
 
@@ -290,7 +291,7 @@ export function CalendarView() {
       </Card>
 
       <div className="flex items-start gap-s-xs px-s-3xs text-[13px] leading-relaxed text-muted">
-        <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <Icon icon={CalendarDays} size="sm" className="mt-0.5" />
         <p>
           Dates use your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). Pending
           rolls can be confirmed later and count for their original day.

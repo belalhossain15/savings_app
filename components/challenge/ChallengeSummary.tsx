@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { CalendarClock, Check, ListChecks, RotateCcw, Target } from 'lucide-react';
 import { Button, onDarkSurfaceClass } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import type { ChallengeProgress } from '@/lib/challenge/engine';
 import { CHALLENGE_365_TOTAL_MINOR } from '@/lib/config';
 import { formatBDT } from '@/lib/savings/currency';
@@ -128,7 +129,7 @@ export function ChallengeSummary({
   if (!round) {
     actions = (
       <Button size="lg" className="w-full sm:w-auto" onClick={onStartNew}>
-        <Target className="size-5" aria-hidden />
+        <Icon icon={Target} size="sm" />
         Start the challenge
       </Button>
     );
@@ -139,7 +140,7 @@ export function ChallengeSummary({
     note = 'Past rounds can’t be edited. Open the current round to keep saving.';
     actions = currentRound ? (
       <Button variant="on-dark" size="lg" className="w-full font-bold sm:w-auto" onClick={onBackToCurrent}>
-        <RotateCcw className="size-4" aria-hidden />
+        <Icon icon={RotateCcw} size="sm" />
         Back to current challenge
       </Button>
     ) : null;
@@ -151,7 +152,7 @@ export function ChallengeSummary({
     note = 'Completed round is kept as read-only history. Start a new challenge any time.';
     actions = (
       <Button size="lg" className="w-full sm:w-auto" onClick={onStartNew}>
-        <RotateCcw className="size-5" aria-hidden />
+        <Icon icon={RotateCcw} size="sm" />
         Start a new challenge
       </Button>
     );
@@ -163,7 +164,7 @@ export function ChallengeSummary({
     actions = (
       <>
         <Button size="lg" className="w-full sm:w-auto" onClick={onAddToday}>
-          <Check className="size-5" strokeWidth={3} aria-hidden />
+          <Icon icon={Check} size="sm" />
           I’ve Saved It
         </Button>
         {missedCount > 0 ? (
@@ -173,7 +174,7 @@ export function ChallengeSummary({
             className="w-full font-bold sm:w-auto"
             onClick={onCatchUp}
           >
-            <CalendarClock className="size-[18px]" aria-hidden />
+            <Icon icon={CalendarClock} size="sm" />
             Catch up {missedCount} missed {missedCount === 1 ? 'day' : 'days'}
           </Button>
         ) : null}
@@ -186,7 +187,7 @@ export function ChallengeSummary({
     note = 'Late catch-ups count for the day you pick and are marked late. One saving per calendar day.';
     actions = (
       <Button size="lg" className="w-full sm:w-auto" onClick={onCatchUp}>
-        <CalendarClock className="size-5" aria-hidden />
+        <Icon icon={CalendarClock} size="sm" />
         Catch up a missed day
       </Button>
     );
@@ -203,7 +204,7 @@ export function ChallengeSummary({
           onDarkSurfaceClass,
         )}
       >
-        <ListChecks className="size-[18px]" aria-hidden />
+        <Icon icon={ListChecks} size="sm" />
         See all savings
       </a>
     );
@@ -215,7 +216,7 @@ export function ChallengeSummary({
         <div className="order-2 min-w-0 flex-1 lg:order-1">
           <div className="flex flex-wrap items-center gap-s-2xs">
             <span className="inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-xs py-s-2xs text-[11px] font-extrabold uppercase tracking-[0.08em] text-on-ink-card-accent">
-              <Target className="size-3.5" strokeWidth={2.6} aria-hidden />
+              <Icon icon={Target} size="xs" active />
               365-Day Challenge
             </span>
             <StatusPill label={statusPill.label} tone={statusPill.tone} />

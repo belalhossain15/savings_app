@@ -3,6 +3,7 @@
 import { CalendarDays, Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { CardTitle } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatMonthYear } from '@/lib/savings/dates';
@@ -38,11 +39,11 @@ export function MonthlyProgressCard({
           trend === null ? undefined : (
             <Badge tone={trend > 0 ? 'accent' : trend < 0 ? 'danger' : 'neutral'}>
               {trend > 0 ? (
-                <TrendingUp className="size-3" aria-hidden />
+                <Icon icon={TrendingUp} size="xs" />
               ) : trend < 0 ? (
-                <TrendingDown className="size-3" aria-hidden />
+                <Icon icon={TrendingDown} size="xs" />
               ) : (
-                <Minus className="size-3" aria-hidden />
+                <Icon icon={Minus} size="xs" />
               )}
               {trend > 0 ? '+' : ''}
               {trend}%

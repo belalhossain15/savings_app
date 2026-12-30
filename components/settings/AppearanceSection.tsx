@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Monitor, Moon, Palette, Play, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Switch } from '@/components/ui/Switch';
 import { playConfirmSound } from '@/lib/sound/synth';
@@ -61,9 +62,9 @@ export function AppearanceSection() {
           size="sm"
           className={themePending ? 'opacity-80' : undefined}
           options={[
-            { value: 'light', label: 'Light', icon: <Sun className="size-3.5" aria-hidden /> },
-            { value: 'dark', label: 'Dark', icon: <Moon className="size-3.5" aria-hidden /> },
-            { value: 'system', label: 'System', icon: <Monitor className="size-3.5" aria-hidden /> },
+            { value: 'light', label: 'Light', icon: <Icon icon={Sun} size="xs" /> },
+            { value: 'dark', label: 'Dark', icon: <Icon icon={Moon} size="xs" /> },
+            { value: 'system', label: 'System', icon: <Icon icon={Monitor} size="xs" /> },
           ]}
         />
       </SettingRow>
@@ -74,7 +75,7 @@ export function AppearanceSection() {
       >
         <div className="flex items-center gap-s-2xs">
           <Button variant="secondary" size="sm" onClick={() => playConfirmSound()} aria-label="Play confirmation sound sample">
-            <Play className="size-3.5" aria-hidden />
+            <Icon icon={Play} size="sm" />
             Play sample
           </Button>
           <Switch

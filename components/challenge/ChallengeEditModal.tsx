@@ -4,6 +4,7 @@ import { useId, useMemo, useState, type FormEvent } from 'react';
 import { Pencil } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
@@ -145,7 +146,7 @@ function ChallengeEditForm({
       size="lg"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink">
-          <Pencil className="size-5" aria-hidden />
+          <Icon icon={Pencil} size="lg" />
         </span>
       }
     >

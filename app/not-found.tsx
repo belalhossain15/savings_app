@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Dices, House } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
 
 export default function NotFound() {
@@ -18,13 +19,13 @@ export default function NotFound() {
         <div className="mt-s-lg flex flex-col justify-center gap-s-xs sm:flex-row">
           <Link href="/">
             <Button className="w-full sm:w-auto">
-              <House className="size-4" aria-hidden />
+              <Icon icon={Dices} size="sm" />
               Open RollSave
             </Button>
           </Link>
           <Link href="/dashboard">
             <Button variant="secondary" className="w-full sm:w-auto">
-              <Dices className="size-4" aria-hidden />
+              <Icon icon={House} size="sm" />
               Go to dashboard
             </Button>
           </Link>

@@ -1,6 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 
 export type ButtonVariant = 'primary' | 'on-dark' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'danger-soft';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
@@ -51,7 +52,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       {...props}
     >
-      {loading ? <LoaderCircle className="size-[18px] shrink-0 animate-spin" aria-hidden /> : null}
+      {loading ? <Icon icon={LoaderCircle} size="sm" className="animate-spin" /> : null}
       {children}
     </button>
   );
@@ -84,7 +85,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       )}
       {...props}
     >
-      {loading ? <LoaderCircle className="size-[18px] animate-spin" aria-hidden /> : children}
+      {loading ? <Icon icon={LoaderCircle} size="md" className="animate-spin" /> : children}
     </button>
   );
 });

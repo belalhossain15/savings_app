@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon, type IconSize } from './Icon';
 
 /**
  * Grouped surface used only for meaningful cards: interactive items, grouped
@@ -23,26 +24,26 @@ export const TILE_TONES: Record<TileTone, string> = {
 };
 
 export function IconTile({
-  icon: Icon,
+  icon,
   tone = 'primary',
   className,
-  iconClassName,
+  iconSize = 'lg',
 }: {
   icon: LucideIcon;
   tone?: TileTone;
   className?: string;
-  iconClassName?: string;
+  iconSize?: IconSize;
 }) {
   return (
     <span className={cn('grid size-10 shrink-0 place-items-center rounded-tile', TILE_TONES[tone], className)}>
-      <Icon className={cn('size-5', iconClassName)} strokeWidth={2.4} aria-hidden />
+      <Icon icon={icon} size={iconSize} />
     </span>
   );
 }
 
 /** Card heading with icon tile, used by dashboard cards and settings sections. */
 export function CardTitle({
-  icon: Icon,
+  icon,
   title,
   description,
   tone = 'primary',
@@ -61,7 +62,7 @@ export function CardTitle({
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-x-s-xs gap-y-s-xs', className)}>
       <div className="flex min-w-0 flex-1 basis-[190px] items-start gap-s-xs">
-        {Icon ? <IconTile icon={Icon} tone={tone} /> : null}
+        {icon ? <IconTile icon={icon} tone={tone} /> : null}
         <div className="min-w-0">
           <h2 id={id} className="break-words text-balance text-base font-extrabold leading-6 tracking-tight text-ink">
             {title}

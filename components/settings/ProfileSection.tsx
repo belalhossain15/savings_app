@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { HardDrive, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -72,7 +73,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
               autoComplete="given-name"
               placeholder="Your name"
               invalid={Boolean(nameValidation || nameError)}
-              leadingIcon={<UserRound />}
+              leadingIcon={<Icon icon={UserRound} size="md" />}
               wrapperClassName="flex-1"
             />
             <Button type="submit" loading={savingName} disabled={!nameDirty || Boolean(nameValidation)}>
@@ -83,7 +84,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
       </form>
 
       <SettingNote tone="primary" className="flex items-start gap-s-xs">
-        <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden />
+        <Icon icon={HardDrive} size="md" className="mt-0.5" />
         <p>
           <span className="font-bold">No account, no cloud.</span> Your data stays in this app on this device. Clearing
           app or site data erases it — download a backup from “Your data” regularly.

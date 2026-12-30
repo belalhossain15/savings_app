@@ -3,6 +3,7 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 
 /** Shared input styling (also used by Select and Textarea). */
 export const inputBaseClass =
@@ -22,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={cn('relative', wrapperClassName)}>
       {leadingIcon ? (
-        <span className="pointer-events-none absolute start-s-sm top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]" aria-hidden>
+        <span className="pointer-events-none absolute start-s-sm top-1/2 -translate-y-1/2 text-muted" aria-hidden>
           {leadingIcon}
         </span>
       ) : null}
@@ -79,7 +80,7 @@ export function Field({ label, htmlFor, hint, error, action, className, children
       {children}
       {error ? (
         <p role="alert" className="flex items-start gap-s-2xs text-[13px] font-medium leading-snug text-danger-strong">
-          <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          <Icon icon={CircleAlert} size="sm" className="mt-0.5" />
           <span className="min-w-0">{error}</span>
         </p>
       ) : hint ? (

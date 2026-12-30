@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HardDrive } from 'lucide-react';
 import { InstallIconButton } from '@/components/pwa/InstallControls';
+import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { cn, initials } from '@/lib/utils';
@@ -24,7 +25,6 @@ export function Sidebar() {
       <nav aria-label="Main navigation" className="mt-s-lg flex flex-col gap-s-2xs">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
-          const Icon = item.icon;
           return (
             <Link
               key={item.href}
@@ -35,7 +35,7 @@ export function Sidebar() {
                 active ? 'bg-primary text-on-primary' : 'text-ink-soft hover:bg-surface hover:text-ink',
               )}
             >
-              <Icon className="size-[19px] shrink-0" strokeWidth={active ? 2.6 : 2} aria-hidden />
+              <Icon icon={item.icon} size="lg" active={active} />
               {item.label}
             </Link>
           );
@@ -53,7 +53,7 @@ export function Sidebar() {
           <div className="min-w-0 flex-1">
             <p className="break-words text-sm font-extrabold leading-tight text-ink">{displayName}</p>
             <p className="mt-s-3xs flex items-start gap-s-3xs break-words text-[11.5px] font-medium leading-snug text-muted">
-              <HardDrive className="mt-0.5 size-3 shrink-0" aria-hidden />
+              <Icon icon={HardDrive} size="xs" className="mt-0.5" />
               Saved on this device
             </p>
           </div>

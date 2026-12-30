@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { buildChallengeCsv, buildHistoryCsv } from '@/lib/data/csv';
 import { downloadJson, downloadTextFile } from '@/lib/data/download';
@@ -224,7 +225,7 @@ export function DataSection() {
         <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
-              <FileSpreadsheet className="size-[18px]" aria-hidden />
+              <Icon icon={FileSpreadsheet} size="md" />
             </span>
             <p className="break-words text-sm font-semibold text-ink">Export dice CSV</p>
           </div>
@@ -233,7 +234,7 @@ export function DataSection() {
             Sheets.
           </p>
           <Button variant="secondary" onClick={() => void handleExportCsv()} loading={csvBusy} disabled={rolls.length === 0}>
-            {csvBusy ? null : <Download className="size-4" aria-hidden />}
+            {csvBusy ? null : <Icon icon={Download} size="sm" />}
             Download CSV
           </Button>
         </div>
@@ -241,7 +242,7 @@ export function DataSection() {
         <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
-              <Target className="size-[18px]" aria-hidden />
+              <Icon icon={Target} size="md" />
             </span>
             <p className="break-words text-sm font-semibold text-ink">Export 365 Challenge CSV</p>
           </div>
@@ -254,7 +255,7 @@ export function DataSection() {
             loading={challengeCsvBusy}
             disabled={confirmedChallengeCount === 0}
           >
-            {challengeCsvBusy ? null : <Download className="size-4" aria-hidden />}
+            {challengeCsvBusy ? null : <Icon icon={Download} size="sm" />}
             Download CSV
           </Button>
         </div>
@@ -262,7 +263,7 @@ export function DataSection() {
         <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
-              <FileJson className="size-[18px]" aria-hidden />
+              <Icon icon={FileJson} size="md" />
             </span>
             <p className="break-words text-sm font-semibold text-ink">Export JSON backup</p>
           </div>
@@ -271,7 +272,7 @@ export function DataSection() {
             audit trail. Use it to restore or move devices.
           </p>
           <Button variant="secondary" onClick={() => void handleExportJson()} loading={jsonBusy}>
-            {jsonBusy ? null : <Download className="size-4" aria-hidden />}
+            {jsonBusy ? null : <Icon icon={Download} size="sm" />}
             Download JSON
           </Button>
         </div>
@@ -301,7 +302,7 @@ export function DataSection() {
             loading={fileReading}
             className="shrink-0"
           >
-            {fileReading ? null : <Upload className="size-4" aria-hidden />}
+            {fileReading ? null : <Icon icon={Upload} size="sm" />}
             Choose backup file
           </Button>
         </div>
@@ -346,7 +347,7 @@ export function DataSection() {
       <div className="flex flex-col gap-s-xs border-t border-border pt-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-s-xs">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-soft text-danger-strong">
-            <ShieldAlert className="size-5" aria-hidden />
+            <Icon icon={ShieldAlert} size="lg" />
           </span>
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">Clear all local data</p>
@@ -357,7 +358,7 @@ export function DataSection() {
           </div>
         </div>
         <Button variant="danger" onClick={() => setClearOpen(true)} className="shrink-0">
-          <Trash2 className="size-4" aria-hidden />
+          <Icon icon={Trash2} size="sm" />
           Clear all data
         </Button>
       </div>
@@ -373,7 +374,7 @@ export function DataSection() {
         dismissible={!importBusy}
         icon={
           <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink">
-            <Upload className="size-5" aria-hidden />
+            <Icon icon={Upload} size="lg" />
           </span>
         }
       >
@@ -430,7 +431,7 @@ export function DataSection() {
                 Cancel
               </Button>
               <Button loading={importBusy} onClick={() => void handleImportConfirm()}>
-                {importBusy ? null : <CircleCheck className="size-4" aria-hidden />}
+                {importBusy ? null : <Icon icon={CircleCheck} size="sm" />}
                 Import backup
               </Button>
             </div>
@@ -450,7 +451,7 @@ export function DataSection() {
         size="sm"
         icon={
           <span className="grid size-10 place-items-center rounded-full bg-danger-soft text-danger-strong">
-            <Trash2 className="size-5" aria-hidden />
+            <Icon icon={Trash2} size="lg" />
           </span>
         }
       >

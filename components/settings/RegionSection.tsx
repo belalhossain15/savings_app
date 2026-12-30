@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 
 import { Globe, Info } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { TIMEZONE_OPTIONS } from '@/lib/config';
@@ -104,7 +105,7 @@ function RegionForm({ saved }: { saved: string }) {
           />
         </Field>
         <SettingNote className="flex items-start gap-s-xs">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <Icon icon={Info} size="sm" className="mt-0.5" />
           <p>Past rolls keep the date they were made. Reminder times also use this timezone.</p>
         </SettingNote>
         <div className="flex justify-end">

@@ -9,7 +9,7 @@ import { IconTile, type TileTone } from './Card';
  * instead of wrapping every number in its own card.
  */
 export function StatTile({
-  icon: Icon,
+  icon,
   label,
   value,
   hint,
@@ -30,7 +30,7 @@ export function StatTile({
   return (
     <div className={cn('border-t border-border pt-s-sm', className)}>
       <div className="flex items-center gap-s-xs">
-        <IconTile icon={Icon} tone={tone} className="size-9" iconClassName="size-[18px]" />
+        <IconTile icon={icon} tone={tone} className="size-9" iconSize="md" />
         <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
       <p

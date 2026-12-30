@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -25,13 +26,12 @@ export function Alert({
   action?: ReactNode;
 }) {
   const config = TONES[tone];
-  const Icon = config.icon;
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
       className={cn('flex items-start gap-s-xs rounded-tile px-s-sm py-s-xs text-sm leading-relaxed', config.surface, className)}
     >
-      <Icon className={cn('mt-0.5 size-[18px] shrink-0', config.iconColor)} aria-hidden />
+      <Icon icon={config.icon} size="md" className={cn('mt-0.5', config.iconColor)} />
       <div className="min-w-0 flex-1">
         {title ? <p className="break-words font-semibold text-ink">{title}</p> : null}
         {children ? <div className={cn('break-words text-ink-soft', title && 'mt-s-3xs')}>{children}</div> : null}

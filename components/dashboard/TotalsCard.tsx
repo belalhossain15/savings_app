@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, CircleCheck, Flame, PiggyBank, Trophy } from 'lucide-react';
+import { ArrowRight, CircleCheck, Flame, PiggyBank, Trophy, type LucideIcon } from 'lucide-react';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { CardTitle, type TileTone } from '@/components/ui/Card';
 import { Coin3D } from '@/components/ui/Coin3D';
+import { Icon } from '@/components/ui/Icon';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium } from '@/lib/savings/dates';
 import type { SavingsStats } from '@/lib/savings/engine';
@@ -19,12 +20,12 @@ const MINI_STAT_ICON_TONE: Record<TileTone, string> = {
 };
 
 function MiniStat({
-  icon: Icon,
+  icon,
   label,
   value,
   tone,
 }: {
-  icon: typeof Flame;
+  icon: LucideIcon;
   label: string;
   value: string;
   tone: TileTone;
@@ -32,7 +33,7 @@ function MiniStat({
   return (
     <div className="min-w-0">
       <p className="flex items-start gap-s-2xs break-words text-[11.5px] font-bold leading-snug text-muted">
-        <Icon className={cn('mt-0.5 size-3.5 shrink-0', MINI_STAT_ICON_TONE[tone])} strokeWidth={2.6} aria-hidden />
+        <Icon icon={icon} size="xs" className={cn('mt-0.5', MINI_STAT_ICON_TONE[tone])} />
         {label}
       </p>
       <p className="mt-s-2xs break-words text-[17px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
@@ -67,7 +68,7 @@ export function TotalsCard({
             className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             Stats
-            <ArrowUpRight className="size-3.5" aria-hidden />
+            <Icon icon={ArrowRight} size="xs" className="rtl:rotate-180" />
           </Link>
         }
       />

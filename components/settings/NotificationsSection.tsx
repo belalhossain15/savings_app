@@ -4,6 +4,7 @@ import { useId, useMemo, useState, type FormEvent } from 'react';
 import { Bell, Info, Smartphone } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
@@ -153,7 +154,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       {/* Honest status of reminder delivery */}
       <SettingNote tone="warning" className="flex items-start gap-s-xs">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-warning-soft text-warning-strong">
-          <Smartphone className="size-5" aria-hidden />
+          <Icon icon={Smartphone} size="lg" />
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-s-2xs">
@@ -277,7 +278,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
         <div className="flex flex-col-reverse gap-s-2xs sm:flex-row sm:items-center sm:justify-end">
           {!dirty ? (
             <span className="inline-flex items-start gap-s-2xs text-xs font-medium leading-snug text-muted sm:me-auto">
-              <Info className="size-3.5" aria-hidden />
+              <Icon icon={Info} size="xs" className="mt-0.5" />
               {enabled ? 'Schedule saved — nothing to update.' : 'Reminders are off.'}
             </span>
           ) : null}

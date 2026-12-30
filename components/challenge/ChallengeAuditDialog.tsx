@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { History } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { challengeAuditTrailFor } from '@/lib/challenge/engine';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -32,7 +33,7 @@ export function ChallengeAuditDialog({
       size="md"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink-soft">
-          <History className="size-5" aria-hidden />
+          <Icon icon={History} size="lg" />
         </span>
       }
     >

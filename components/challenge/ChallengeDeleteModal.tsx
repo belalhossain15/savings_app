@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { Trash2 } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Field, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { formatBDT } from '@/lib/savings/currency';
@@ -79,7 +80,7 @@ function ChallengeDeleteForm({
       dismissible={!deleting}
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-danger-soft text-danger-strong">
-          <Trash2 className="size-5" aria-hidden />
+          <Icon icon={Trash2} size="lg" />
         </span>
       }
     >

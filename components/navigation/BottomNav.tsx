@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS, isNavActive } from './nav-items';
 
@@ -16,7 +17,6 @@ export function BottomNav() {
       <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-panel bg-ink-card px-s-3xs py-s-2xs shadow-overlay sm:px-s-2xs">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
-          const Icon = item.icon;
           const label = item.mobileLabel ?? item.label;
           return (
             <li key={item.href} className="flex min-w-0 self-stretch">
@@ -33,7 +33,7 @@ export function BottomNav() {
                     active ? 'bg-primary text-on-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >
-                  <Icon className="size-[21px]" strokeWidth={active ? 2.5 : 2} aria-hidden />
+                  <Icon icon={item.icon} size="lg" active={active} />
                 </span>
                 <span
                   className={cn(

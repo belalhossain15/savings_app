@@ -3,9 +3,10 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, CircleCheck, Dices, TriangleAlert } from 'lucide-react';
+import { ArrowRight, CircleCheck, Dices, TriangleAlert } from 'lucide-react';
 import { Dice3D, type DicePhase } from '@/components/dice/Dice3D';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { fireConfetti } from '@/lib/confetti';
 import { formatBDT } from '@/lib/savings/currency';
 import type { TodayView } from '@/lib/savings/engine';
@@ -155,7 +156,7 @@ export function DiceHero({
 
           {atRisk ? (
             <p className="mt-s-sm inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-sm py-s-2xs text-start text-[13px] font-bold text-on-ink-card-warning">
-              <TriangleAlert className="size-4 shrink-0" aria-hidden />
+              <Icon icon={TriangleAlert} size="sm" />
               You missed yesterday — save today to start a fresh streak.
             </p>
           ) : null}
@@ -173,7 +174,7 @@ export function DiceHero({
                   onClick={() => void handleConfirm()}
                   loading={confirming}
                 >
-                  {confirming ? null : <Check className="size-5" strokeWidth={3} aria-hidden />}
+                  {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
                   {confirming ? 'Saving…' : 'I’ve Saved It'}
                 </Button>
                 <span className="text-xs leading-relaxed text-on-ink-card-muted">
@@ -184,9 +185,9 @@ export function DiceHero({
               <>
                 <Link href="/history" className="w-full sm:w-auto">
                   <Button variant="on-dark" size="lg" className="w-full font-bold sm:w-auto">
-                    <CircleCheck className="size-[18px]" aria-hidden />
+                    <Icon icon={CircleCheck} size="sm" />
                     View in history
-                    <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                    <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
                   </Button>
                 </Link>
                 <span className="text-xs leading-relaxed text-on-ink-card-muted">A fresh roll unlocks tomorrow.</span>
@@ -194,7 +195,7 @@ export function DiceHero({
             ) : (
               <>
                 <Button size="lg" className="w-full sm:w-auto" onClick={() => void handleRoll()}>
-                  <Dices className="size-5" aria-hidden />
+                  <Icon icon={Dices} size="sm" />
                   Roll the dice
                 </Button>
                 <span className="text-xs leading-relaxed text-on-ink-card-muted">One roll per day · no rerolls</span>

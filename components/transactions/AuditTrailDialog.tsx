@@ -3,6 +3,7 @@
 import { CircleCheck, History, Pencil, Trash2, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateFull, formatDateTime } from '@/lib/savings/dates';
@@ -19,14 +20,13 @@ const ACTION_META: Record<AuditAction, { label: string; icon: LucideIcon; tone: 
 
 function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: string; isLatest: boolean }) {
   const meta = ACTION_META[log.action];
-  const Icon = meta.icon;
   const before = log.previousValue?.amountMinor ?? null;
   const after = log.newValue?.amountMinor ?? null;
   return (
     <li className="relative flex gap-s-sm pb-s-md last:pb-0">
       <span className="absolute start-[17px] top-10 h-[calc(100%-2.5rem)] w-px bg-border last:hidden" aria-hidden />
       <span className={cn('relative grid size-9 shrink-0 place-items-center rounded-full', meta.tone)}>
-        <Icon className="size-[18px]" aria-hidden />
+        <Icon icon={meta.icon} size="md" />
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className="flex flex-wrap items-center gap-s-2xs">
@@ -94,7 +94,7 @@ export function AuditTrailDialog({
       size="md"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink-soft">
-          <History className="size-5" aria-hidden />
+          <Icon icon={History} size="lg" />
         </span>
       }
     >

@@ -6,6 +6,7 @@ import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardTitle } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useToday } from '@/hooks/useToday';
 import { currentChallengeRound, getChallengeProgress } from '@/lib/challenge/engine';
@@ -125,7 +126,7 @@ export function ChallengeCard() {
           <Link href="/challenge" className="block">
             <Button variant={buttonVariant} className="w-full sm:w-auto">
               {buttonLabel}
-              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+              <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
             </Button>
           </Link>
         </div>

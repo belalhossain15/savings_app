@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Icon } from './Icon';
 
 export function EmptyState({
-  icon: Icon,
+  icon,
   title,
   description,
   action,
@@ -18,7 +19,7 @@ export function EmptyState({
   return (
     <div className={cn('flex flex-col items-center justify-center px-s-md py-s-xl text-center', className)}>
       <span className="grid size-14 place-items-center rounded-tile bg-tile-lime text-on-tile">
-        <Icon className="size-6" strokeWidth={2.4} aria-hidden />
+        <Icon icon={icon} size="xl" />
       </span>
       <h3 className="mt-s-sm break-words text-balance text-lg font-extrabold tracking-tight text-ink">{title}</h3>
       {description ? <p className="mt-s-2xs max-w-sm break-words text-pretty text-sm leading-relaxed text-muted">{description}</p> : null}

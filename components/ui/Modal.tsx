@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { IconButton } from './Button';
+import { Icon } from './Icon';
 
 export interface ModalProps {
   open: boolean;
@@ -103,7 +104,7 @@ export function Modal({
             </div>
             {!hideClose ? (
               <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-me-s-2xs -mt-s-2xs">
-                <X className="size-[18px]" aria-hidden />
+                <Icon icon={X} size="md" />
               </IconButton>
             ) : null}
           </div>

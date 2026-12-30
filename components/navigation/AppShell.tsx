@@ -2,10 +2,11 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { RefreshCw, TriangleAlert } from 'lucide-react';
+import { CircleAlert, RefreshCw } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Icon } from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { BottomNav } from './BottomNav';
@@ -44,7 +45,7 @@ function ErrorScreen({ message, onRetry }: { message: string | null; onRetry: ()
       <Backdrop />
       <Card className="relative z-10 w-full max-w-md p-s-lg text-center">
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-danger-soft text-danger-strong">
-          <TriangleAlert className="size-5" aria-hidden />
+          <Icon icon={CircleAlert} size="lg" />
         </span>
         <h1 className="mt-s-sm break-words text-balance text-2xl font-extrabold leading-tight tracking-tight text-ink">
           We couldn&apos;t load your savings
@@ -53,7 +54,7 @@ function ErrorScreen({ message, onRetry }: { message: string | null; onRetry: ()
           {message ?? 'Something went wrong while reading the data saved in this browser.'}
         </Alert>
         <Button className="mt-s-md w-full" onClick={onRetry}>
-          <RefreshCw className="size-4" aria-hidden />
+          <Icon icon={RefreshCw} size="sm" />
           Try again
         </Button>
       </Card>

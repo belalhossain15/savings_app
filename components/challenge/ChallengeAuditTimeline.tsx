@@ -2,6 +2,7 @@
 
 import { CircleCheck, Pencil, Trash2, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
+import { Icon } from '@/components/ui/Icon';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium, formatDateTime } from '@/lib/savings/dates';
 import type { AuditAction, ChallengeAuditLog } from '@/types/domain';
@@ -42,7 +43,6 @@ function AuditEntry({
   isLatest: boolean;
 }) {
   const meta = ACTION_META[log.action];
-  const Icon = meta.icon;
   const before = log.previousValue;
   const after = log.newValue;
 
@@ -53,7 +53,7 @@ function AuditEntry({
         aria-hidden
       />
       <span className={cn('relative grid size-9 shrink-0 place-items-center rounded-full', meta.tone)}>
-        <Icon className="size-[18px]" aria-hidden />
+        <Icon icon={meta.icon} size="md" />
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className="flex flex-wrap items-center gap-s-2xs">

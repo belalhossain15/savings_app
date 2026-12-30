@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Pencil, Target, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import {
   challengeAuditTrailFor,
@@ -63,7 +64,7 @@ export function ChallengeDetailDialog({
       size="md"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary-ink">
-          <Target className="size-5" aria-hidden />
+          <Icon icon={Target} size="lg" />
         </span>
       }
       footer={
@@ -74,11 +75,11 @@ export function ChallengeDetailDialog({
           {editable ? (
             <>
               <Button variant="danger-soft" onClick={() => onDelete(saving.id)}>
-                <Trash2 className="size-4" aria-hidden />
+                <Icon icon={Trash2} size="sm" />
                 Delete
               </Button>
               <Button variant="soft" onClick={() => onEdit(saving.id)}>
-                <Pencil className="size-4" aria-hidden />
+                <Icon icon={Pencil} size="sm" />
                 Edit saving
               </Button>
             </>

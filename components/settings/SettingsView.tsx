@@ -12,6 +12,7 @@ import {
   UserRound,
   type LucideIcon,
 } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { cn } from '@/lib/utils';
 import { AboutSection } from './AboutSection';
@@ -89,7 +90,7 @@ export function SettingsView() {
                       isActive ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface hover:text-ink',
                     )}
                   >
-                    <section.icon className="size-4 shrink-0" aria-hidden />
+                    <Icon icon={section.icon} size="sm" active={isActive} />
                     {section.label}
                   </button>
                 </li>

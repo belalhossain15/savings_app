@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
 import { Input } from '@/components/ui/Input';
 import { isChallengeSavingLate } from '@/lib/challenge/engine';
 import { formatBDT, minorToInput } from '@/lib/savings/currency';
@@ -97,7 +98,7 @@ function HistoryRow({
             <Badge tone="neutral">Number {entry.number}</Badge>
             {late ? (
               <Badge tone="warning">
-                <Clock className="size-3" aria-hidden />
+                <Icon icon={Clock} size="xs" />
                 Late
               </Badge>
             ) : null}
@@ -112,7 +113,7 @@ function HistoryRow({
       <div className="flex shrink-0 flex-wrap items-center gap-s-2xs ps-16 sm:justify-end sm:ps-0">
         {editable ? (
           <Button variant="soft" size="sm" onClick={onEdit}>
-            <Pencil className="size-3.5" aria-hidden />
+            <Icon icon={Pencil} size="sm" />
             Edit
           </Button>
         ) : null}
@@ -122,7 +123,7 @@ function HistoryRow({
           size="icon-sm"
           onClick={onAudit}
         >
-          <HistoryIcon className="size-4" aria-hidden />
+          <Icon icon={HistoryIcon} size="md" />
         </IconButton>
         {editable ? (
           <IconButton
@@ -131,7 +132,7 @@ function HistoryRow({
             size="icon-sm"
             onClick={onDelete}
           >
-            <Trash2 className="size-4" aria-hidden />
+            <Icon icon={Trash2} size="md" />
           </IconButton>
         ) : null}
       </div>
@@ -208,13 +209,13 @@ export function ChallengeHistoryCard({
             value={query}
             onChange={(event) => handleQueryChange(event.target.value)}
             placeholder="Search amount, number, date or “late”…"
-            leadingIcon={<Search />}
+            leadingIcon={<Icon icon={Search} size="md" />}
             type="search"
             autoComplete="off"
             trailing={
               query ? (
                 <IconButton label="Clear search" size="icon-sm" onClick={() => handleQueryChange('')}>
-                  <X className="size-4" aria-hidden />
+                  <Icon icon={X} size="md" />
                 </IconButton>
               ) : undefined
             }

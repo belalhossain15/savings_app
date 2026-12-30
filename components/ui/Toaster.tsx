@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
 import { useUIStore } from '@/stores/useUIStore';
+import { Icon } from './Icon';
 
 const TONE_ICONS = {
   success: CircleCheck,
@@ -22,7 +23,7 @@ export function Toaster() {
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => {
-          const Icon = TONE_ICONS[toast.tone];
+          const toneIcon = TONE_ICONS[toast.tone];
           return (
             <motion.div
               key={toast.id}
@@ -34,7 +35,7 @@ export function Toaster() {
               role={toast.tone === 'error' ? 'alert' : 'status'}
               className="pointer-events-auto flex w-full max-w-md items-center gap-s-xs rounded-full bg-ink-card py-s-3xs pe-s-3xs ps-s-md text-start text-sm font-semibold text-on-ink-card shadow-overlay"
             >
-              <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
+              <Icon icon={toneIcon} size="md" className="text-primary" />
               <span className="min-w-0 flex-1 py-s-3xs leading-snug">{toast.message}</span>
               <button
                 type="button"
@@ -42,7 +43,7 @@ export function Toaster() {
                 onClick={() => dismissToast(toast.id)}
                 className="-my-s-2xs grid size-11 shrink-0 place-items-center rounded-full text-on-ink-card-muted transition-colors hover:bg-ink-card-fill hover:text-on-ink-card focus-visible:outline-ring-on-dark"
               >
-                <X className="size-4" aria-hidden />
+                <Icon icon={X} size="sm" />
               </button>
             </motion.div>
           );
