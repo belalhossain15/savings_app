@@ -15,16 +15,16 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}>
+    <header className={cn('flex flex-col gap-s-xs sm:flex-row sm:items-end sm:justify-between', className)}>
       <div className="min-w-0">
         <h1 className="break-words text-pretty text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[36px]">
           {title}
         </h1>
         {subtitle ? (
-          <p className="mt-2 max-w-2xl break-words text-pretty text-sm leading-relaxed text-muted">{subtitle}</p>
+          <p className="mt-s-2xs max-w-2xl break-words text-pretty text-sm leading-relaxed text-muted">{subtitle}</p>
         ) : null}
       </div>
-      {actions ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex max-w-full shrink-0 flex-wrap items-center gap-s-2xs">{actions}</div> : null}
     </header>
   );
 }

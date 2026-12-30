@@ -40,7 +40,7 @@ export function DashboardView() {
   );
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <GreetingHeader
         name={profile.displayName}
         today={today}
@@ -53,7 +53,7 @@ export function DashboardView() {
 
       <ChallengeCard />
 
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:gap-6">
+      <div className="grid gap-s-md lg:grid-cols-12 lg:gap-s-lg">
         <div className="order-1 lg:col-span-7">
           <TotalsCard stats={stats} startDate={startDate} />
         </div>

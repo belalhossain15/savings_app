@@ -23,34 +23,34 @@ function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: stri
   const before = log.previousValue?.amountMinor ?? null;
   const after = log.newValue?.amountMinor ?? null;
   return (
-    <li className="relative flex gap-3.5 pb-5 last:pb-0">
+    <li className="relative flex gap-s-sm pb-s-md last:pb-0">
       <span className="absolute start-[17px] top-10 h-[calc(100%-2.5rem)] w-px bg-border last:hidden" aria-hidden />
       <span className={cn('relative grid size-9 shrink-0 place-items-center rounded-full', meta.tone)}>
         <Icon className="size-[18px]" aria-hidden />
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-s-2xs">
           <p className="break-words text-sm font-semibold text-ink">{meta.label}</p>
           {isLatest ? <Badge tone="outline">Latest</Badge> : null}
           {log.metadata.late ? <Badge tone="warning">Late confirm</Badge> : null}
           {log.metadata.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
         </div>
-        <p className="mt-0.5 text-xs text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
+        <p className="mt-s-3xs text-xs text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
 
         {log.action === 'edited' && before !== null && after !== null ? (
-          <p className="mt-2 text-sm text-ink-soft">
+          <p className="mt-s-2xs text-sm text-ink-soft">
             <span className="font-medium text-ink">{formatBDT(before)}</span>
-            <span className="mx-1.5 text-muted">→</span>
+            <span className="mx-s-2xs text-muted">→</span>
             <span className="font-medium text-accent-strong">{formatBDT(after)}</span>
           </p>
         ) : after !== null ? (
-          <p className="mt-2 text-sm text-ink-soft">
+          <p className="mt-s-2xs text-sm text-ink-soft">
             Amount <span className="font-semibold text-ink">{formatBDT(after)}</span>
           </p>
         ) : null}
 
         {log.metadata.reason ? (
-          <p className="mt-2 rounded-xl bg-surface-2 px-3 py-2 text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-s-2xs rounded-xl bg-surface-2 px-s-xs py-s-2xs text-[13px] leading-relaxed text-ink-soft">
             “{log.metadata.reason}”
           </p>
         ) : null}
@@ -103,7 +103,7 @@ export function AuditTrailDialog({
           icon={History}
           title="No history yet"
           description="Changes to this saving will appear here."
-          className="py-6"
+          className="py-s-md"
         />
       ) : (
         <ol className="flex flex-col">

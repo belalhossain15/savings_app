@@ -77,20 +77,20 @@ function HistoryRow({
 }) {
   const parts = partsOf(entry.savedDate);
   return (
-    <li className="card-3d flex flex-col gap-3 rounded-[22px] border border-border bg-surface p-3.5 transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-4">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <div className="grid w-[52px] shrink-0 place-items-center rounded-2xl bg-primary-soft py-2 text-ink">
+    <li className="card-3d flex flex-col gap-s-xs rounded-[22px] border border-border bg-surface p-s-sm transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-s-sm">
+      <div className="flex min-w-0 flex-1 items-center gap-s-xs">
+        <div className="grid w-[52px] shrink-0 place-items-center rounded-2xl bg-primary-soft py-s-2xs text-ink">
           <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-ink-soft">
             {weekdayShort(entry.savedDate)}
           </span>
-          <span className="mt-1 text-xl font-semibold leading-none tracking-tight">{parts.day}</span>
-          <span className="mt-1 text-[10px] font-medium leading-none text-ink-soft">
+          <span className="mt-s-3xs text-xl font-semibold leading-none tracking-tight">{parts.day}</span>
+          <span className="mt-s-3xs text-[10px] font-medium leading-none text-ink-soft">
             {monthName(parts.month, true)}
           </span>
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
             <p className="text-[15px] font-extrabold tracking-tight text-ink">
               {formatBDT(entry.amountMinor)}
             </p>
@@ -103,13 +103,13 @@ function HistoryRow({
             ) : null}
             {entry.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
           </div>
-          <p className="mt-1 text-xs leading-snug text-muted">
+          <p className="mt-s-3xs text-xs leading-snug text-muted">
             For {formatDateFull(entry.savedDate)} · confirmed {formatDateTime(entry.savedAt, timeZone)}
           </p>
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5 ps-[64px] sm:justify-end sm:ps-0">
+      <div className="flex shrink-0 flex-wrap items-center gap-s-2xs ps-16 sm:justify-end sm:ps-0">
         {editable ? (
           <Button variant="soft" size="sm" onClick={onEdit}>
             <Pencil className="size-3.5" aria-hidden />
@@ -185,7 +185,7 @@ export function ChallengeHistoryCard({
     : `Read-only history for the round started ${formatDateMedium(round.startDate)}. Tap the history icon for an amount’s audit trail.`;
 
   return (
-    <Card id="challenge-history" className="p-4 sm:p-5">
+    <Card id="challenge-history" className="p-s-sm sm:p-s-md">
       <CardTitle
         icon={ListChecks}
         tone="primary"
@@ -199,7 +199,7 @@ export function ChallengeHistoryCard({
       />
 
       {entries.length > 0 ? (
-        <div className="mt-4">
+        <div className="mt-s-sm">
           <label htmlFor="challenge-history-search" className="sr-only">
             Search challenge savings
           </label>
@@ -220,14 +220,14 @@ export function ChallengeHistoryCard({
             }
           />
           {hasQuery ? (
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
+            <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-[13px] text-muted">
               <span>
                 Showing <span className="font-semibold text-ink">{filtered.length}</span> of {entries.length} savings
               </span>
               <button
                 type="button"
                 onClick={() => handleQueryChange('')}
-                className="rounded-full px-3 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
+                className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
               >
                 Clear search
               </button>
@@ -241,7 +241,7 @@ export function ChallengeHistoryCard({
           icon={ListChecks}
           title="No amounts saved yet"
           description="Your first saving will appear here with its date, late marker and audit history."
-          className="py-8"
+          className="py-s-lg"
         />
       ) : filtered.length === 0 ? (
         <EmptyState
@@ -253,11 +253,11 @@ export function ChallengeHistoryCard({
               Clear search
             </Button>
           }
-          className="py-8"
+          className="py-s-lg"
         />
       ) : (
         <>
-          <ul className="mt-4 flex flex-col gap-2">
+          <ul className="mt-s-sm flex flex-col gap-s-2xs">
             {filtered.slice(0, visible).map((entry) => (
               <HistoryRow
                 key={entry.id}
@@ -273,7 +273,7 @@ export function ChallengeHistoryCard({
           </ul>
 
           {visible < filtered.length ? (
-            <div className="mt-4 flex flex-col items-center gap-1.5">
+            <div className="mt-s-sm flex flex-col items-center gap-s-2xs">
               <Button variant="secondary" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
                 Show more
               </Button>

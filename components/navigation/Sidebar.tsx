@@ -16,12 +16,12 @@ export function Sidebar() {
   const displayName = useSavingsStore((state) => state.profile?.displayName ?? 'Saver');
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-e border-border px-4 py-6 lg:flex">
-      <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-2 rounded-2xl px-2 py-1">
+    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-e border-border px-s-sm py-s-md lg:flex">
+      <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-s-2xs rounded-2xl px-s-2xs py-s-3xs">
         <Logo />
       </Link>
 
-      <nav aria-label="Main navigation" className="mt-8 flex flex-col gap-1.5">
+      <nav aria-label="Main navigation" className="mt-s-lg flex flex-col gap-s-2xs">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           const Icon = item.icon;
@@ -31,7 +31,7 @@ export function Sidebar() {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'flex items-center gap-3 rounded-full px-4 py-3 text-sm font-bold transition-colors duration-200',
+                'flex min-h-11 items-center gap-s-xs rounded-full px-s-sm py-s-xs text-sm font-bold transition-colors duration-200',
                 active ? 'bg-primary text-on-primary' : 'text-ink-soft hover:bg-surface hover:text-ink',
               )}
             >
@@ -42,9 +42,9 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-auto flex flex-col gap-3 pt-6">
-        <div className="rounded-[26px] border border-border bg-surface p-3.5 shadow-card">
-          <div className="flex items-center gap-3">
+      <div className="mt-auto flex flex-col gap-s-xs pt-s-md">
+        <div className="rounded-[26px] border border-border bg-surface p-s-sm shadow-card">
+          <div className="flex items-center gap-s-xs">
             <span
               aria-hidden
               className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-sm font-extrabold text-on-primary"
@@ -53,15 +53,15 @@ export function Sidebar() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="break-words text-sm font-extrabold leading-tight text-ink">{displayName}</p>
-              <p className="mt-1 flex items-start gap-1 break-words text-[11.5px] font-medium leading-snug text-muted">
+              <p className="mt-s-3xs flex items-start gap-s-3xs break-words text-[11.5px] font-medium leading-snug text-muted">
                 <HardDrive className="mt-0.5 size-3 shrink-0" aria-hidden />
                 Saved on this device
               </p>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+          <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs border-t border-border pt-s-xs">
             <span className="text-xs font-semibold text-muted">Appearance</span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-s-2xs">
               <InstallIconButton />
               <ThemeToggle />
             </div>

@@ -183,17 +183,17 @@ export function ChallengeView() {
   }
 
   return (
-    <div className="flex flex-col gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="365-Day Challenge"
         subtitle="Save ৳1–৳365 in any order, one per calendar day, for a ৳66,795 total. Tracked separately from your dice game."
       />
 
       {challenges.length > 1 && round ? (
-        <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <Card className="flex flex-col gap-s-xs p-s-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="text-sm font-bold text-ink">Challenge rounds</p>
-            <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-2xs text-[13px] leading-relaxed text-muted">
               {challenges.length} rounds. Older rounds stay here as read-only history.
             </p>
           </div>
@@ -249,16 +249,16 @@ export function ChallengeView() {
           onAudit={(savingId) => setAuditSavingId(savingId)}
         />
       ) : (
-        <Card className="p-4 sm:p-5">
+        <Card className="p-s-sm sm:p-s-md">
           <CardTitle
             icon={Target}
             tone="warning"
             title="How the 365-Day Challenge works"
             description="Four rules for a simple, honest challenge."
           />
-          <ol className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          <ol className="mt-s-sm grid gap-s-xs sm:grid-cols-2">
             {HOW_IT_WORKS.map((text, index) => (
-              <li key={index} className="flex items-start gap-3 rounded-2xl bg-surface-2 p-3.5">
+              <li key={index} className="flex items-start gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tile-lime text-[13px] font-extrabold text-on-tile">
                   {index + 1}
                 </span>

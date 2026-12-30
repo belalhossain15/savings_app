@@ -53,7 +53,7 @@ export function SyncSection() {
       description="Merge phone and laptop savings over your own Wi-Fi. No account or cloud."
     >
       {mode === 'checking' ? (
-        <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-muted" role="status">
+        <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted" role="status">
           Checking sync options…
         </p>
       ) : mode === 'laptop' ? (
@@ -71,7 +71,7 @@ function LastSyncNote({ meta, timezone }: { meta: SyncMeta; timezone: string }) 
   if (!meta.lastSyncedAt) return null;
   const partner = meta.lastPartnerName?.trim() || 'your other device';
   return (
-    <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
+    <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
       <span className="font-medium text-ink-soft">Last synced</span> with {partner} ·{' '}
       {formatDateTime(meta.lastSyncedAt, timezone)}
       {meta.lastSummary ? (
@@ -160,7 +160,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   if (!info) {
     return (
-      <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-muted" role="status">
+      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted" role="status">
         Starting sync…
       </p>
     );
@@ -177,7 +177,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   return (
     <>
-      <div className="flex items-start gap-3 rounded-2xl bg-accent-soft px-4 py-3.5">
+      <div className="flex items-start gap-s-xs rounded-2xl bg-accent-soft px-s-sm py-s-sm">
         <Wifi className="mt-0.5 size-[18px] shrink-0 text-accent-strong" aria-hidden />
         <p className="text-[13px] leading-relaxed text-ink-soft">
           <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open here. On your phone, go to
@@ -187,23 +187,23 @@ function LaptopSync({ timezone }: { timezone: string }) {
       </div>
 
       {/* Addresses */}
-      <div className="rounded-2xl bg-surface-2 p-4">
-        <div className="flex items-center gap-2.5">
+      <div className="rounded-2xl bg-surface-2 p-s-sm">
+        <div className="flex items-center gap-s-xs">
           <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Laptop className="size-[18px]" aria-hidden />
           </span>
           <p className="break-words text-sm font-semibold text-ink">This laptop’s address</p>
         </div>
         {info.addresses.length === 0 ? (
-          <Alert tone="warning" title="No Wi-Fi network found" className="mt-3">
+          <Alert tone="warning" title="No Wi-Fi network found" className="mt-s-xs">
             Connect this laptop to the same Wi-Fi as your phone, then reopen RollSave (or come back to this screen).
           </Alert>
         ) : (
-          <ul className="mt-3 flex flex-col gap-2">
+          <ul className="mt-s-xs flex flex-col gap-s-2xs">
             {info.addresses.map((address) => (
               <li
                 key={address}
-                className="flex items-center justify-between gap-3 rounded-xl bg-surface px-3.5 py-2.5"
+                className="flex items-center justify-between gap-s-xs rounded-xl bg-surface px-s-sm py-s-xs"
               >
                 <code className="min-w-0 break-all text-[14px] font-semibold leading-snug tracking-tight text-ink">
                   {address.replace(/^https?:\/\//i, '')}
@@ -226,26 +226,26 @@ function LaptopSync({ timezone }: { timezone: string }) {
           </ul>
         )}
         {info.addresses.length > 1 ? (
-          <p className="mt-2 text-[12px] leading-relaxed text-muted">
+          <p className="mt-s-2xs text-[12px] leading-relaxed text-muted">
             If there are several, use the one for your Wi-Fi network (usually starting with 192.168. or 10.).
           </p>
         ) : null}
       </div>
 
       {/* Pairing code */}
-      <div className="rounded-2xl bg-surface-2 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 items-start gap-3">
+      <div className="rounded-2xl bg-surface-2 p-s-sm">
+        <div className="flex flex-col gap-s-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-s-xs">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <KeyRound className="size-[18px]" aria-hidden />
             </span>
             <div className="min-w-0">
               <p className="break-words text-sm font-semibold text-ink">Pairing code</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted">
+              <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
                 Enter this 6-digit code on your phone. Devices without it can’t sync.
               </p>
               <p
-                className="mt-2.5 select-all text-[30px] font-extrabold leading-none tracking-[0.32em] text-ink tabular-nums"
+                className="mt-s-xs select-all text-[30px] font-extrabold leading-none tracking-[0.32em] text-ink tabular-nums"
                 aria-label={`Pairing code ${info.code.split('').join(' ')}`}
               >
                 {info.code}
@@ -260,9 +260,9 @@ function LaptopSync({ timezone }: { timezone: string }) {
       </div>
 
       {/* Steps */}
-      <div className="rounded-2xl bg-surface-2 p-4">
+      <div className="rounded-2xl bg-surface-2 p-s-sm">
         <p className="break-words text-sm font-semibold text-ink">How to sync</p>
-        <ol className="mt-2 flex list-decimal flex-col gap-1.5 ps-5 text-[13px] leading-relaxed text-muted">
+        <ol className="mt-s-2xs flex list-decimal flex-col gap-s-2xs ps-s-md text-[13px] leading-relaxed text-muted">
           <li>Connect the phone and this laptop to the same Wi-Fi network.</li>
           <li>
             On the phone, open <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span>.
@@ -270,7 +270,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           <li>Enter the address and pairing code shown above, then tap “Sync now”.</li>
           <li>If Windows asks to allow RollSave on the network, tick “Private networks” and click “Allow access”.</li>
         </ol>
-        <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-muted">
+        <p className="mt-s-xs flex items-start gap-s-2xs text-[12px] leading-relaxed text-muted">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
           Both devices merge rolls, savings and shared settings. Theme and sound stay device-specific.
         </p>
@@ -330,13 +330,13 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
   return (
     <>
-      <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
+      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
         <span className="font-medium text-ink-soft">On your laptop:</span> open{' '}
         <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span> to get its address and
         6-digit pairing code. Keep RollSave open and connect both devices to the same Wi-Fi.
       </p>
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-s-sm" noValidate>
         <Field
           label="Laptop address"
           htmlFor={urlId}
@@ -383,7 +383,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
           />
         </Field>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-s-2xs sm:flex-row sm:items-center">
           <Button type="submit" loading={busy} className="sm:w-auto">
             {busy ? null : <RefreshCw className="size-4" aria-hidden />}
             {busy ? 'Syncing…' : 'Sync now'}
@@ -402,7 +402,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
       {result ? (
         <Alert tone="success" title={`Synced with ${result.partnerName}`} className="mt-0">
-          <p className="flex items-start gap-2">
+          <p className="flex items-start gap-s-2xs">
             <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
             {result.message}
           </p>
@@ -411,14 +411,14 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
       <LastSyncNote meta={meta} timezone={timezone} />
 
-      <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-s-xs">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Smartphone className="size-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">No Wi-Fi handy?</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
               Move data with a JSON backup: download it from “Your data” on one device and import it on the other.
             </p>
           </div>

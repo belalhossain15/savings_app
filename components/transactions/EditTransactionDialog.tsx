@@ -121,7 +121,7 @@ function EditTransactionForm({
         </span>
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <Field
           label="Saved amount"
           htmlFor={fieldId}
@@ -149,7 +149,7 @@ function EditTransactionForm({
           />
         </Field>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-s-2xs">
           {roll.targetAmountMinor !== transaction.amountMinor ? (
             <button
               type="button"
@@ -157,7 +157,7 @@ function EditTransactionForm({
                 setAmount(minorToInput(roll.targetAmountMinor));
                 setError(null);
               }}
-              className="rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-colors hover:text-ink"
             >
               Match target · {formatBDT(roll.targetAmountMinor)}
             </button>
@@ -167,7 +167,7 @@ function EditTransactionForm({
               key={taka}
               type="button"
               onClick={() => bumpAmount(taka)}
-              className="rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-colors hover:text-ink"
             >
               +{formatBDT(taka * 100)}
             </button>
@@ -175,7 +175,7 @@ function EditTransactionForm({
         </div>
 
         {targetChanged && parsedPreview.minor !== transaction.amountMinor ? (
-          <p className="rounded-2xl bg-surface-2 px-4 py-2.5 text-[13px] text-ink-soft">
+          <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
             New amount: <span className="font-semibold text-ink">{formatBDT(parsedPreview.minor)}</span>
             {parsedPreview.minor !== roll.targetAmountMinor ? (
               <span className="text-muted"> · target {formatBDT(roll.targetAmountMinor)}</span>
@@ -193,7 +193,7 @@ function EditTransactionForm({
           />
         </Field>
 
-        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-s-2xs pt-s-3xs sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onClose} disabled={saving}>
             Cancel
           </Button>

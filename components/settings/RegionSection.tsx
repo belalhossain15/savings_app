@@ -80,7 +80,7 @@ function RegionForm({ saved }: { saved: string }) {
       description="Sets when a new day and roll begin."
       tone="neutral"
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <Field
           label="Your timezone"
           htmlFor={selectId}
@@ -103,7 +103,7 @@ function RegionForm({ saved }: { saved: string }) {
             wrapperClassName="sm:max-w-md"
           />
         </Field>
-        <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>Past rolls keep the date they were made. Reminder times also use this timezone.</p>
         </div>

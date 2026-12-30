@@ -53,14 +53,14 @@ function ProfileForm({ savedName }: { savedName: string }) {
       title="Profile"
       description="Name shown in your greeting and sidebar. No sign-in."
     >
-      <form onSubmit={handleSaveName} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSaveName} className="flex flex-col gap-s-sm" noValidate>
         <Field
           label="Display name"
           htmlFor={nameId}
           error={nameValidation ?? nameError}
           hint="Shown in your greeting, sidebar and backup files."
         >
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-s-2xs sm:flex-row">
             <Input
               id={nameId}
               value={name}
@@ -82,7 +82,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
         </Field>
       </form>
 
-      <div className="flex items-start gap-3 rounded-2xl bg-primary-soft px-4 py-3.5 text-[13px] leading-relaxed text-primary-ink">
+      <div className="flex items-start gap-s-xs rounded-2xl bg-primary-soft px-s-sm py-s-sm text-[13px] leading-relaxed text-primary-ink">
         <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden />
         <p>
           <span className="font-bold">No account, no cloud.</span> Your data stays in this app on this device. Clearing

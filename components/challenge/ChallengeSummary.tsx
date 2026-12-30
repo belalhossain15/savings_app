@@ -39,7 +39,7 @@ function ProgressRing({ percent, count }: { percent: number; count: number }) {
       </svg>
       <div className="relative text-center">
         <p className="text-[34px] font-extrabold leading-none tracking-tight text-on-ink-card tabular-nums">{percent}%</p>
-        <p className="mt-1.5 text-xs font-semibold text-on-ink-card-muted tabular-nums">{count} of 365</p>
+        <p className="mt-s-2xs text-xs font-semibold text-on-ink-card-muted tabular-nums">{count} of 365</p>
       </div>
     </div>
   );
@@ -55,7 +55,7 @@ function StatusPill({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em]',
+        'inline-flex items-center gap-s-2xs rounded-full px-s-xs py-s-2xs text-[11px] font-extrabold uppercase tracking-[0.08em]',
         tone === 'complete' && 'bg-primary text-on-primary',
         tone === 'active' && 'bg-ink-card-fill text-on-ink-card-accent',
         tone === 'muted' && 'bg-ink-card-fill text-on-ink-card-muted',
@@ -69,12 +69,12 @@ function StatusPill({
 
 function HeroStat({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl bg-ink-card-fill-subtle px-3.5 py-3">
+    <div className="rounded-2xl bg-ink-card-fill-subtle px-s-sm py-s-xs">
       <dt className="text-[11px] font-bold uppercase tracking-[0.07em] text-on-ink-card-muted">{label}</dt>
-      <dd className="mt-1.5 break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-on-ink-card tabular-nums sm:text-[22px]">
+      <dd className="mt-s-2xs break-words text-[19px] font-extrabold leading-[1.05] tracking-tight text-on-ink-card tabular-nums sm:text-[22px]">
         {value}
       </dd>
-      <dd className="mt-1.5 break-words text-[11px] leading-snug text-on-ink-card-muted">{hint}</dd>
+      <dd className="mt-s-2xs break-words text-[11px] leading-snug text-on-ink-card-muted">{hint}</dd>
     </div>
   );
 }
@@ -199,7 +199,7 @@ export function ChallengeSummary({
       <a
         href="#challenge-history"
         className={cn(
-          'inline-flex min-h-[54px] w-full max-w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-[15px] font-bold leading-tight transition-colors sm:w-auto [&>svg]:shrink-0',
+          'inline-flex min-h-[54px] w-full max-w-full items-center justify-center gap-s-2xs rounded-full px-s-md py-s-xs text-center text-[15px] font-bold leading-tight transition-colors sm:w-auto [&>svg]:shrink-0',
           onDarkSurfaceClass,
         )}
       >
@@ -210,11 +210,11 @@ export function ChallengeSummary({
   }
 
   return (
-    <section aria-labelledby="challenge-hero-heading" className="dice-hero p-5 sm:p-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+    <section aria-labelledby="challenge-hero-heading" className="dice-hero p-s-md sm:p-s-lg">
+      <div className="flex flex-col gap-s-md lg:flex-row lg:items-center lg:justify-between lg:gap-s-xl">
         <div className="order-2 min-w-0 flex-1 lg:order-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-card-fill px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-on-ink-card-accent">
+          <div className="flex flex-wrap items-center gap-s-2xs">
+            <span className="inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-xs py-s-2xs text-[11px] font-extrabold uppercase tracking-[0.08em] text-on-ink-card-accent">
               <Target className="size-3.5" strokeWidth={2.6} aria-hidden />
               365-Day Challenge
             </span>
@@ -223,14 +223,14 @@ export function ChallengeSummary({
 
           <h2
             id="challenge-hero-heading"
-            className="mt-3.5 break-words text-balance text-[24px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[32px]"
+            className="mt-s-sm break-words text-balance text-[24px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[32px]"
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-lg break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
+          <p className="mt-s-xs max-w-lg break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
 
-          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">{actions}</div>
-          <p className="mt-3 break-words text-xs leading-relaxed text-on-ink-card-muted">{note}</p>
+          <div className="mt-s-md flex flex-col gap-s-xs sm:flex-row sm:flex-wrap sm:items-center">{actions}</div>
+          <p className="mt-s-xs break-words text-xs leading-relaxed text-on-ink-card-muted">{note}</p>
         </div>
 
         <div className="order-1 lg:order-2">
@@ -238,7 +238,7 @@ export function ChallengeSummary({
         </div>
       </div>
 
-      <dl className="mt-7 grid grid-cols-2 gap-2.5 border-t border-ink-card-border pt-5 sm:grid-cols-4 sm:gap-3">
+      <dl className="mt-s-lg grid grid-cols-2 gap-s-xs border-t border-ink-card-border pt-s-md sm:grid-cols-4 sm:gap-s-xs">
         <HeroStat
           label="Saved"
           value={formatBDT(savedMinor)}

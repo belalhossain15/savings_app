@@ -29,12 +29,12 @@ export function Alert({
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
-      className={cn('flex items-start gap-3 rounded-2xl px-4 py-3 text-sm leading-relaxed', config.surface, className)}
+      className={cn('flex items-start gap-s-xs rounded-2xl px-s-sm py-s-xs text-sm leading-relaxed', config.surface, className)}
     >
       <Icon className={cn('mt-0.5 size-[18px] shrink-0', config.iconColor)} aria-hidden />
       <div className="min-w-0 flex-1">
         {title ? <p className="break-words font-semibold text-ink">{title}</p> : null}
-        {children ? <div className={cn('break-words text-ink-soft', title && 'mt-0.5')}>{children}</div> : null}
+        {children ? <div className={cn('break-words text-ink-soft', title && 'mt-s-3xs')}>{children}</div> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

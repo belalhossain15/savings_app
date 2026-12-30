@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /** Shared input styling (also used by Select and Textarea). */
 export const inputBaseClass =
-  'w-full rounded-2xl border border-border-control bg-surface-2 px-4 text-[15px] font-medium text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ring focus:bg-surface focus:ring-4 focus:ring-[color:var(--focus-ring-soft)] disabled:cursor-not-allowed disabled:bg-surface-3 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-[color:var(--danger-ring-soft)]';
+  'w-full rounded-2xl border border-border-control bg-surface-2 px-s-sm text-[15px] font-medium text-ink placeholder:text-muted outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-ring focus:bg-surface focus:ring-4 focus:ring-[color:var(--focus-ring-soft)] disabled:cursor-not-allowed disabled:bg-surface-3 disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-[color:var(--danger-ring-soft)]';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   leadingIcon?: ReactNode;
@@ -22,17 +22,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className={cn('relative', wrapperClassName)}>
       {leadingIcon ? (
-        <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]" aria-hidden>
+        <span className="pointer-events-none absolute start-s-sm top-1/2 -translate-y-1/2 text-muted [&>svg]:size-[18px]" aria-hidden>
           {leadingIcon}
         </span>
       ) : null}
       <input
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(inputBaseClass, 'min-h-12 py-2 leading-snug', leadingIcon && 'ps-11', trailing && 'pe-12', className)}
+        className={cn(inputBaseClass, 'min-h-12 py-s-2xs leading-snug', leadingIcon && 'ps-12', trailing && 'pe-12', className)}
         {...props}
       />
-      {trailing ? <span className="absolute end-2 top-1/2 -translate-y-1/2">{trailing}</span> : null}
+      {trailing ? <span className="absolute end-s-3xs top-1/2 -translate-y-1/2">{trailing}</span> : null}
     </div>
   );
 });
@@ -50,7 +50,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       ref={ref}
       rows={rows}
       aria-invalid={invalid || undefined}
-      className={cn(inputBaseClass, 'min-h-[84px] resize-y py-3 leading-relaxed', className)}
+      className={cn(inputBaseClass, 'min-h-[84px] resize-y py-s-xs leading-relaxed', className)}
       {...props}
     />
   );
@@ -69,8 +69,8 @@ export interface FieldProps {
 /** Label + control + hint/error. Errors are announced with role="alert". */
 export function Field({ label, htmlFor, hint, error, action, className, children }: FieldProps) {
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className={cn('flex flex-col gap-s-2xs', className)}>
+      <div className="flex flex-wrap items-center justify-between gap-s-xs">
         <label htmlFor={htmlFor} className="min-w-0 break-words text-sm font-semibold text-ink">
           {label}
         </label>
@@ -78,7 +78,7 @@ export function Field({ label, htmlFor, hint, error, action, className, children
       </div>
       {children}
       {error ? (
-        <p role="alert" className="flex items-start gap-1.5 text-[13px] font-medium leading-snug text-danger-strong">
+        <p role="alert" className="flex items-start gap-s-2xs text-[13px] font-medium leading-snug text-danger-strong">
           <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span className="min-w-0">{error}</span>
         </p>

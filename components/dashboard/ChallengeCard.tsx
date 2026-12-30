@@ -64,8 +64,8 @@ export function ChallengeCard() {
   }
 
   return (
-    <Card className="p-5 sm:p-6">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="p-s-md sm:p-s-md">
+      <div className="flex flex-col gap-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <CardTitle
             icon={Target}
@@ -90,14 +90,14 @@ export function ChallengeCard() {
           />
 
           {round && progress ? (
-            <div className="mt-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <div className="mt-s-sm">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs">
                 <p className="text-[17px] font-extrabold leading-none tracking-tight text-ink">
                   <AnimatedNumber
                     value={progress.savedMinor}
                     format={(value) => formatBDT(Math.round(value))}
                   />
-                  <span className="ms-1.5 text-[13px] font-medium text-muted">
+                  <span className="ms-s-2xs text-[13px] font-medium text-muted">
                     of {formatBDT(progress.totalMinor)}
                   </span>
                 </p>
@@ -110,18 +110,18 @@ export function ChallengeCard() {
                 tone={completed ? 'accent' : 'primary'}
                 size="sm"
                 label="365-Day Challenge progress"
-                className="mt-2.5"
+                className="mt-s-xs"
               />
-              <p className="mt-2.5 text-xs leading-relaxed text-muted">{statusLine}</p>
+              <p className="mt-s-xs text-xs leading-relaxed text-muted">{statusLine}</p>
             </div>
           ) : (
-            <p className="mt-4 text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-sm text-[13px] leading-relaxed text-muted">
               {statusLine} One saving per calendar day; missed days can be filled later.
             </p>
           )}
         </div>
 
-        <div className="shrink-0 sm:ps-2">
+        <div className="shrink-0 sm:ps-s-2xs">
           <Link href="/challenge" className="block">
             <Button variant={buttonVariant} className="w-full sm:w-auto">
               {buttonLabel}

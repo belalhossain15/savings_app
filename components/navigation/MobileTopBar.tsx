@@ -13,17 +13,17 @@ export function MobileTopBar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:hidden">
-      <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-2 sm:px-6">
-        <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-2 rounded-2xl">
+      <div className="flex min-h-16 flex-wrap items-center justify-between gap-s-xs gap-s-2xs px-s-sm py-s-2xs sm:px-s-md">
+        <Link href="/dashboard" aria-label="RollSave dashboard" className="flex min-h-11 min-w-0 items-center gap-s-2xs rounded-2xl">
           <Logo markClassName="size-8" wordClassName="text-[18px]" />
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="ms-auto flex shrink-0 flex-wrap items-center justify-end gap-s-2xs">
           <InstallIconButton />
           <ThemeToggle />
           <Link
             href="/settings"
             aria-label="Profile and settings"
-            className="grid size-9 place-items-center rounded-full bg-primary text-xs font-extrabold text-on-primary"
+            className="grid size-11 place-items-center rounded-full bg-primary text-xs font-extrabold text-on-primary"
           >
             {initials(displayName)}
           </Link>

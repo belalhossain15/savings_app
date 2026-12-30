@@ -22,9 +22,9 @@ export function SettingsSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <Card className="p-5 sm:p-6">
+      <Card className="p-s-md sm:p-s-md">
         <CardTitle id={`${id}-title`} icon={icon} title={title} description={description} tone={tone} action={badge} />
-        <div className="mt-5 flex flex-col gap-5">{children}</div>
+        <div className="mt-s-md flex flex-col gap-s-md">{children}</div>
       </Card>
     </section>
   );
@@ -45,7 +45,7 @@ export function SettingRow({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col gap-3 rounded-2xl bg-surface-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${className ?? ''}`}>
+    <div className={`flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between sm:gap-s-sm ${className ?? ''}`}>
       <div className="min-w-0">
         {htmlFor ? (
           <label htmlFor={htmlFor} className="block cursor-pointer break-words text-sm font-semibold text-ink">
@@ -54,7 +54,7 @@ export function SettingRow({
         ) : (
           <p className="break-words text-sm font-semibold text-ink">{title}</p>
         )}
-        {description ? <p className="mt-1 break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
+        {description ? <p className="mt-s-2xs break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
       </div>
       <div className="shrink-0">{children}</div>
     </div>

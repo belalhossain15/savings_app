@@ -5,17 +5,17 @@ import { LogoMark } from '@/components/ui/Logo';
 
 export default function NotFound() {
   return (
-    <div className="grid min-h-dvh place-items-center px-4 py-10">
+    <div className="grid min-h-dvh place-items-center px-s-sm py-s-xl">
       <main id="main-content" className="w-full max-w-md text-center">
         <LogoMark className="mx-auto size-12" />
-        <p className="mt-6 text-sm text-muted">Error 404</p>
-        <h1 className="mt-2 break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+        <p className="mt-s-md text-sm text-muted">Error 404</p>
+        <h1 className="mt-s-2xs break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
           This page rolled off the table
         </h1>
-        <p className="mx-auto mt-3 max-w-sm break-words text-pretty text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-s-xs max-w-sm break-words text-pretty text-sm leading-relaxed text-muted">
           This page doesn’t exist or has moved. Let’s get you back to something useful.
         </p>
-        <div className="mt-7 flex flex-col justify-center gap-2.5 sm:flex-row">
+        <div className="mt-s-lg flex flex-col justify-center gap-s-xs sm:flex-row">
           <Link href="/">
             <Button className="w-full sm:w-auto">
               <House className="size-4" aria-hidden />
@@ -29,7 +29,7 @@ export default function NotFound() {
             </Button>
           </Link>
         </div>
-        <p className="mt-6 text-xs text-muted">Tip: today’s roll is waiting on the dashboard.</p>
+        <p className="mt-s-md text-xs text-muted">Tip: today’s roll is waiting on the dashboard.</p>
       </main>
     </div>
   );

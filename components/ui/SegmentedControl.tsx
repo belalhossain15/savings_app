@@ -35,7 +35,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
-      className={cn('inline-flex flex-wrap items-center gap-2', className)}
+      className={cn('inline-flex flex-wrap items-center gap-s-2xs', className)}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -48,8 +48,8 @@ export function SegmentedControl<T extends string>({
             disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full border px-3.5 py-1.5 text-center leading-tight transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50',
-              size === 'sm' ? 'min-h-8 text-xs' : 'min-h-10 px-4 text-sm',
+              'inline-flex min-w-0 flex-1 items-center justify-center gap-s-2xs rounded-full border px-s-sm py-s-2xs text-center leading-tight transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+              size === 'sm' ? 'min-h-11 text-xs' : 'min-h-11 px-s-sm text-sm',
               active
                 ? 'btn-3d btn-edge-ink border-transparent bg-ink font-bold text-bg'
                 : 'border-border-control bg-surface font-semibold text-muted hover:border-ink hover:text-ink',

@@ -30,7 +30,7 @@ export function MiniTable<T>({
               <th
                 key={column.key}
                 scope="col"
-                className={cn('whitespace-nowrap px-3.5 py-2.5 font-bold', column.align === 'end' && 'text-end')}
+                className={cn('whitespace-nowrap px-s-sm py-s-xs font-bold', column.align === 'end' && 'text-end')}
               >
                 {column.label}
               </th>
@@ -44,7 +44,7 @@ export function MiniTable<T>({
                 <td
                   key={column.key}
                   className={cn(
-                    'px-3.5 py-2.5 text-ink-soft',
+                    'px-s-sm py-s-xs text-ink-soft',
                     column.align === 'end' && 'text-end tabular-nums',
                   )}
                 >

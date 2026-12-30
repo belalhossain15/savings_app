@@ -41,13 +41,13 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
   return (
     <div>
       <div
-        className="no-scrollbar overflow-x-auto pb-1"
+        className="no-scrollbar overflow-x-auto pb-s-3xs"
         role="img"
         aria-label={`Savings heatmap for the last ${weeks.length} weeks: ${savedDays} saved days. Use the table view for exact daily values.`}
       >
         <div className="min-w-max">
           {/* Month labels */}
-          <div className="mb-1.5 flex gap-[3px] ps-[30px]">
+          <div className="mb-s-2xs flex gap-[3px] ps-[30px]">
             {weeks.map((week) => (
               <div key={week.weekStart} className="w-4 whitespace-nowrap text-[10px] font-medium leading-none text-muted">
                 {week.monthLabel ?? '\u00A0'}
@@ -56,7 +56,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
           </div>
           <div className="flex gap-[3px]">
             {/* Weekday labels */}
-            <div className="me-0.5 flex w-[26px] flex-col gap-[3px] pe-1">
+            <div className="me-0.5 flex w-[26px] flex-col gap-[3px] pe-s-3xs">
               {ROW_LABELS.map((label, index) => (
                 <span
                   key={index}
@@ -86,8 +86,8 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] font-medium text-muted">
-        <span className="inline-flex items-center gap-1.5">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-[11.5px] font-medium text-muted">
+        <span className="inline-flex items-center gap-s-2xs">
           Less
           <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
           <span className="size-3 rounded-[4px] bg-[var(--heat-1)]" aria-hidden />
@@ -95,11 +95,11 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
           <span className="size-3 rounded-[4px] bg-[var(--heat-3)]" aria-hidden />
           More
         </span>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-s-2xs">
           <span className="heat-pending size-3 rounded-[4px]" aria-hidden />
           Rolled, not confirmed
         </span>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-s-2xs">
           <span className="size-3 rounded-[4px] bg-surface-2" aria-hidden />
           No roll
         </span>

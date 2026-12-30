@@ -22,13 +22,13 @@ function Backdrop() {
 
 function FullScreenLoader({ label }: { label: string }) {
   return (
-    <div className="relative grid min-h-dvh place-items-center px-6">
+    <div className="relative grid min-h-dvh place-items-center px-s-md">
       <Backdrop />
-      <div className="relative z-10 flex flex-col items-center gap-4 text-center" role="status" aria-live="polite">
+      <div className="relative z-10 flex flex-col items-center gap-s-sm text-center" role="status" aria-live="polite">
         <LogoMark className="size-12" />
         <div>
           <p className="text-base font-extrabold tracking-tight text-ink">RollSave</p>
-          <p className="mt-1 text-[13px] text-muted">{label}</p>
+          <p className="mt-s-3xs text-[13px] text-muted">{label}</p>
         </div>
         <span className="block h-1.5 w-32 overflow-hidden rounded-full bg-surface-3">
           <span className="block h-full w-1/2 animate-loader-bar rounded-full bg-ink" />
@@ -40,19 +40,19 @@ function FullScreenLoader({ label }: { label: string }) {
 
 function ErrorScreen({ message, onRetry }: { message: string | null; onRetry: () => void }) {
   return (
-    <div className="relative grid min-h-dvh place-items-center px-4 py-10">
+    <div className="relative grid min-h-dvh place-items-center px-s-sm py-s-xl">
       <Backdrop />
-      <Card className="relative z-10 w-full max-w-md p-7 text-center">
+      <Card className="relative z-10 w-full max-w-md p-s-lg text-center">
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-danger-soft text-danger-strong">
           <TriangleAlert className="size-5" aria-hidden />
         </span>
-        <h1 className="mt-4 break-words text-balance text-2xl font-extrabold leading-tight tracking-tight text-ink">
+        <h1 className="mt-s-sm break-words text-balance text-2xl font-extrabold leading-tight tracking-tight text-ink">
           We couldn&apos;t load your savings
         </h1>
-        <Alert tone="danger" className="mt-4 text-start">
+        <Alert tone="danger" className="mt-s-sm text-start">
           {message ?? 'Something went wrong while reading the data saved in this browser.'}
         </Alert>
-        <Button className="mt-5 w-full" onClick={onRetry}>
+        <Button className="mt-s-md w-full" onClick={onRetry}>
           <RefreshCw className="size-4" aria-hidden />
           Try again
         </Button>
@@ -94,7 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <MobileTopBar />
           <main
             id="main-content"
-            className="mx-auto w-full max-w-[1040px] flex-1 px-4 pb-32 pt-5 sm:px-6 sm:pt-7 lg:px-10 lg:pb-14 lg:pt-10"
+            className="mx-auto w-full max-w-[1040px] flex-1 px-s-sm pb-32 pt-s-md sm:px-s-md sm:pt-s-lg lg:px-s-xl lg:pb-s-xl lg:pt-s-xl"
           >
             <div key={pathname} className="page-enter">
               {children}

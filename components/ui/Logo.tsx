@@ -43,11 +43,11 @@ export function Logo({
   wordClassName?: string;
 }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span className={cn('inline-flex items-center gap-s-xs', className)}>
       <LogoMark className={markClassName} />
       <span className="flex flex-col leading-none">
         <span className={cn('text-[20px] font-extrabold tracking-tight text-ink', wordClassName)}>RollSave</span>
-        {showTagline ? <span className="mt-1 text-[11px] text-muted">Roll. Save. Repeat.</span> : null}
+        {showTagline ? <span className="mt-s-3xs text-[11px] text-muted">Roll. Save. Repeat.</span> : null}
       </span>
     </span>
   );

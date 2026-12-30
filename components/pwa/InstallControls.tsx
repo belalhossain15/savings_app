@@ -52,14 +52,14 @@ export function InstallAppRow() {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3">
+    <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-start gap-s-xs">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-ink-soft" aria-hidden>
           <Smartphone className="size-[18px]" />
         </span>
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-ink">Install the app</p>
-          <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-s-2xs text-[13px] leading-relaxed text-muted">{description}</p>
         </div>
       </div>
       {canInstall && !installed ? (

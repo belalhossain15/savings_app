@@ -151,23 +151,23 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       tone="warning"
     >
       {/* Honest status of reminder delivery */}
-      <div className="flex items-start gap-3 rounded-2xl bg-surface-2 p-4">
+      <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-warning-soft text-warning-strong">
           <Smartphone className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-s-2xs">
             <p className="break-words text-sm font-semibold text-ink">Reminders on this device</p>
             <Badge tone="warning">Not sending yet</Badge>
           </div>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted">
+          <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
             Your schedule is saved, but this version doesn’t send notifications yet. It will work once delivery is
             added.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <SettingRow
           title="Daily reminder"
           description="Shared by the daily roll and 365-Day Challenge."
@@ -175,7 +175,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Reminder enabled" />
         </SettingRow>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-s-sm sm:grid-cols-2">
           <Field label="Reminder time" htmlFor={primaryTimeId} hint="In your profile timezone.">
             <Input
               id={primaryTimeId}
@@ -187,9 +187,9 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             />
           </Field>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-s-2xs">
             <span className="break-words text-sm font-semibold text-ink">Second reminder (optional)</span>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-s-xs">
               <Switch
                 checked={secondaryEnabled}
                 onCheckedChange={setSecondaryEnabled}
@@ -229,7 +229,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           <p className="break-words text-sm font-semibold text-ink" id="reminder-days-label">
             Days {frequency === 'custom' ? '' : '(from preset)'}
           </p>
-          <div role="group" aria-labelledby="reminder-days-label" className="mt-2 flex flex-wrap gap-2">
+          <div role="group" aria-labelledby="reminder-days-label" className="mt-s-2xs flex flex-wrap gap-s-2xs">
             {ALL_DAYS.map((day) => {
               const selected = days.includes(day);
               const interactive = enabled && frequency === 'custom';
@@ -242,7 +242,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
                   disabled={!interactive}
                   onClick={() => toggleDay(day)}
                   className={cn(
-                    'min-h-10 min-w-[46px] rounded-full border px-2.5 py-1.5 text-xs font-medium leading-tight transition-colors',
+                    'min-h-11 min-w-12 rounded-full border px-s-xs py-s-2xs text-xs font-medium leading-tight transition-colors',
                     selected
                       ? interactive
                         ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
@@ -256,14 +256,14 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
               );
             })}
           </div>
-          <p className="mt-2 text-[12.5px] text-muted">
+          <p className="mt-s-2xs text-[12.5px] text-muted">
             {frequency === 'custom'
               ? 'Tap days to switch them on or off.'
               : 'Choose Custom days to pick individual days.'}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
+        <div className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
           <span className="font-medium text-ink">Schedule preview: </span>
           {summary}
         </div>
@@ -274,9 +274,9 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           </p>
         ) : null}
 
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex flex-col-reverse gap-s-2xs sm:flex-row sm:items-center sm:justify-end">
           {!dirty ? (
-            <span className="inline-flex items-start gap-1.5 text-xs font-medium leading-snug text-muted sm:me-auto">
+            <span className="inline-flex items-start gap-s-2xs text-xs font-medium leading-snug text-muted sm:me-auto">
               <Info className="size-3.5" aria-hidden />
               {enabled ? 'Schedule saved — nothing to update.' : 'Reminders are off.'}
             </span>

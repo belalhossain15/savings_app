@@ -209,7 +209,7 @@ export function DataSection() {
       title="Your data"
       description="Export a backup or CSV. Imports are validated before anything changes."
     >
-      <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
+      <p className="rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
         Stored on this device right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
         {rolls.length === 1 ? 'roll' : 'rolls'}, <span className="font-medium text-ink-soft">{confirmedCount}</span>{' '}
         confirmed {confirmedCount === 1 ? 'saving' : 'savings'},{' '}
@@ -220,9 +220,9 @@ export function DataSection() {
       </p>
 
       {/* Export */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4">
-          <div className="flex items-center gap-2.5">
+      <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+          <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileSpreadsheet className="size-[18px]" aria-hidden />
             </span>
@@ -238,8 +238,8 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm">
+          <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Target className="size-[18px]" aria-hidden />
             </span>
@@ -259,8 +259,8 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
+          <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileJson className="size-[18px]" aria-hidden />
             </span>
@@ -278,11 +278,11 @@ export function DataSection() {
       </div>
 
       {/* Import */}
-      <div className="rounded-2xl bg-surface-2 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-2xl bg-surface-2 p-s-sm">
+        <div className="flex flex-col gap-s-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">Import JSON backup</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
               Validated before merging. Existing records are never overwritten, so it’s safe to restore an old backup
               or move devices.
             </p>
@@ -307,8 +307,8 @@ export function DataSection() {
         </div>
 
         {importErrors ? (
-          <Alert tone="danger" title="That backup could not be imported" className="mt-4">
-            <ul className="list-disc space-y-1 ps-4">
+          <Alert tone="danger" title="That backup could not be imported" className="mt-s-sm">
+            <ul className="list-disc space-y-s-3xs ps-s-sm">
               {importErrors.map((message, index) => (
                 <li key={index}>{message}</li>
               ))}
@@ -316,7 +316,7 @@ export function DataSection() {
             <button
               type="button"
               onClick={() => setImportErrors(null)}
-              className="mt-2 rounded-lg text-xs font-medium text-danger-strong underline underline-offset-2"
+              className="mt-s-2xs inline-flex min-h-11 items-center rounded-lg px-s-2xs text-xs font-medium text-danger-strong underline underline-offset-2"
             >
               Dismiss
             </button>
@@ -324,7 +324,7 @@ export function DataSection() {
         ) : null}
 
         {lastImport ? (
-          <Alert tone="success" title="Import finished" className="mt-4">
+          <Alert tone="success" title="Import finished" className="mt-s-sm">
             <p>
               Added {lastImport.rollsImported} {lastImport.rollsImported === 1 ? 'roll' : 'rolls'},{' '}
               {lastImport.transactionsImported} {lastImport.transactionsImported === 1 ? 'saving' : 'savings'},{' '}
@@ -343,14 +343,14 @@ export function DataSection() {
       </div>
 
       {/* Reset local data */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 p-s-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-s-xs">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-soft text-danger-strong">
             <ShieldAlert className="size-5" aria-hidden />
           </span>
           <div className="min-w-0">
             <p className="break-words text-sm font-semibold text-ink">Clear all local data</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
               Deletes every roll, saving, 365 Challenge record, setting and audit entry on this device, then starts
               fresh. Download a backup first if you want to keep anything.
             </p>
@@ -378,34 +378,34 @@ export function DataSection() {
         }
       >
         {previewInfo ? (
-          <div className="flex flex-col gap-4">
-            <dl className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl bg-surface-2 p-3.5">
+          <div className="flex flex-col gap-s-sm">
+            <dl className="grid grid-cols-2 gap-s-xs">
+              <div className="rounded-2xl bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Rolls in file</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink">{previewInfo.rolls}</dd>
+                <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.rolls}</dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-3.5">
+              <div className="rounded-2xl bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Dice savings in file</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink">{previewInfo.savings}</dd>
+                <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.savings}</dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-3.5">
+              <div className="rounded-2xl bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">365 Challenge savings in file</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink">{previewInfo.challengeSavings}</dd>
-                <dd className="mt-1 text-[12px] leading-snug text-muted">
+                <dd className="mt-s-3xs text-xl font-semibold text-ink">{previewInfo.challengeSavings}</dd>
+                <dd className="mt-s-3xs text-[12px] leading-snug text-muted">
                   {previewInfo.challengeRounds} {previewInfo.challengeRounds === 1 ? 'round' : 'rounds'} ·{' '}
                   {formatBDT(previewInfo.challengeTotalMinor)}
                 </dd>
               </div>
-              <div className="rounded-2xl bg-surface-2 p-3.5">
+              <div className="rounded-2xl bg-surface-2 p-s-sm">
                 <dt className="text-xs text-muted">Dice roll date range</dt>
-                <dd className="mt-1 text-sm font-medium text-ink">
+                <dd className="mt-s-3xs text-sm font-medium text-ink">
                   {previewInfo.firstDate && previewInfo.lastDate
                     ? previewInfo.firstDate === previewInfo.lastDate
                       ? formatDateMedium(previewInfo.firstDate)
                       : `${formatDateMedium(previewInfo.firstDate)} – ${formatDateMedium(previewInfo.lastDate)}`
                     : 'No rolls in this file'}
                 </dd>
-                <dd className="mt-1 text-[13px] text-muted">
+                <dd className="mt-s-3xs text-[13px] text-muted">
                   Saved value in file: {formatBDT(previewInfo.totalMinor)} · made by {previewInfo.savedBy} (
                   {previewInfo.sourceTimezone})
                 </dd>
@@ -413,7 +413,7 @@ export function DataSection() {
             </dl>
 
             <Alert tone="info" title="How merging works">
-              <ul className="list-disc space-y-1 ps-4 text-[13px]">
+              <ul className="list-disc space-y-s-3xs ps-s-sm text-[13px]">
                 <li>Rolls are added only for dates you don’t already have; existing rolls are never replaced.</li>
                 <li>A dice saving is added only for a roll from the file with no confirmed saving yet.</li>
                 <li>
@@ -425,7 +425,7 @@ export function DataSection() {
               </ul>
             </Alert>
 
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-s-2xs sm:flex-row sm:justify-end">
               <Button variant="secondary" onClick={() => setImportPreview(null)} disabled={importBusy}>
                 Cancel
               </Button>
@@ -454,7 +454,7 @@ export function DataSection() {
           </span>
         }
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-s-sm">
           <Alert tone="danger" title="This cannot be undone">
             <p>
               All rolls, confirmed savings, 365 Challenge records, audit entries and settings on this device are
@@ -462,7 +462,7 @@ export function DataSection() {
               and download a JSON backup first.
             </p>
           </Alert>
-          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-s-2xs sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={() => setClearOpen(false)} disabled={clearing}>
               Cancel
             </Button>

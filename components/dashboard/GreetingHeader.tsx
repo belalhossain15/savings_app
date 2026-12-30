@@ -20,8 +20,8 @@ export function GreetingHeader({
   const greeting = greetingForMinutes(minutesInTimeZone(timeZone));
 
   return (
-    <header className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-3">
+    <header className="flex flex-col gap-s-2xs">
+      <div className="flex items-center justify-between gap-s-xs">
         <p className="min-w-0 break-words text-[13px] font-bold leading-snug text-muted">{formatDateFull(today)}</p>
         <motion.span
           key={currentStreak}
@@ -29,7 +29,7 @@ export function GreetingHeader({
           animate={{ opacity: 1, scale: 1 }}
           whileTap={{ scale: 0.94, rotate: -2 }}
           transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-card px-3.5 py-2 text-xs font-extrabold text-primary shadow-card"
+          className="inline-flex shrink-0 items-center gap-s-2xs rounded-full bg-ink-card px-s-sm py-s-2xs text-xs font-extrabold text-primary shadow-card"
           title="Consecutive days with a confirmed saving"
         >
           <Flame className="size-3.5" strokeWidth={2.6} aria-hidden />

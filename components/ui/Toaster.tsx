@@ -18,7 +18,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[130] flex flex-col items-center gap-2 px-4 lg:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[130] flex flex-col items-center gap-s-2xs px-s-sm lg:bottom-6"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => {
@@ -32,15 +32,15 @@ export function Toaster() {
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               role={toast.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-full bg-ink-card py-2.5 pe-3 ps-5 text-start text-sm font-semibold text-on-ink-card shadow-float"
+              className="pointer-events-auto flex w-full max-w-md items-center gap-s-xs rounded-full bg-ink-card py-s-3xs pe-s-3xs ps-s-md text-start text-sm font-semibold text-on-ink-card shadow-float"
             >
               <Icon className="size-[18px] shrink-0 text-primary" aria-hidden />
-              <span className="min-w-0 flex-1 py-1 leading-snug">{toast.message}</span>
+              <span className="min-w-0 flex-1 py-s-3xs leading-snug">{toast.message}</span>
               <button
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => dismissToast(toast.id)}
-                className="grid size-8 shrink-0 place-items-center rounded-full text-on-ink-card-muted transition-colors hover:bg-ink-card-fill hover:text-on-ink-card focus-visible:outline-ring-on-dark"
+                className="-my-s-2xs grid size-11 shrink-0 place-items-center rounded-full text-on-ink-card-muted transition-colors hover:bg-ink-card-fill hover:text-on-ink-card focus-visible:outline-ring-on-dark"
               >
                 <X className="size-4" aria-hidden />
               </button>

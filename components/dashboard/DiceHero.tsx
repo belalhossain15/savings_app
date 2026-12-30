@@ -114,8 +114,8 @@ export function DiceHero({
       : 'Tap the die to roll';
 
   return (
-    <section aria-labelledby="dice-hero-heading" className="dice-hero px-5 pb-6 pt-5 sm:p-8 lg:p-10">
-      <div className="flex flex-col items-center gap-4 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
+    <section aria-labelledby="dice-hero-heading" className="dice-hero px-s-md pb-s-md pt-s-md sm:p-s-lg lg:p-s-xl">
+      <div className="flex flex-col items-center gap-s-sm lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-s-xl">
         {/* The die */}
         <div className="order-1 flex flex-col items-center justify-center lg:order-2">
           <motion.button
@@ -140,7 +140,7 @@ export function DiceHero({
               label={undefined}
             />
           </motion.button>
-          <p className="mt-0.5 text-[13px] font-bold text-on-ink-card-muted">{diceCaption}</p>
+          <p className="mt-s-3xs text-[13px] font-bold text-on-ink-card-muted">{diceCaption}</p>
         </div>
 
         {/* Copy + actions */}
@@ -151,16 +151,16 @@ export function DiceHero({
           >
             {heading}
           </h2>
-          <p className="mt-2.5 max-w-sm break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
+          <p className="mt-s-xs max-w-sm break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
 
           {atRisk ? (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink-card-fill px-3.5 py-2 text-start text-[13px] font-bold text-on-ink-card-warning">
+            <p className="mt-s-sm inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-sm py-s-2xs text-start text-[13px] font-bold text-on-ink-card-warning">
               <TriangleAlert className="size-4 shrink-0" aria-hidden />
               You missed yesterday — save today to start a fresh streak.
             </p>
           ) : null}
 
-          <div className="mt-5 flex w-full flex-col items-center gap-2 lg:w-auto lg:items-start">
+          <div className="mt-s-md flex w-full flex-col items-center gap-s-2xs lg:w-auto lg:items-start">
             {rolling ? (
               <Button size="lg" loading className="w-full sm:w-auto">
                 Rolling…

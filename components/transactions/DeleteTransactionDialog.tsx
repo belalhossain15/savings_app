@@ -86,7 +86,7 @@ function DeleteTransactionForm({
         </span>
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <Alert tone="warning" title="This reduces your totals">
           <p>
             {formatBDT(transaction.amountMinor)} is removed from your total, streak and charts. The roll for{' '}
@@ -106,7 +106,7 @@ function DeleteTransactionForm({
           />
         </Field>
 
-        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-s-2xs pt-s-3xs sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onClose} disabled={deleting}>
             Keep saving
           </Button>

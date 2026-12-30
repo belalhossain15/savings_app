@@ -20,11 +20,12 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'min-h-9 gap-1.5 rounded-full px-4 py-1.5 text-[13px] leading-tight',
-  md: 'min-h-11 gap-2 rounded-full px-5 py-2 text-sm leading-tight',
-  lg: 'min-h-[54px] gap-2.5 rounded-full px-7 py-3 text-[15px] leading-tight',
-  icon: 'size-10 rounded-full',
-  'icon-sm': 'size-9 rounded-full',
+  // Touch targets: compact buttons still keep a 44px (min-h-11) hit area.
+  sm: 'min-h-11 gap-s-2xs rounded-full px-s-sm py-s-2xs text-[13px] leading-tight',
+  md: 'min-h-11 gap-s-2xs rounded-full px-s-md py-s-2xs text-sm leading-tight',
+  lg: 'min-h-[54px] gap-s-xs rounded-full px-s-lg py-s-xs text-[15px] leading-tight',
+  icon: 'size-12 rounded-full',
+  'icon-sm': 'size-11 rounded-full',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

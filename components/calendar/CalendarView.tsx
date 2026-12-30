@@ -84,12 +84,12 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
       disabled={!interactive}
       aria-label={cellAriaLabel(cell)}
       className={cn(
-        'group relative flex min-h-[76px] flex-col items-center justify-between gap-1 rounded-[18px] border p-1.5 text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-2.5 sm:text-start',
+        'group relative flex min-h-[76px] w-full min-w-0 flex-col items-center justify-between gap-s-3xs rounded-[18px] border p-s-2xs text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-s-xs sm:text-start',
         variant,
         interactive && 'cursor-pointer active:scale-[0.98]',
       )}
     >
-      <span className="flex w-full items-center justify-between gap-1">
+      <span className="flex w-full items-center justify-between gap-s-3xs">
         <span
           className={cn(
             'grid size-6 place-items-center rounded-full text-[13px] font-semibold leading-none',
@@ -103,7 +103,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         ) : null}
       </span>
 
-      <span className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-1">
+      <span className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-s-3xs">
         {cell.state === 'completed' && cell.roll && cell.txn ? (
           <>
             <DiceGlyph value={cell.roll.diceResult} className="size-6 sm:size-7" />
@@ -118,9 +118,9 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
             <span className="text-[10px] font-medium text-warning-strong sm:text-[11.5px]">Pending</span>
           </>
         ) : cell.state === 'missed' ? (
-          <span className="w-full text-[10px] font-medium text-muted sm:text-[11.5px]">Missed</span>
+          <span className="w-full break-words text-[10px] font-medium leading-tight text-muted sm:text-[11.5px]">Missed</span>
         ) : cell.state === 'not_rolled' ? (
-          <span className="w-full text-[11px] font-semibold text-ink sm:text-[12px]">Roll today</span>
+          <span className="w-full break-words text-[11px] font-semibold leading-tight text-ink sm:text-[12px]">Roll today</span>
         ) : null}
       </span>
     </button>
@@ -139,12 +139,12 @@ function MonthStat({
   tone?: 'accent' | 'primary' | 'warning' | 'danger';
 }) {
   return (
-    <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
-      <div className="flex items-center gap-3">
+    <div className="card-3d rounded-[26px] border border-border bg-surface p-s-sm sm:p-s-md">
+      <div className="flex items-center gap-s-xs">
         <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
         <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
-      <p className="mt-3.5 break-words text-[22px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[26px]">{value}</p>
+      <p className="mt-s-sm break-words text-[22px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[26px]">{value}</p>
     </div>
   );
 }
@@ -196,21 +196,21 @@ export function CalendarView() {
   }
 
   return (
-    <div className="flex flex-col gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="Calendar"
         subtitle="Tap any day to confirm a pending roll, edit or delete a saving, or view its audit trail."
       />
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-s-xs sm:gap-s-sm lg:grid-cols-4">
         <MonthStat icon={Wallet} tone="accent" label="Saved this month" value={formatBDT(summary.savedMinor)} />
         <MonthStat icon={CalendarCheck} tone="primary" label="Days saved" value={String(summary.completedDays)} />
         <MonthStat icon={Hourglass} tone="warning" label="Pending rolls" value={String(summary.pendingDays)} />
         <MonthStat icon={CalendarX} tone="danger" label="Missed days" value={String(summary.missedDays)} />
       </div>
 
-      <Card className="p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
+      <Card className="p-s-xs sm:p-s-md">
+        <div className="flex items-center justify-between gap-s-xs">
           <IconButton
             label="Previous month"
             variant="secondary"
@@ -220,7 +220,7 @@ export function CalendarView() {
           >
             <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden />
           </IconButton>
-          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-s-2xs">
             <h2
               className="min-w-0 break-words text-center text-xl font-extrabold tracking-tight text-ink sm:text-2xl"
               aria-live="polite"
@@ -244,12 +244,12 @@ export function CalendarView() {
           </IconButton>
         </div>
 
-        <div className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2" role="grid" aria-label={`${formatMonthYear(activeMonthKey)} calendar`}>
+        <div className="mt-s-sm grid grid-cols-7 gap-s-3xs sm:mt-s-md sm:gap-s-2xs" role="grid" aria-label={`${formatMonthYear(activeMonthKey)} calendar`}>
           {WEEKDAY_SHORT_MON.map((label) => (
             <div
               key={label}
               role="columnheader"
-              className="pb-1 text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:ps-1 sm:text-start sm:text-[11px]"
+              className="pb-s-3xs text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:ps-s-3xs sm:text-start sm:text-[11px]"
             >
               <span className="sm:hidden">{label.slice(0, 1)}</span>
               <span className="hidden sm:inline">{label}</span>
@@ -266,27 +266,27 @@ export function CalendarView() {
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-border pt-4 text-[11.5px] font-medium text-muted">
-          <span className="inline-flex items-center gap-2">
+        <div className="mt-s-md flex flex-wrap items-center gap-x-s-sm gap-y-s-xs border-t border-border pt-s-sm text-[11.5px] font-medium text-muted">
+          <span className="inline-flex items-center gap-s-2xs">
             <span className="size-3 rounded-[5px] border border-accent-strong bg-accent-soft" aria-hidden />
             Saved
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-s-2xs">
             <span className="size-3 rounded-[5px] border border-dashed border-warning-strong bg-warning-soft" aria-hidden />
             Pending roll
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-s-2xs">
             <span className="size-3 rounded-[5px] border border-dashed border-border-control" aria-hidden />
             Missed
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-s-2xs">
             <span className="size-3 rounded-[5px] border border-primary-ink bg-primary-soft" aria-hidden />
             Today, not rolled
           </span>
         </div>
       </Card>
 
-      <div className="flex items-start gap-2.5 px-1 text-[13px] leading-relaxed text-muted">
+      <div className="flex items-start gap-s-xs px-s-3xs text-[13px] leading-relaxed text-muted">
         <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
           Dates use your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). Pending

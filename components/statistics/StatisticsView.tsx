@@ -216,13 +216,13 @@ export function StatisticsView() {
   ];
 
   return (
-    <div className="flex flex-col gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="Statistics"
         subtitle="Confirmed savings only. Pending and deleted savings are excluded."
       />
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-s-xs sm:gap-s-sm lg:grid-cols-3">
         {kpis.map((kpi) => (
           <StatTile
             key={kpi.label}
@@ -238,14 +238,14 @@ export function StatisticsView() {
       </div>
 
       {/* Monthly bars */}
-      <Card className="p-5 sm:p-6">
+      <Card className="p-s-md sm:p-s-md">
         <CardTitle
           icon={ChartColumn}
           title="Monthly savings"
           description="Confirmed savings for each of the last 12 months"
           action={<ChartViewToggle value={monthlyView} onChange={setMonthlyView} />}
         />
-        <div className="mt-5">
+        <div className="mt-s-md">
           {monthlyView === 'chart' ? (
             <MonthlyBarChart data={monthly} />
           ) : (
@@ -257,12 +257,12 @@ export function StatisticsView() {
             />
           )}
         </div>
-        <p className="mt-3 text-xs text-muted">The current month is highlighted; earlier months are faded.</p>
+        <p className="mt-s-xs text-xs text-muted">The current month is highlighted; earlier months are faded.</p>
       </Card>
 
-      <div className="grid gap-5 xl:grid-cols-2 xl:gap-6">
+      <div className="grid gap-s-md xl:grid-cols-2 xl:gap-s-lg">
         {/* Daily area */}
-        <Card className="p-5 sm:p-6">
+        <Card className="p-s-md sm:p-s-md">
           <CardTitle
             icon={ChartLine}
             title="Daily savings"
@@ -270,7 +270,7 @@ export function StatisticsView() {
             tone="accent"
             action={<ChartViewToggle value={dailyView} onChange={setDailyView} />}
           />
-          <div className="mt-5">
+          <div className="mt-s-md">
             {dailyView === 'chart' ? (
               <DailyAreaChart data={daily} />
             ) : (
@@ -282,13 +282,13 @@ export function StatisticsView() {
               />
             )}
           </div>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-s-xs text-xs text-muted">
             30-day total: <span className="font-semibold text-ink">{formatBDT(daily.reduce((sum, point) => sum + point.totalMinor, 0))}</span>
           </p>
         </Card>
 
         {/* Weekly comparison */}
-        <Card className="p-5 sm:p-6">
+        <Card className="p-s-md sm:p-s-md">
           <CardTitle
             icon={Activity}
             title="Weekly comparison"
@@ -296,7 +296,7 @@ export function StatisticsView() {
             tone="warning"
             action={<ChartViewToggle value={weeklyView} onChange={setWeeklyView} />}
           />
-          <div className="mt-5">
+          <div className="mt-s-md">
             {weeklyView === 'chart' ? (
               <WeeklyBarChart data={weekly} averageMinor={weeklyAverageMinor} />
             ) : (
@@ -308,10 +308,10 @@ export function StatisticsView() {
               />
             )}
           </div>
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-s-xs text-xs text-muted">
             {weeklyAverageMinor > 0 ? (
               <>
-                <span className="me-1 inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning-strong align-middle" aria-hidden />
+                <span className="me-s-3xs inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning-strong align-middle" aria-hidden />
                 8-week average: <span className="font-semibold text-ink">{formatBDT(weeklyAverageMinor)}</span> · this week:{' '}
                 <span className="font-semibold text-ink">{formatBDT(stats.thisWeekMinor)}</span>
               </>
@@ -323,14 +323,14 @@ export function StatisticsView() {
       </div>
 
       {/* Heatmap */}
-      <Card className="p-5 sm:p-6">
+      <Card className="p-s-md sm:p-s-md">
         <CardTitle
           icon={Grid3x3}
           title="Consistency heatmap"
           description="Last 26 weeks · each square is a day; darker means more saved"
           action={<ChartViewToggle value={heatView} onChange={setHeatView} />}
         />
-        <div className="mt-5">
+        <div className="mt-s-md">
           {heatView === 'chart' ? (
             <Heatmap weeks={heatWeeks} />
           ) : (
@@ -342,7 +342,7 @@ export function StatisticsView() {
             />
           )}
         </div>
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-s-xs text-xs text-muted">
           Today is <span className="font-medium text-ink-soft">{formatDateFull(today)}</span>. An outline marks today&apos;s
           square; hatched squares were rolled but not confirmed.
         </p>

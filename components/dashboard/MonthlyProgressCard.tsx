@@ -25,7 +25,7 @@ export function MonthlyProgressCard({
   const trend = stats.monthTrendPct;
 
   return (
-    <Card className={`flex h-full flex-col p-5 sm:p-6 ${className ?? ''}`}>
+    <Card className={`flex h-full flex-col p-s-md sm:p-s-md ${className ?? ''}`}>
       <CardTitle
         icon={CalendarDays}
         title="This month"
@@ -47,15 +47,15 @@ export function MonthlyProgressCard({
         }
       />
 
-      <div className="mt-5 flex flex-1 flex-col justify-center">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="mt-s-md flex flex-1 flex-col justify-center">
+        <div className="flex flex-wrap items-end justify-between gap-s-xs">
           <div className="min-w-0">
             <p className="text-[13px] text-muted">Saved this month</p>
-            <p className="mt-1.5 break-words text-[32px] font-extrabold leading-[1.05] tracking-tight text-ink">
+            <p className="mt-s-2xs break-words text-[32px] font-extrabold leading-[1.05] tracking-tight text-ink">
               {formatBDT(stats.thisMonthMinor)}
             </p>
           </div>
-          <p className="pb-1 text-end text-[13px] leading-snug text-muted">
+          <p className="pb-s-3xs text-end text-[13px] leading-snug text-muted">
             <span className="font-bold text-ink">{stats.monthCompletedDays}</span> of {stats.monthElapsedDays} days
             <br />
             saved so far
@@ -67,9 +67,9 @@ export function MonthlyProgressCard({
           tone="primary"
           size="md"
           label="Days saved this month"
-          className="mt-4"
+          className="mt-s-sm"
         />
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted">
+        <div className="mt-s-xs flex flex-wrap items-center justify-between gap-x-s-xs gap-y-s-3xs text-xs text-muted">
           <span>{pct}% of days elapsed</span>
           <span className="text-end">
             {daysLeft === 0

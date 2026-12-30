@@ -69,7 +69,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
       title="Savings multiplier"
       description="Multiplies each dice roll to set your daily savings target."
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-md" noValidate>
         <Field
           label="Multiplier (BDT)"
           htmlFor={inputId}
@@ -104,12 +104,12 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
 
         <div>
           <p className="break-words text-sm font-semibold text-ink">Roll values at this multiplier</p>
-          <p className="mt-0.5 text-[13px] text-muted">Dice roll × multiplier = target amount</p>
-          <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          <p className="mt-s-2xs text-[13px] text-muted">Dice roll × multiplier = target amount</p>
+          <ul className="mt-s-xs grid grid-cols-3 gap-s-2xs sm:grid-cols-6">
             {DICE_VALUES.map((dice) => (
               <li
                 key={dice}
-                className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface-2 px-2 py-3 text-center"
+                className="flex flex-col items-center gap-s-2xs rounded-2xl bg-surface-2 px-s-2xs py-s-xs text-center"
               >
                 <DiceGlyph value={dice} className="size-8" />
                 <span className="text-[11px] text-muted">Roll {dice}</span>
@@ -121,7 +121,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
           </ul>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>
             Changes apply to <span className="font-semibold text-ink-soft">future rolls</span> only. Past rolls keep the

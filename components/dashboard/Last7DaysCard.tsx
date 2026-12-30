@@ -36,7 +36,7 @@ function DayTile({
   return (
     <li
       className={cn(
-        'flex min-w-0 flex-col items-center gap-1 rounded-[18px] border px-0 py-2.5 text-center transition-colors',
+        'flex min-w-0 flex-col items-center gap-s-3xs rounded-[18px] border px-0 py-s-xs text-center transition-colors',
         completed && 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]',
         pending && 'border-dashed border-warning-strong bg-warning-soft',
         missed && 'border-dashed border-border-control',
@@ -96,7 +96,7 @@ export function Last7DaysCard({
   const pendingCount = points.filter((point) => point.state === 'pending').length;
 
   return (
-    <Card className={`flex h-full flex-col p-5 sm:p-6 ${className ?? ''}`}>
+    <Card className={`flex h-full flex-col p-s-md sm:p-s-md ${className ?? ''}`}>
       <CardTitle
         icon={CalendarClock}
         title="Last 7 days"
@@ -105,7 +105,7 @@ export function Last7DaysCard({
         action={
           <Link
             href="/history"
-            className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             History
             <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
@@ -113,18 +113,18 @@ export function Last7DaysCard({
         }
       />
 
-      <ol className="mt-5 grid flex-1 grid-cols-7 gap-1.5 sm:gap-2">
+      <ol className="mt-s-md grid flex-1 grid-cols-7 gap-s-2xs sm:gap-s-2xs">
         {points.map((point) => (
           <DayTile key={point.date} point={point} today={today} roll={rollByDate.get(point.date) ?? null} />
         ))}
       </ol>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border pt-3.5 text-xs font-semibold text-muted">
-        <span className="inline-flex items-center gap-1.5">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs border-t border-border pt-s-sm text-xs font-semibold text-muted">
+        <span className="inline-flex items-center gap-s-2xs">
           <CircleCheck className="size-3.5 text-accent-strong" aria-hidden />
           {completedCount} saved
         </span>
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex items-center gap-s-2xs">
           <Hourglass className="size-3.5 text-warning-strong" aria-hidden />
           {pendingCount} pending
         </span>

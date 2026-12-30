@@ -41,10 +41,10 @@ export function ChallengeAuditDialog({
           icon={History}
           title="No history yet"
           description="Changes to this challenge saving will appear here."
-          className="py-6"
+          className="py-s-md"
         />
       ) : (
-        <div className="max-h-[60vh] overflow-y-auto pe-1">
+        <div className="max-h-[60vh] overflow-y-auto pe-s-3xs">
           <ChallengeAuditTimeline logs={logs} timeZone={timeZone} />
         </div>
       )}

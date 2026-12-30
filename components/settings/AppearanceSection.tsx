@@ -72,7 +72,7 @@ export function AppearanceSection() {
         title="Sound effects"
         description="Dice roll, landing thud and confirm chime. Off by default."
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-s-2xs">
           <Button variant="secondary" size="sm" onClick={() => playConfirmSound()} aria-label="Play confirmation sound sample">
             <Play className="size-3.5" aria-hidden />
             Play sample

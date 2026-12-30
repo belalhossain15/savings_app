@@ -87,7 +87,7 @@ export function Modal({
     >
       <div className={cn('modal-panel', size === 'sm' ? 'sm:w-[min(92vw,380px)]' : '', SIZES[size])}>
         {title || !hideClose ? (
-          <div className="flex items-start gap-3 px-6 pb-2 pt-6">
+          <div className="flex items-start gap-s-xs px-s-md pb-s-2xs pt-s-md">
             {icon ? <div className="shrink-0">{icon}</div> : null}
             <div className="min-w-0 flex-1">
               {title ? (
@@ -96,21 +96,21 @@ export function Modal({
                 </h2>
               ) : null}
               {description ? (
-                <p id={descriptionId} className="mt-1 break-words text-pretty text-sm leading-relaxed text-muted">
+                <p id={descriptionId} className="mt-s-2xs break-words text-pretty text-sm leading-relaxed text-muted">
                   {description}
                 </p>
               ) : null}
             </div>
             {!hideClose ? (
-              <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-me-2 -mt-1.5">
+              <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-me-s-2xs -mt-s-2xs">
                 <X className="size-[18px]" aria-hidden />
               </IconButton>
             ) : null}
           </div>
         ) : null}
-        <div className="px-6 pb-6 pt-3">{children}</div>
+        <div className="px-s-md pb-s-md pt-s-xs">{children}</div>
         {footer ? (
-          <div className="flex flex-col-reverse gap-2 border-t border-border px-6 py-4 sm:flex-row sm:flex-wrap sm:justify-end">
+          <div className="flex flex-col-reverse gap-s-2xs border-t border-border px-s-md py-s-sm sm:flex-row sm:flex-wrap sm:justify-end">
             {footer}
           </div>
         ) : null}

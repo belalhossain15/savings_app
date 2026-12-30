@@ -19,7 +19,7 @@ export function AboutSection() {
     >
       <InstallAppRow />
 
-      <div className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-3.5 text-[13px] leading-relaxed text-ink-soft">
+      <div className="flex items-start gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-sm text-[13px] leading-relaxed text-ink-soft">
         <HardDrive className="mt-0.5 size-[18px] shrink-0 text-ink-soft" aria-hidden />
         <p>
           <span className="font-bold text-ink">Saved on this device.</span> Works fully offline with no account or

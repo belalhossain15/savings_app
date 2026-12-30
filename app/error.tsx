@@ -19,25 +19,25 @@ export default function GlobalRouteError({
   }, [error]);
 
   return (
-    <div className="grid min-h-dvh place-items-center px-4 py-10">
+    <div className="grid min-h-dvh place-items-center px-s-sm py-s-xl">
       <main id="main-content" className="w-full max-w-md">
         <span className="grid size-12 place-items-center rounded-full bg-surface-2 text-danger-strong">
           <TriangleAlert className="size-5" aria-hidden />
         </span>
-        <h1 className="mt-5 break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+        <h1 className="mt-s-md break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
           That roll didn’t land as expected
         </h1>
-        <p className="mt-3 break-words text-pretty text-sm leading-relaxed text-muted">
+        <p className="mt-s-xs break-words text-pretty text-sm leading-relaxed text-muted">
           An unexpected error interrupted this screen. Your saved rolls and settings are untouched. Try again — and if
           it keeps happening, reload the page.
         </p>
 
-        <Alert tone="danger" title="Error details" className="mt-5">
+        <Alert tone="danger" title="Error details" className="mt-s-md">
           <p className="break-words text-[13px]">{error.message || 'Unknown error'}</p>
-          {error.digest ? <p className="mt-1 font-mono text-[11px] text-muted">Reference: {error.digest}</p> : null}
+          {error.digest ? <p className="mt-s-3xs font-mono text-[11px] text-muted">Reference: {error.digest}</p> : null}
         </Alert>
 
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <div className="mt-s-md flex flex-col gap-s-xs sm:flex-row">
           <Button onClick={reset} className="w-full sm:w-auto">
             <RefreshCw className="size-4" aria-hidden />
             Try again

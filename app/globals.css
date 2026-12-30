@@ -222,6 +222,22 @@
   --coin-ink: #7a4a00;
 }
 
+/* RollSave spacing scale — one shared 4 / 8 / 12 / 16 / 24 / 32 / 40 step rhythm.
+   Rem-based so it follows the user's text size. Tokens use an `s-` prefix so
+   they never collide with Tailwind's container sizes (max-w-sm, max-w-md…).
+   Use these named tokens for layout spacing (p-s-sm, gap-s-md, mt-s-lg…) instead
+   of raw numeric utilities; keep half-steps (0.5 = 2px) only for optical nudges
+   such as icon alignment. */
+@theme {
+  --spacing-s-3xs: 0.25rem; /* 4  · icon gaps, tight inline pairs */
+  --spacing-s-2xs: 0.5rem;  /* 8  · related title + metadata, field label + control */
+  --spacing-s-xs: 0.75rem;  /* 12 · compact rows and control interiors */
+  --spacing-s-sm: 1rem;     /* 16 · mobile card padding, standard component gaps */
+  --spacing-s-md: 1.5rem;   /* 24 · separate cards / sections on mobile, desktop card padding */
+  --spacing-s-lg: 2rem;     /* 32 · independent sections on desktop */
+  --spacing-s-xl: 2.5rem;   /* 40 · desktop page gutter, hero and empty states */
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

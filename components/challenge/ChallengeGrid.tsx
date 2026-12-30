@@ -39,7 +39,7 @@ export function ChallengeGrid({
   }
 
   return (
-    <Card id="challenge-grid" className="p-4 sm:p-5">
+    <Card id="challenge-grid" className="p-s-sm sm:p-s-md">
       <CardTitle
         icon={LayoutGrid}
         tone="primary"
@@ -52,8 +52,8 @@ export function ChallengeGrid({
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
-        <span className="inline-flex items-center gap-2">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-xs text-muted">
+        <span className="inline-flex items-center gap-s-2xs">
           <span
             aria-hidden
             className="grid size-5 place-items-center rounded-md border border-primary-ink bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
@@ -62,7 +62,7 @@ export function ChallengeGrid({
           </span>
           Saved &amp; struck off
         </span>
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex items-center gap-s-2xs">
           <span aria-hidden className="size-5 rounded-md border border-border-control bg-surface" />
           Not saved yet
         </span>
@@ -71,12 +71,12 @@ export function ChallengeGrid({
         </span>
       </div>
 
-      <p className="mt-3 text-[12.5px] leading-relaxed text-muted">{hint}</p>
+      <p className="mt-s-xs text-[12.5px] leading-relaxed text-muted">{hint}</p>
 
       <div
         role="group"
         aria-label="Amounts from ৳1 to ৳365"
-        className="mt-3 grid grid-cols-10 gap-1 sm:grid-cols-[repeat(15,minmax(0,1fr))] sm:gap-1.5 lg:grid-cols-[repeat(20,minmax(0,1fr))]"
+        className="mt-s-xs grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs"
       >
         {CHALLENGE_365_NUMBERS.map((number) => {
           const saved = savedByNumber.get(number);
@@ -98,7 +98,7 @@ export function ChallengeGrid({
                 else if (canAddNumber) onAddNumber(number);
               }}
               className={cn(
-                'grid h-8 place-items-center rounded-[10px] border text-[11px] font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:h-9 sm:text-xs',
+                'grid min-h-11 place-items-center rounded-[10px] border px-s-3xs text-xs font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                 saved
                   ? 'border-primary-ink bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
                   : canAddNumber

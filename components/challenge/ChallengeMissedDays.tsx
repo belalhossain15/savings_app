@@ -29,7 +29,7 @@ export function ChallengeMissedDays({
   const hiddenCount = missedDates.length - visible.length;
 
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="p-s-sm sm:p-s-md">
       <CardTitle
         icon={CalendarClock}
         tone="warning"
@@ -42,19 +42,19 @@ export function ChallengeMissedDays({
         }
       />
 
-      <ul className="mt-4 flex flex-col gap-2">
+      <ul className="mt-s-sm flex flex-col gap-s-2xs">
         {visible.map((date) => (
           <li
             key={date}
-            className="flex flex-col gap-2.5 rounded-2xl bg-surface-2 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-s-xs rounded-2xl bg-surface-2 px-s-sm py-s-xs sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 items-center gap-s-xs">
               <span className="grid size-9 shrink-0 place-items-center rounded-[13px] bg-warning-soft text-warning-strong">
                 <Clock className="size-[18px]" aria-hidden />
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-tight text-ink">{formatDateMedium(date)}</p>
-                <p className="mt-0.5 text-xs text-muted">{weekdayLong(date)} · will be marked as late</p>
+                <p className="mt-s-2xs text-xs text-muted">{weekdayLong(date)} · will be marked as late</p>
               </div>
             </div>
             <Button
@@ -72,7 +72,7 @@ export function ChallengeMissedDays({
       </ul>
 
       {missedDates.length > INITIAL_VISIBLE ? (
-        <div className="mt-3 flex justify-center">
+        <div className="mt-s-xs flex justify-center">
           <Button variant="ghost" size="sm" onClick={() => setShowAll((value) => !value)}>
             {showAll ? 'Show fewer missed days' : `Show all ${missedDates.length} missed days`}
           </Button>
@@ -80,11 +80,11 @@ export function ChallengeMissedDays({
       ) : null}
 
       {remainingCount === 0 ? (
-        <p className="mt-3 text-xs leading-relaxed text-muted">
+        <p className="mt-s-xs text-xs leading-relaxed text-muted">
           All 365 amounts are already saved in this challenge.
         </p>
       ) : !showAll && hiddenCount > 0 ? (
-        <p className="mt-2 text-start text-xs text-muted">
+        <p className="mt-s-2xs text-start text-xs text-muted">
           {hiddenCount} more missed {hiddenCount === 1 ? 'day' : 'days'} hidden
         </p>
       ) : null}

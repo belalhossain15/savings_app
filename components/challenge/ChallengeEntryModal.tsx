@@ -141,17 +141,17 @@ function ChallengeEntryForm({
         </span>
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-        <dl className="flex flex-wrap items-stretch gap-2.5">
-          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-4 py-3">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
+        <dl className="flex flex-wrap items-stretch gap-s-xs">
+          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-s-sm py-s-xs">
             <dt className="text-xs font-semibold text-muted">Amount to save</dt>
-            <dd className="mt-1 text-[28px] font-extrabold leading-none tracking-tight text-ink tabular-nums">
+            <dd className="mt-s-3xs text-[28px] font-extrabold leading-none tracking-tight text-ink tabular-nums">
               {selectedNumber === null ? '—' : formatBDT(selectedNumber * 100)}
             </dd>
           </div>
-          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-4 py-3">
+          <div className="min-w-[140px] flex-1 rounded-2xl bg-surface-2 px-s-sm py-s-xs">
             <dt className="text-xs font-semibold text-muted">Saving day</dt>
-            <dd className="mt-1.5 text-sm font-bold leading-tight text-ink">
+            <dd className="mt-s-2xs text-sm font-bold leading-tight text-ink">
               {selectedDate === today ? 'Today' : 'Missed day'}
               <span className="block text-[13px] font-medium text-muted">{formatDateMedium(selectedDate)}</span>
             </dd>
@@ -165,7 +165,7 @@ function ChallengeEntryForm({
           <div
             role="group"
             aria-labelledby={numberLabelId}
-            className="mt-2 grid max-h-[228px] grid-cols-8 gap-1.5 overflow-y-auto rounded-2xl bg-surface-2 p-2.5 sm:grid-cols-12 md:grid-cols-14"
+            className="mt-s-2xs grid max-h-[264px] grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-s-2xs overflow-y-auto rounded-2xl bg-surface-2 p-s-xs"
           >
             {availableNumbers.map((number) => {
               const selected = number === selectedNumber;
@@ -180,7 +180,7 @@ function ChallengeEntryForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid h-8 place-items-center rounded-[10px] border text-[11.5px] font-bold tabular-nums transition-colors',
+                    'grid min-h-11 place-items-center rounded-[10px] border px-s-3xs text-xs font-bold tabular-nums transition-colors',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
@@ -244,7 +244,7 @@ function ChallengeEntryForm({
           once.
         </p>
 
-        <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-s-2xs pt-s-3xs sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onClose} disabled={saving}>
             Cancel
           </Button>

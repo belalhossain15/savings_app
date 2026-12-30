@@ -94,12 +94,12 @@ function SummaryChip({
   tone?: 'accent' | 'primary' | 'warning';
 }) {
   return (
-    <div className="card-3d rounded-[26px] border border-border bg-surface p-4 sm:p-5">
-      <div className="flex items-center gap-3">
+    <div className="card-3d rounded-[26px] border border-border bg-surface p-s-sm sm:p-s-md">
+      <div className="flex items-center gap-s-xs">
         <IconTile icon={Icon} tone={tone} className="size-9 rounded-[13px]" iconClassName="size-[18px]" />
         <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
-      <p className="mt-3.5 break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
+      <p className="mt-s-sm break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
     </div>
   );
 }
@@ -126,11 +126,11 @@ function HistoryRow({
   const completed = state === 'completed' && txn;
 
   return (
-    <li className="card-3d flex flex-col gap-3 rounded-[24px] border border-border bg-surface p-4 transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-4">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+    <li className="card-3d flex flex-col gap-s-xs rounded-[24px] border border-border bg-surface p-s-sm transition-colors hover:border-border-strong sm:flex-row sm:items-center sm:gap-s-sm">
+      <div className="flex min-w-0 flex-1 items-center gap-s-xs">
         <div
           className={cn(
-            'grid w-[52px] shrink-0 place-items-center rounded-2xl py-2',
+            'grid w-[52px] shrink-0 place-items-center rounded-2xl py-s-2xs',
             completed ? 'bg-primary-soft text-ink' : 'border border-dashed border-border-control text-muted',
           )}
         >
@@ -142,8 +142,8 @@ function HistoryRow({
           >
             {weekdayShort(roll.rollDate)}
           </span>
-          <span className="mt-1 text-xl font-semibold leading-none tracking-tight text-ink">{parts.day}</span>
-          <span className={cn('mt-1 text-[10px] font-medium leading-none', completed && 'text-ink-soft')}>
+          <span className="mt-s-3xs text-xl font-semibold leading-none tracking-tight text-ink">{parts.day}</span>
+          <span className={cn('mt-s-3xs text-[10px] font-medium leading-none', completed && 'text-ink-soft')}>
             {monthName(parts.month, true)}
           </span>
         </div>
@@ -151,7 +151,7 @@ function HistoryRow({
         <DiceGlyph value={roll.diceResult} className="size-9" muted={!completed} />
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
             <p className="text-[15px] font-semibold tracking-tight text-ink">
               {completed ? formatBDT(txn.amountMinor) : formatBDT(roll.targetAmountMinor)}
             </p>
@@ -172,7 +172,7 @@ function HistoryRow({
               </Badge>
             )}
           </div>
-          <p className="mt-1 break-words text-xs leading-snug text-muted">
+          <p className="mt-s-3xs break-words text-xs leading-snug text-muted">
             Rolled {roll.diceResult} × {formatBDT(roll.multiplierMinor)} = {formatBDT(roll.targetAmountMinor)}
             {completed && txn.amountMinor !== roll.targetAmountMinor
               ? ` · target was ${formatBDT(roll.targetAmountMinor)}`
@@ -181,7 +181,7 @@ function HistoryRow({
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5 ps-[64px] sm:justify-end sm:ps-0">
+      <div className="flex shrink-0 flex-wrap items-center gap-s-2xs ps-16 sm:justify-end sm:ps-0">
         {completed ? (
           <>
             <Button variant="soft" size="sm" onClick={onEdit}>
@@ -360,13 +360,13 @@ export function HistoryView() {
   }
 
   return (
-    <div className="flex flex-col gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="History"
         subtitle="Every roll and confirmed saving. Pending rolls don’t count toward totals until you confirm them."
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-s-xs sm:grid-cols-3">
         <SummaryChip
           icon={CircleCheck}
           tone="accent"
@@ -387,8 +387,8 @@ export function HistoryView() {
         />
       </div>
 
-      <Card className="p-4 sm:p-5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_220px_190px]">
+      <Card className="p-s-sm sm:p-s-md">
+        <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-[1fr_220px_190px]">
           <div className="relative sm:col-span-2 lg:col-span-1">
             <label htmlFor="history-search" className="sr-only">
               Search history
@@ -443,14 +443,14 @@ export function HistoryView() {
           </div>
         </div>
         {hasFilters ? (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
+          <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-[13px] text-muted">
             <span>
               Showing <span className="font-medium text-ink">{filtered.length}</span> of {allEntries.length} rolled days
             </span>
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-full px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-surface-2"
+              className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-medium text-ink transition-colors hover:bg-surface-2"
             >
               Clear filters
             </button>
@@ -485,16 +485,16 @@ export function HistoryView() {
           />
         </Card>
       ) : (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-s-md">
           {groups.map((group) => (
             <section key={group.monthKey} aria-label={formatMonthYear(group.monthKey)}>
-              <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1">
+              <div className="mb-s-xs flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs px-s-3xs">
                 <h2 className="text-sm font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
                 <p className="text-xs text-muted sm:text-end">
                   {group.count} {group.count === 1 ? 'roll' : 'rolls'} · {formatBDT(group.savedMinor)} saved
                 </p>
               </div>
-              <ul className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-s-2xs">
                 {group.entries.map((entry) => {
                   return (
                     <HistoryRow
@@ -514,7 +514,7 @@ export function HistoryView() {
           ))}
 
           {visible < filtered.length ? (
-            <div className="flex flex-col items-center gap-1.5 pt-1">
+            <div className="flex flex-col items-center gap-s-2xs pt-s-3xs">
               <Button variant="secondary" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
                 Show more
               </Button>

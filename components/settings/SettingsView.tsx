@@ -66,16 +66,16 @@ export function SettingsView() {
   }
 
   return (
-    <div className="flex flex-col gap-5 lg:gap-6">
+    <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="Settings"
         subtitle="Set your multiplier, appearance, reminders, timezone and backups. Sync phone and laptop over Wi-Fi."
       />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-7">
+      <div className="grid grid-cols-1 gap-s-md lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-s-lg">
         {/* Section index */}
         <nav aria-label="Settings sections" className="min-w-0 lg:sticky lg:top-6 lg:self-start">
-          <ul className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0">
+          <ul className="no-scrollbar -mx-s-3xs flex gap-s-2xs overflow-x-auto px-s-3xs pb-s-3xs lg:mx-0 lg:flex-col lg:gap-s-2xs lg:overflow-visible lg:px-0">
             {SECTIONS.map((section) => {
               const isActive = active === section.id;
               return (
@@ -85,7 +85,7 @@ export function SettingsView() {
                     onClick={() => jumpTo(section.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'flex w-full items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-bold transition-colors',
+                      'flex min-h-11 w-full items-center gap-s-xs rounded-full px-s-sm py-s-xs text-[13px] font-bold transition-colors',
                       isActive ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface hover:text-ink',
                     )}
                   >
@@ -99,7 +99,7 @@ export function SettingsView() {
         </nav>
 
         {/* Cards */}
-        <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+        <div className="flex min-w-0 flex-col gap-s-md lg:gap-s-lg">
           <SavingsSection />
           <AppearanceSection />
           <RegionSection />
