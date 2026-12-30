@@ -29,7 +29,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <input
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(inputBaseClass, 'h-12', leadingIcon && 'ps-11', trailing && 'pe-12', className)}
+        className={cn(inputBaseClass, 'min-h-12 py-2 leading-snug', leadingIcon && 'ps-11', trailing && 'pe-12', className)}
         {...props}
       />
       {trailing ? <span className="absolute end-2 top-1/2 -translate-y-1/2">{trailing}</span> : null}

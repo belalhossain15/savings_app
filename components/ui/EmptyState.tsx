@@ -20,8 +20,8 @@ export function EmptyState({
       <span className="grid size-14 place-items-center rounded-[20px] bg-tile-lime text-on-tile">
         <Icon className="size-6" strokeWidth={2.4} aria-hidden />
       </span>
-      <h3 className="mt-4 text-lg font-extrabold tracking-tight text-ink">{title}</h3>
-      {description ? <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{description}</p> : null}
+      <h3 className="mt-4 break-words text-balance text-lg font-extrabold tracking-tight text-ink">{title}</h3>
+      {description ? <p className="mt-1.5 max-w-sm break-words text-pretty text-sm leading-relaxed text-muted">{description}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );

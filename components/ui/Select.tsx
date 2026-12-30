@@ -26,7 +26,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <select
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(inputBaseClass, 'h-12 cursor-pointer appearance-none truncate pe-10', className)}
+        className={cn(inputBaseClass, 'min-h-12 cursor-pointer appearance-none truncate py-2 leading-snug pe-10', className)}
         {...props}
       >
         {options.map((option) => (

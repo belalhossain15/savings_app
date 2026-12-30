@@ -135,7 +135,7 @@ export function ChallengeDetailDialog({
 
         {!editable ? (
           <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
-            This is a past or archived challenge round, so its savings are read-only.
+            Past rounds are read-only.
           </p>
         ) : null}
       </div>

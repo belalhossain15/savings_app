@@ -48,13 +48,13 @@ export function SettingRow({
     <div className={`flex flex-col gap-3 rounded-2xl bg-surface-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${className ?? ''}`}>
       <div className="min-w-0">
         {htmlFor ? (
-          <label htmlFor={htmlFor} className="block cursor-pointer text-sm font-medium text-ink">
+          <label htmlFor={htmlFor} className="block cursor-pointer break-words text-sm font-semibold text-ink">
             {title}
           </label>
         ) : (
-          <p className="text-sm font-medium text-ink">{title}</p>
+          <p className="break-words text-sm font-semibold text-ink">{title}</p>
         )}
-        {description ? <p className="mt-1 text-[13px] leading-relaxed text-muted">{description}</p> : null}
+        {description ? <p className="mt-1 break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
       </div>
       <div className="shrink-0">{children}</div>
     </div>

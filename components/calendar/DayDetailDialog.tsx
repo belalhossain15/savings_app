@@ -44,7 +44,7 @@ function resolveState(
 const STATE_BADGE: Record<CalendarDayState, { label: string; tone: 'accent' | 'warning' | 'danger' | 'neutral' | 'primary' }> = {
   completed: { label: 'Saved', tone: 'accent' },
   pending_today: { label: 'Pending · today', tone: 'warning' },
-  pending_past: { label: 'Pending · late confirm allowed', tone: 'warning' },
+  pending_past: { label: 'Pending · confirm late', tone: 'warning' },
   missed: { label: 'Missed', tone: 'danger' },
   not_rolled: { label: 'Not rolled yet', tone: 'primary' },
   no_activity: { label: 'Before you joined', tone: 'neutral' },
@@ -209,8 +209,8 @@ export function DayDetailDialog({
             {state === 'pending_past' ? (
               <Alert tone="info" title="You can still confirm this day">
                 <p>
-                  The roll is bound to {formatDateFull(date)}, so a late confirmation counts for this day and is marked
-                  as a late confirm in the audit trail. Only confirm once you&apos;ve really set the money aside.
+                  This counts for {formatDateFull(date)} and is marked as a late confirm in the audit trail. Confirm only
+                  after you&apos;ve set the money aside.
                 </p>
               </Alert>
             ) : (
@@ -236,7 +236,7 @@ export function DayDetailDialog({
           <>
             <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
               <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
-              <p>You haven’t rolled today yet. Head to the dashboard and roll the dice to set today’s target.</p>
+              <p>Roll today’s dice on the dashboard to set today’s target.</p>
             </div>
             <Link href="/dashboard" onClick={onClose} className="block">
               <Button className="w-full" size="lg">
@@ -250,8 +250,8 @@ export function DayDetailDialog({
           <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <p>
-              The dice weren’t rolled on this day. Rolls can’t be made for past dates — only pending rolls can still be
-              confirmed later. Tomorrow is a fresh chance.
+              No roll was made on this day. Past dates can’t be rolled; only pending rolls can still be confirmed
+              later.
             </p>
           </div>
         ) : null}
@@ -266,7 +266,7 @@ export function DayDetailDialog({
         {state === 'no_activity' ? (
           <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
-            <p>This day is before your RollSave journey began, so there’s nothing to show.</p>
+            <p>This day is before you started using RollSave.</p>
           </div>
         ) : null}
       </div>

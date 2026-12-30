@@ -31,11 +31,11 @@ export function ChallengeGrid({
   const savedCount = savedByNumber.size;
   const remainingCount = CHALLENGE_365_NUMBERS.length - savedCount;
 
-  let description = 'Each amount from ৳1 to ৳365 is saved once — strike it off when it’s done.';
+  let description = 'Each amount ৳1–৳365 is saved once. Strike it off when done.';
   if (round?.status === 'completed') {
     description = 'All 365 amounts are struck off. Tap any number to see when it was saved.';
   } else if (round && round.status !== 'active') {
-    description = 'A past round of the 365-Day Challenge. Tap a saved number to see its details.';
+    description = 'Past round. Tap a saved number to see its details.';
   }
 
   return (

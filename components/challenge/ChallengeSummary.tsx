@@ -121,9 +121,8 @@ export function ChallengeSummary({
 
   let statusPill: { label: string; tone: 'muted' | 'active' | 'complete' } = { label: 'Not started', tone: 'muted' };
   let heading = `Save ${formatBDT(totalMinor)} in 365 days.`;
-  let body =
-    'Pick any amount from ৳1 to ৳365 each day, in any order, and strike it off once you’ve saved it. This tracker is completely separate from your dice game.';
-  let note = 'One saving per calendar day. The challenge starts when you confirm your first amount for today.';
+  let body = 'Pick any amount ৳1–৳365 each day and strike it off once saved. Separate from your dice game.';
+  let note = 'One saving per calendar day. Your first confirmed amount for today starts the challenge.';
   let actions: ReactNode;
 
   if (!round) {
@@ -135,8 +134,8 @@ export function ChallengeSummary({
     );
   } else if (!isCurrent) {
     statusPill = { label: 'Read-only round', tone: 'muted' };
-    heading = round.status === 'completed' ? 'Completed challenge.' : 'Past challenge.';
-    body = `You saved ${formatBDT(savedMinor)} across ${activeCount} of 365 amounts in this round. It is kept as read-only history — your current challenge is tracked separately.`;
+    heading = round.status === 'completed' ? 'Challenge completed' : 'Past challenge';
+    body = `${formatBDT(savedMinor)} saved across ${activeCount} of 365 amounts. This round is read-only history.`;
     note = 'Past rounds can’t be edited. Open the current round to keep saving.';
     actions = currentRound ? (
       <Button variant="on-dark" size="lg" className="w-full font-bold sm:w-auto" onClick={onBackToCurrent}>
@@ -148,8 +147,8 @@ export function ChallengeSummary({
     statusPill = { label: 'Completed', tone: 'complete' };
     const completedDate = round.completedAt ? toDateKey(new Date(round.completedAt), timeZone) : today;
     heading = 'Challenge complete!';
-    body = `All 365 amounts saved — ${formatBDT(savedMinor)}. You finished on ${formatDateMedium(completedDate)}.`;
-    note = 'Your completed round stays in history as read-only. Start a new challenge whenever you’re ready.';
+    body = `All 365 amounts saved — ${formatBDT(savedMinor)}. Finished on ${formatDateMedium(completedDate)}.`;
+    note = 'Completed round is kept as read-only history. Start a new challenge any time.';
     actions = (
       <Button size="lg" className="w-full sm:w-auto" onClick={onStartNew}>
         <RotateCcw className="size-5" aria-hidden />
@@ -158,8 +157,8 @@ export function ChallengeSummary({
     );
   } else if (!progress?.todayEntry) {
     statusPill = { label: 'Active', tone: 'active' };
-    heading = "Today’s ৳1–৳365 is waiting.";
-    body = 'Pick any unsaved amount, set the money aside, then confirm it for today. Every amount from ৳1 to ৳365 gets used exactly once.';
+    heading = 'Save today’s amount.';
+    body = 'Pick any unsaved amount, set the money aside, then confirm it for today. Each amount ৳1–৳365 is used once.';
     note = `Started ${formatDateMedium(round.startDate)} · ${formatBDT(remainingMinor)} to go.`;
     actions = (
       <>
@@ -183,7 +182,7 @@ export function ChallengeSummary({
   } else if (missedCount > 0) {
     statusPill = { label: 'Active', tone: 'active' };
     heading = 'Today’s saving is done!';
-    body = `You saved ${formatBDT(progress.todayEntry.amountMinor)} for today. You still have ${missedCount} missed ${missedCount === 1 ? 'day' : 'days'} to catch up late.`;
+    body = `You saved ${formatBDT(progress.todayEntry.amountMinor)} for today. ${missedCount} missed ${missedCount === 1 ? 'day is' : 'days are'} still open to catch up.`;
     note = 'Late catch-ups count for the day you pick and are marked late. One saving per calendar day.';
     actions = (
       <Button size="lg" className="w-full sm:w-auto" onClick={onCatchUp}>
@@ -200,7 +199,7 @@ export function ChallengeSummary({
       <a
         href="#challenge-history"
         className={cn(
-          'inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition-colors sm:w-auto',
+          'inline-flex min-h-[54px] w-full max-w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-[15px] font-bold leading-tight transition-colors sm:w-auto [&>svg]:shrink-0',
           onDarkSurfaceClass,
         )}
       >
@@ -224,7 +223,7 @@ export function ChallengeSummary({
 
           <h2
             id="challenge-hero-heading"
-            className="mt-3.5 break-words text-balance text-[27px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[36px]"
+            className="mt-3.5 break-words text-balance text-[24px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[32px]"
           >
             {heading}
           </h2>

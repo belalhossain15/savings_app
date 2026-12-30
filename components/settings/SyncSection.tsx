@@ -50,7 +50,7 @@ export function SyncSection() {
       icon={Link2}
       title="Sync laptop & phone"
       tone="accent"
-      description="Keep your phone and laptop savings together over your own Wi-Fi. No account, no cloud and nothing sent to the internet."
+      description="Merge phone and laptop savings over your own Wi-Fi. No account or cloud."
     >
       {mode === 'checking' ? (
         <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] text-muted" role="status">
@@ -180,9 +180,9 @@ function LaptopSync({ timezone }: { timezone: string }) {
       <div className="flex items-start gap-3 rounded-2xl bg-accent-soft px-4 py-3.5">
         <Wifi className="mt-0.5 size-[18px] shrink-0 text-accent-strong" aria-hidden />
         <p className="text-[13px] leading-relaxed text-ink-soft">
-          <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open on this laptop. On your phone,
-          open RollSave → Settings → Sync laptop &amp; phone and enter the address and pairing code below. Both devices
-          must be on the same Wi-Fi.
+          <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open here. On your phone, go to
+          Settings → Sync laptop &amp; phone and enter the address and pairing code below. Both devices must use the
+          same Wi-Fi.
         </p>
       </div>
 
@@ -192,7 +192,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Laptop className="size-[18px]" aria-hidden />
           </span>
-          <p className="text-sm font-medium text-ink">This laptop’s address</p>
+          <p className="break-words text-sm font-semibold text-ink">This laptop’s address</p>
         </div>
         {info.addresses.length === 0 ? (
           <Alert tone="warning" title="No Wi-Fi network found" className="mt-3">
@@ -240,9 +240,9 @@ function LaptopSync({ timezone }: { timezone: string }) {
               <KeyRound className="size-[18px]" aria-hidden />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-ink">Pairing code</p>
+              <p className="break-words text-sm font-semibold text-ink">Pairing code</p>
               <p className="mt-1 text-[13px] leading-relaxed text-muted">
-                Type this 6-digit code on your phone. Only devices with this code can sync.
+                Enter this 6-digit code on your phone. Devices without it can’t sync.
               </p>
               <p
                 className="mt-2.5 select-all text-[30px] font-extrabold leading-none tracking-[0.32em] text-ink tabular-nums"
@@ -261,21 +261,18 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
       {/* Steps */}
       <div className="rounded-2xl bg-surface-2 p-4">
-        <p className="text-sm font-medium text-ink">How to sync</p>
+        <p className="break-words text-sm font-semibold text-ink">How to sync</p>
         <ol className="mt-2 flex list-decimal flex-col gap-1.5 ps-5 text-[13px] leading-relaxed text-muted">
           <li>Connect the phone and this laptop to the same Wi-Fi network.</li>
           <li>
-            On the phone, open RollSave → <span className="font-medium text-ink-soft">Settings → Sync laptop &amp;
-            phone</span>.
+            On the phone, open <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span>.
           </li>
           <li>Enter the address and pairing code shown above, then tap “Sync now”.</li>
-          <li>The first time, if Windows asks whether to allow RollSave on the network, tick “Private networks” and
-            click “Allow access”.</li>
+          <li>If Windows asks to allow RollSave on the network, tick “Private networks” and click “Allow access”.</li>
         </ol>
         <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-muted">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-          Both apps merge their rolls, savings and shared settings, so each ends up with the complete set. Theme and
-          sound stay separate on each device.
+          Both devices merge rolls, savings and shared settings. Theme and sound stay device-specific.
         </p>
       </div>
 
@@ -334,16 +331,16 @@ function PhoneSync({ timezone }: { timezone: string }) {
   return (
     <>
       <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
-        <span className="font-medium text-ink-soft">On your laptop:</span> open RollSave → Settings →{' '}
-        <span className="font-medium text-ink-soft">Sync laptop &amp; phone</span> to see its address and 6-digit
-        pairing code. Keep RollSave open there and connect both devices to the same Wi-Fi.
+        <span className="font-medium text-ink-soft">On your laptop:</span> open{' '}
+        <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span> to get its address and
+        6-digit pairing code. Keep RollSave open and connect both devices to the same Wi-Fi.
       </p>
 
       <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-4" noValidate>
         <Field
           label="Laptop address"
           htmlFor={urlId}
-          hint="For example 192.168.0.5:47810 — http:// is added for you."
+          hint="e.g. 192.168.0.5:47810 — http:// is added automatically."
         >
           <Input
             id={urlId}
@@ -369,7 +366,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
         <Field
           label="Pairing code"
           htmlFor={codeId}
-          hint="The 6 digits shown in RollSave on your laptop."
+          hint="The 6-digit code shown on your laptop."
         >
           <Input
             id={codeId}
@@ -420,10 +417,9 @@ function PhoneSync({ timezone }: { timezone: string }) {
             <Smartphone className="size-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-ink">No Wi-Fi handy?</p>
+            <p className="break-words text-sm font-semibold text-ink">No Wi-Fi handy?</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              You can still move your data with a JSON backup: download it from “Your data” on one device and import
-              it on the other.
+              Move data with a JSON backup: download it from “Your data” on one device and import it on the other.
             </p>
           </div>
         </div>

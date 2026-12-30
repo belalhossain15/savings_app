@@ -84,9 +84,9 @@ function ChallengeDeleteForm({
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-        <Alert tone="warning" title="This reduces your 365-Day Challenge totals">
+        <Alert tone="warning" title="This changes your 365-Day Challenge totals">
           <p>
-            {formatBDT(saving.amountMinor)} (#{saving.number}) will be removed from this challenge’s total, streak and
+            {formatBDT(saving.amountMinor)} (#{saving.number}) is removed from this challenge’s total, streak and
             progress. Number {saving.number} and {formatDateFull(saving.savedDate)} become available again.
             {round.status === 'completed'
               ? ' Because the challenge is currently complete, deleting this saving reopens it.'

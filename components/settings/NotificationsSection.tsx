@@ -87,7 +87,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
   }, [time, secondaryTime, secondaryEnabled, enabled, frequency, days]);
 
   const summary = useMemo(() => {
-    if (!enabled) return 'Reminders are currently off. Turn them on and save to keep the habit rolling.';
+    if (!enabled) return 'Reminders are off. Turn on and save to use this schedule.';
     const dayText =
       frequency === 'daily'
         ? 'every day'
@@ -147,7 +147,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       id="notifications"
       icon={Bell}
       title="Notifications"
-      description="Choose when RollSave should nudge you. This one schedule is shared by your daily dice roll and your 365-Day Challenge, and is saved on this device with the rest of your settings."
+      description="One reminder schedule for your daily roll and 365-Day Challenge."
       tone="warning"
     >
       {/* Honest status of reminder delivery */}
@@ -157,13 +157,12 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-medium text-ink">Reminders on this device</p>
+            <p className="break-words text-sm font-semibold text-ink">Reminders on this device</p>
             <Badge tone="warning">Not sending yet</Badge>
           </div>
           <p className="mt-1 text-[13px] leading-relaxed text-muted">
-            This version saves your reminder schedule but doesn’t deliver notifications to your phone or computer yet,
-            and it never pretends to. Your saved schedule stays with your data and is ready for real notifications once
-            delivery is added.
+            Your schedule is saved, but this version doesn’t send notifications yet. It will work once delivery is
+            added.
           </p>
         </div>
       </div>
@@ -171,7 +170,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
         <SettingRow
           title="Daily reminder"
-          description="A gentle nudge on the days you choose, at the times below — shared by the dice game and the 365-Day Challenge."
+          description="Shared by the daily roll and 365-Day Challenge."
         >
           <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Reminder enabled" />
         </SettingRow>
@@ -189,7 +188,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           </Field>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium text-ink">Second reminder (optional)</span>
+            <span className="break-words text-sm font-semibold text-ink">Second reminder (optional)</span>
             <div className="flex items-center gap-2.5">
               <Switch
                 checked={secondaryEnabled}
@@ -227,8 +226,8 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
         </Field>
 
         <div>
-          <p className="text-sm font-medium text-ink" id="reminder-days-label">
-            Days {frequency === 'custom' ? '' : '(set by the preset above)'}
+          <p className="break-words text-sm font-semibold text-ink" id="reminder-days-label">
+            Days {frequency === 'custom' ? '' : '(from preset)'}
           </p>
           <div role="group" aria-labelledby="reminder-days-label" className="mt-2 flex flex-wrap gap-2">
             {ALL_DAYS.map((day) => {
@@ -243,7 +242,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
                   disabled={!interactive}
                   onClick={() => toggleDay(day)}
                   className={cn(
-                    'h-10 min-w-[46px] rounded-full border px-2.5 text-xs font-medium transition-colors',
+                    'min-h-10 min-w-[46px] rounded-full border px-2.5 py-1.5 text-xs font-medium leading-tight transition-colors',
                     selected
                       ? interactive
                         ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
@@ -260,7 +259,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           <p className="mt-2 text-[12.5px] text-muted">
             {frequency === 'custom'
               ? 'Tap days to switch them on or off.'
-              : 'Switch “Repeat on” to Custom days to pick individual days.'}
+              : 'Choose Custom days to pick individual days.'}
           </p>
         </div>
 
@@ -283,7 +282,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             </span>
           ) : null}
           <Button type="submit" loading={saving} disabled={!dirty || Boolean(validationError)}>
-            Save reminder schedule
+            Save schedule
           </Button>
         </div>
       </form>

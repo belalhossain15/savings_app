@@ -199,7 +199,7 @@ export function CalendarView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="Calendar"
-        subtitle="A month at a glance. Tap any day to confirm a pending roll late, edit or delete a saving, or review its audit trail."
+        subtitle="Tap any day to confirm a pending roll, edit or delete a saving, or view its audit trail."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -289,8 +289,8 @@ export function CalendarView() {
       <div className="flex items-start gap-2.5 px-1 text-[13px] leading-relaxed text-muted">
         <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
-          Dates follow your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). A day
-          with a pending roll can still be confirmed later — it always counts for the day it was rolled.
+          Dates use your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). Pending
+          rolls can be confirmed later and count for their original day.
         </p>
       </div>
 

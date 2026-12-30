@@ -183,7 +183,7 @@ function EditTransactionForm({
           </p>
         ) : null}
 
-        <Field label="Reason (optional)" htmlFor={reasonId} hint="Helps future you remember why it changed.">
+        <Field label="Reason (optional)" htmlFor={reasonId} hint="Why it changed — shown in the audit trail.">
           <Textarea
             id={reasonId}
             value={reason}

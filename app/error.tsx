@@ -24,10 +24,10 @@ export default function GlobalRouteError({
         <span className="grid size-12 place-items-center rounded-full bg-surface-2 text-danger-strong">
           <TriangleAlert className="size-5" aria-hidden />
         </span>
-        <h1 className="mt-5 text-2xl font-bold leading-tight tracking-tight text-ink">
+        <h1 className="mt-5 break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
           That roll didn’t land as expected
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-3 break-words text-pretty text-sm leading-relaxed text-muted">
           An unexpected error interrupted this screen. Your saved rolls and settings are untouched. Try again — and if
           it keeps happening, reload the page.
         </p>

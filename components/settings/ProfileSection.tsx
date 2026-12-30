@@ -51,7 +51,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
       id="profile"
       icon={UserRound}
       title="Profile"
-      description="Just the name that cheers you on. There is no sign-in."
+      description="Name shown in your greeting and sidebar. No sign-in."
     >
       <form onSubmit={handleSaveName} className="flex flex-col gap-4" noValidate>
         <Field
@@ -85,9 +85,8 @@ function ProfileForm({ savedName }: { savedName: string }) {
       <div className="flex items-start gap-3 rounded-2xl bg-primary-soft px-4 py-3.5 text-[13px] leading-relaxed text-primary-ink">
         <HardDrive className="mt-0.5 size-[18px] shrink-0" aria-hidden />
         <p>
-          <span className="font-bold">No account, no cloud.</span> Your name, rolls, savings and settings are stored only
-          in this app on this device. Clearing app or site data removes them, so download a backup from “Your data”
-          now and then.
+          <span className="font-bold">No account, no cloud.</span> Your data stays in this app on this device. Clearing
+          app or site data erases it — download a backup from “Your data” regularly.
         </p>
       </div>
     </SettingsSection>

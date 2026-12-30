@@ -13,20 +13,23 @@ export function BottomNav() {
       aria-label="Main navigation"
       className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto max-w-md lg:hidden"
     >
-      <ul className="grid h-[72px] grid-cols-6 items-center gap-0.5 rounded-[30px] bg-ink-card px-2 shadow-float">
+      <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-[30px] bg-ink-card px-2 py-2 shadow-float">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           const Icon = item.icon;
+          const label = item.mobileLabel ?? item.label;
           return (
-            <li key={item.href} className="flex min-w-0">
+            <li key={item.href} className="flex min-w-0 self-stretch">
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className="group flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl focus-visible:outline-ring-on-dark"
+                aria-label={item.label}
+                title={item.label}
+                className="group flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl py-1 focus-visible:outline-ring-on-dark"
               >
                 <span
                   className={cn(
-                    'grid h-10 w-full max-w-[56px] place-items-center rounded-full transition-colors duration-200',
+                    'grid h-10 w-full max-w-[56px] shrink-0 place-items-center rounded-full transition-colors duration-200',
                     active ? 'bg-primary text-on-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >
@@ -34,11 +37,11 @@ export function BottomNav() {
                 </span>
                 <span
                   className={cn(
-                    'max-w-full truncate text-[10px] font-bold leading-none transition-colors',
+                    'line-clamp-2 max-w-full break-words text-center text-[10px] font-bold leading-[1.15] transition-colors',
                     active ? 'text-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >
-                  {item.mobileLabel ?? item.label}
+                  {label}
                 </span>
               </Link>
             </li>

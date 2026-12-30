@@ -29,10 +29,10 @@ import { ChallengeSummary } from './ChallengeSummary';
 import type { ChallengeSavingTarget } from './types';
 
 const HOW_IT_WORKS = [
-  'Pick any unsaved amount from ৳1 to ৳365. There is no fixed order — just whatever fits your day.',
-  'Set the money aside and confirm “I’ve Saved It”. That strikes the number off and starts your challenge on the first saving.',
-  'One amount per calendar day. Missed days can be filled later and are marked late; future days can never be filled.',
-  'Finish all 365 amounts to reach ৳66,795. Start a new round whenever you like after that — old rounds stay in your history.',
+  'Pick any unsaved amount from ৳1 to ৳365 — no fixed order.',
+  'Set the money aside and confirm “I’ve Saved It” to strike it off. Your first saving starts the challenge.',
+  'One amount per calendar day. Missed days can be filled later and are marked late; future days can’t be filled.',
+  'Save all 365 amounts to reach ৳66,795. Start a new round any time; old rounds stay in history.',
 ] as const;
 
 /**
@@ -171,23 +171,22 @@ export function ChallengeView() {
     gridHint = 'Tap any number to start the challenge with that amount for today.';
   } else if (round.status === 'completed' || progress?.isComplete) {
     gridHint = editable
-      ? 'All 365 amounts are struck off. Tap a struck-off number to see its details, audit trail or correct it.'
-      : 'All 365 amounts are struck off. Tap a struck-off number to see its details and audit trail.';
+      ? 'All 365 amounts saved. Tap a number for details, audit trail or corrections.'
+      : 'All 365 amounts saved. Tap a number for details and audit trail.';
   } else if (canAddNumber) {
     gridHint =
-      'Tap an unsaved number to save it for today or a missed day. Tap a struck-off number to see its details or correct it.';
+      'Tap an unsaved number to save it for today or a missed day. Tap a saved number for details.';
   } else if (isCurrentRound && progress?.todayEntry && progress.missedDates.length === 0) {
-    gridHint =
-      'Today’s saving is logged and no missed days are waiting. Come back tomorrow, or tap a struck-off number for details.';
+    gridHint = 'Today’s saving is logged and no missed days are waiting. Come back tomorrow for the next amount.';
   } else {
-    gridHint = 'This past round is read-only. Tap a struck-off number to see its details and audit trail.';
+    gridHint = 'This past round is read-only. Tap a saved number for details and audit trail.';
   }
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="365-Day Challenge"
-        subtitle={`Save ৳1–৳365 in any order, one amount per calendar day. All 365 amounts add up to ৳66,795 — tracked separately from your dice game, with its own totals, streak, history and audit trail.`}
+        subtitle="Save ৳1–৳365 in any order, one per calendar day, for a ৳66,795 total. Tracked separately from your dice game."
       />
 
       {challenges.length > 1 && round ? (
@@ -195,7 +194,7 @@ export function ChallengeView() {
           <div className="min-w-0">
             <p className="text-sm font-bold text-ink">Challenge rounds</p>
             <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
-              You have {challenges.length} rounds. Older rounds stay available here as read-only history.
+              {challenges.length} rounds. Older rounds stay here as read-only history.
             </p>
           </div>
           <Select
@@ -255,7 +254,7 @@ export function ChallengeView() {
             icon={Target}
             tone="warning"
             title="How the 365-Day Challenge works"
-            description="Four small rules keep the challenge simple and honest."
+            description="Four rules for a simple, honest challenge."
           />
           <ol className="mt-4 grid gap-2.5 sm:grid-cols-2">
             {HOW_IT_WORKS.map((text, index) => (

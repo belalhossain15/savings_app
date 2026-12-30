@@ -89,9 +89,9 @@ function DeleteTransactionForm({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
         <Alert tone="warning" title="This reduces your totals">
           <p>
-            {formatBDT(transaction.amountMinor)} will be removed from your saved total, streak and charts. The roll for{' '}
-            {formatDateFull(roll.rollDate)} becomes <span className="font-semibold">pending</span> again — you can
-            confirm it any time. The audit trail is kept.
+            {formatBDT(transaction.amountMinor)} is removed from your total, streak and charts. The roll for{' '}
+            {formatDateFull(roll.rollDate)} becomes <span className="font-semibold">pending</span> again and can be
+            confirmed any time. The audit trail is kept.
           </p>
         </Alert>
 

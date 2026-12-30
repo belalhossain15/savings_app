@@ -69,7 +69,7 @@ export function SettingsView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="Settings"
-        subtitle="Tune your multiplier, appearance, reminders, timezone and backups, and sync your phone with your laptop over Wi-Fi. Everything is saved on this device as you go."
+        subtitle="Set your multiplier, appearance, reminders, timezone and backups. Sync phone and laptop over Wi-Fi."
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-7">

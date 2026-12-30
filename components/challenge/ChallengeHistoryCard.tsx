@@ -181,8 +181,8 @@ export function ChallengeHistoryCard({
   }
 
   const description = editable
-    ? `Every struck-off amount since ${formatDateMedium(round.startDate)}, newest day first. Corrections keep the audit trail.`
-    : `Read-only history for the round started ${formatDateMedium(round.startDate)}. Tap the history icon to see an amount’s audit trail.`;
+    ? `Saved amounts since ${formatDateMedium(round.startDate)}, newest day first. Edits keep the audit trail.`
+    : `Read-only history for the round started ${formatDateMedium(round.startDate)}. Tap the history icon for an amount’s audit trail.`;
 
   return (
     <Card id="challenge-history" className="p-4 sm:p-5">
@@ -240,7 +240,7 @@ export function ChallengeHistoryCard({
         <EmptyState
           icon={ListChecks}
           title="No amounts saved yet"
-          description="Your first challenge saving will show up here with its day, late marker and audit trail."
+          description="Your first saving will appear here with its date, late marker and audit history."
           className="py-8"
         />
       ) : filtered.length === 0 ? (

@@ -30,7 +30,7 @@ function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: stri
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-sm font-medium text-ink">{meta.label}</p>
+          <p className="break-words text-sm font-semibold text-ink">{meta.label}</p>
           {isLatest ? <Badge tone="outline">Latest</Badge> : null}
           {log.metadata.late ? <Badge tone="warning">Late confirm</Badge> : null}
           {log.metadata.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
@@ -88,7 +88,7 @@ export function AuditTrailDialog({
       title="Audit trail"
       description={
         rollDate
-          ? `Every confirmed, edited or deleted saving recorded for ${formatDateFull(rollDate)}.`
+          ? `Confirmed, edited and deleted savings recorded for ${formatDateFull(rollDate)}.`
           : 'Every change made to this saving.'
       }
       size="md"

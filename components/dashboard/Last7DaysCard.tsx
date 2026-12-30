@@ -100,7 +100,7 @@ export function Last7DaysCard({
       <CardTitle
         icon={CalendarClock}
         title="Last 7 days"
-        description="Your week at a glance"
+        description="Saved, pending and missed days"
         tone="accent"
         action={
           <Link

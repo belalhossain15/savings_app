@@ -92,10 +92,10 @@ export function DiceHero({
   let heading = 'Roll the dice.';
   let body = `One roll a day. Your roll × ${formatBDT(multiplierMinor)} becomes today’s savings target.`;
   if (phase === 'windup') {
-    heading = 'Shaking things up…';
-    body = 'A little luck, a little discipline.';
+    heading = 'Shaking the dice…';
+    body = 'One roll for today.';
   } else if (phase === 'tumbling') {
-    heading = 'Round and round it goes…';
+    heading = 'Rolling the dice…';
     body = 'Where it lands sets today’s target.';
   } else if (pending && view.roll) {
     heading = `You rolled a ${view.roll.diceResult}.`;
@@ -147,7 +147,7 @@ export function DiceHero({
         <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:items-start lg:text-start">
           <h2
             id="dice-hero-heading"
-            className="max-w-md break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[38px]"
+            className="max-w-md break-words text-balance text-[24px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[32px]"
           >
             {heading}
           </h2>

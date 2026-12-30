@@ -131,7 +131,7 @@ function ChallengeEntryForm({
       description={
         activeRound
           ? `Pick any remaining amount from ৳1 to ৳365 and confirm it for ${formatDateMedium(selectedDate)}.`
-          : `Save any amount from ৳1 to ৳365 for today to start. All 365 amounts add up to ${formatBDT(CHALLENGE_365_TOTAL_MINOR)}.`
+          : `Save any amount from ৳1 to ৳365 for today to start. All 365 amounts total ${formatBDT(CHALLENGE_365_TOTAL_MINOR)}.`
       }
       dismissible={!saving}
       size="lg"
@@ -198,7 +198,7 @@ function ChallengeEntryForm({
           htmlFor={dateId}
           hint={
             activeRound
-              ? 'Today is free, or pick a missed day to catch up (recorded as late).'
+              ? 'Choose today or a missed day to catch up (marked late).'
               : 'A new challenge starts today with its first saving.'
           }
         >
@@ -218,8 +218,8 @@ function ChallengeEntryForm({
         {late ? (
           <Alert tone="warning" title="Late catch-up">
             <p className="text-[13px] leading-relaxed">
-              This saving will count for {formatDateMedium(selectedDate)} and be marked as late. Use it for a day you
-              saved but forgot to log.
+              Counts for {formatDateMedium(selectedDate)} and is marked late. Use it for a day you saved but forgot to
+              log.
             </p>
           </Alert>
         ) : null}
@@ -240,8 +240,8 @@ function ChallengeEntryForm({
         ) : null}
 
         <p className="text-[12.5px] leading-relaxed text-muted">
-          Confirmed time will be {formatDateMedium(today)} in {timeZone}. One saving per calendar day; each amount 1–365
-          is used once.
+          Confirm time: {formatDateMedium(today)} in {timeZone}. One saving per calendar day; each amount 1–365 is used
+          once.
         </p>
 
         <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">

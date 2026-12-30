@@ -34,7 +34,7 @@ export function ChallengeMissedDays({
         icon={CalendarClock}
         tone="warning"
         title="Catch up a missed day"
-        description="These days since you started have no saving yet. Fill them late — each date takes one amount."
+        description="Days since you started with no saving yet. Each date takes one amount and is marked late."
         action={
           <Badge tone="warning">
             {missedDates.length} missed {missedDates.length === 1 ? 'day' : 'days'}
@@ -81,7 +81,7 @@ export function ChallengeMissedDays({
 
       {remainingCount === 0 ? (
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          All 365 amounts are already saved in this challenge, so there is nothing left to add.
+          All 365 amounts are already saved in this challenge.
         </p>
       ) : !showAll && hiddenCount > 0 ? (
         <p className="mt-2 text-start text-xs text-muted">

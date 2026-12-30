@@ -67,7 +67,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
       id="savings"
       icon={Coins}
       title="Savings multiplier"
-      description="Each roll is multiplied by this amount (in BDT) to set your daily savings target."
+      description="Multiplies each dice roll to set your daily savings target."
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
         <Field
@@ -103,7 +103,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
         </Field>
 
         <div>
-          <p className="text-sm font-medium text-ink">What each roll would be worth</p>
+          <p className="break-words text-sm font-semibold text-ink">Roll values at this multiplier</p>
           <p className="mt-0.5 text-[13px] text-muted">Dice roll × multiplier = target amount</p>
           <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {DICE_VALUES.map((dice) => (
@@ -124,8 +124,8 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
         <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <p>
-            Changing the multiplier only affects <span className="font-semibold text-ink-soft">future rolls</span>. Rolls
-            you already made keep the target they were created with, so past days never change retroactively.
+            Changes apply to <span className="font-semibold text-ink-soft">future rolls</span> only. Past rolls keep the
+            target they were created with.
           </p>
         </div>
       </form>

@@ -193,7 +193,7 @@ export function DataSection() {
       await resetAllData();
       setLastImport(null);
       setImportErrors(null);
-      toast('All local data cleared. RollSave is fresh again.', 'success');
+      toast('All local data cleared.', 'success');
       setClearOpen(false);
     } catch (error) {
       toast(getErrorMessage(error, 'Could not clear local data. Please try again.'), 'error');
@@ -207,7 +207,7 @@ export function DataSection() {
       id="data"
       icon={Database}
       title="Your data"
-      description="Take your savings with you. Everything is stored on this device; imports are validated before anything changes."
+      description="Export a backup or CSV. Imports are validated before anything changes."
     >
       <p className="rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
         Stored on this device right now: <span className="font-medium text-ink-soft">{rolls.length}</span>{' '}
@@ -226,11 +226,11 @@ export function DataSection() {
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileSpreadsheet className="size-[18px]" aria-hidden />
             </span>
-            <p className="text-sm font-medium text-ink">Export dice CSV</p>
+            <p className="break-words text-sm font-semibold text-ink">Export dice CSV</p>
           </div>
           <p className="flex-1 text-[13px] leading-relaxed text-muted">
-            One row per rolled day with dice, target, saved amount and timestamps. Amounts are plain BDT numbers, ready
-            for Excel or Google Sheets.
+            One row per rolled day: dice, target, saved amount and timestamps. Plain BDT numbers for Excel or Google
+            Sheets.
           </p>
           <Button variant="secondary" onClick={() => void handleExportCsv()} loading={csvBusy} disabled={rolls.length === 0}>
             {csvBusy ? null : <Download className="size-4" aria-hidden />}
@@ -243,11 +243,10 @@ export function DataSection() {
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Target className="size-[18px]" aria-hidden />
             </span>
-            <p className="text-sm font-medium text-ink">Export 365 Challenge CSV</p>
+            <p className="break-words text-sm font-semibold text-ink">Export 365 Challenge CSV</p>
           </div>
           <p className="flex-1 text-[13px] leading-relaxed text-muted">
-            One row per struck-off amount with its number, saved amount, saving day and late marker. Challenge rounds are
-            grouped and include their start date and status.
+            One row per saved amount: number, amount, date and late marker. Grouped by round with start date and status.
           </p>
           <Button
             variant="secondary"
@@ -265,11 +264,11 @@ export function DataSection() {
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <FileJson className="size-[18px]" aria-hidden />
             </span>
-            <p className="text-sm font-medium text-ink">Export JSON backup</p>
+            <p className="break-words text-sm font-semibold text-ink">Export JSON backup</p>
           </div>
           <p className="flex-1 text-[13px] leading-relaxed text-muted">
-            A complete, versioned backup: profile, settings, every dice roll and saving, every 365 Challenge round and
-            saving (including deleted ones for the audit trail). Use it to restore or move devices later.
+            Complete backup: profile, settings, every roll, saving and 365 Challenge round, plus deleted records for the
+            audit trail. Use it to restore or move devices.
           </p>
           <Button variant="secondary" onClick={() => void handleExportJson()} loading={jsonBusy}>
             {jsonBusy ? null : <Download className="size-4" aria-hidden />}
@@ -282,10 +281,10 @@ export function DataSection() {
       <div className="rounded-2xl bg-surface-2 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-ink">Import JSON backup</p>
+            <p className="break-words text-sm font-semibold text-ink">Import JSON backup</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              Validated against the RollSave backup format before anything is merged. Existing records are never
-              overwritten, which makes it safe to restore an old backup or move your savings to a new device.
+              Validated before merging. Existing records are never overwritten, so it’s safe to restore an old backup
+              or move devices.
             </p>
           </div>
           <input
@@ -350,10 +349,10 @@ export function DataSection() {
             <ShieldAlert className="size-5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-ink">Clear all local data</p>
+            <p className="break-words text-sm font-semibold text-ink">Clear all local data</p>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              Deletes every roll, saving, 365 Challenge round, setting, preference and audit entry stored on this device,
-              then starts fresh with an empty profile. Download a backup first if you want to keep anything.
+              Deletes every roll, saving, 365 Challenge record, setting and audit entry on this device, then starts
+              fresh. Download a backup first if you want to keep anything.
             </p>
           </div>
         </div>
@@ -415,14 +414,14 @@ export function DataSection() {
 
             <Alert tone="info" title="How merging works">
               <ul className="list-disc space-y-1 ps-4 text-[13px]">
-                <li>A roll is only added if you don’t already have one for that date — existing rolls are never replaced.</li>
-                <li>A dice saving is only added for a roll from the file that has no confirmed saving yet.</li>
+                <li>Rolls are added only for dates you don’t already have; existing rolls are never replaced.</li>
+                <li>A dice saving is added only for a roll from the file with no confirmed saving yet.</li>
                 <li>
-                  365 Challenge rounds and savings use the same skip-existing rule: at most one active round, and one
-                  active saving per amount and per day.
+                  365 Challenge rounds and savings follow the same skip-existing rule: one active round, and one active
+                  saving per amount and per day.
                 </li>
-                <li>Imported savings are marked “Imported” in the audit trail and count toward your totals.</li>
-                <li>Your current settings and multiplier are not changed by an import.</li>
+                <li>Imported savings are marked “Imported” in the audit trail and count toward totals.</li>
+                <li>Your current settings and multiplier are not changed.</li>
               </ul>
             </Alert>
 
@@ -446,7 +445,7 @@ export function DataSection() {
           if (!clearing) setClearOpen(false);
         }}
         title="Clear all local data?"
-        description="Every roll, saving, 365 Challenge record and setting stored on this device will be removed, and RollSave will start fresh."
+        description="This removes every roll, saving, 365 Challenge record and setting on this device, then starts fresh."
         dismissible={!clearing}
         size="sm"
         icon={
@@ -458,9 +457,9 @@ export function DataSection() {
         <div className="flex flex-col gap-4">
           <Alert tone="danger" title="This cannot be undone">
             <p>
-              All rolls, confirmed savings, 365 Challenge rounds, savings and audit entries, plus settings and
-              preferences on this device will be permanently deleted. Your display name, multiplier, timezone and theme
-              return to their defaults. If you might want them later, cancel and download a JSON backup first.
+              All rolls, confirmed savings, 365 Challenge records, audit entries and settings on this device are
+              permanently deleted. Display name, multiplier, timezone and theme return to defaults. To keep them, cancel
+              and download a JSON backup first.
             </p>
           </Alert>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

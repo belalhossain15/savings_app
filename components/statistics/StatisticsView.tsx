@@ -219,7 +219,7 @@ export function StatisticsView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="Statistics"
-        subtitle="Confirmed savings only — pending rolls and deleted savings never show up in these numbers."
+        subtitle="Confirmed savings only. Pending and deleted savings are excluded."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -327,7 +327,7 @@ export function StatisticsView() {
         <CardTitle
           icon={Grid3x3}
           title="Consistency heatmap"
-          description="Last 26 weeks · each square is one day, stronger shade means a bigger saving"
+          description="Last 26 weeks · each square is a day; darker means more saved"
           action={<ChartViewToggle value={heatView} onChange={setHeatView} />}
         />
         <div className="mt-5">

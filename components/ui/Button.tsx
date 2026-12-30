@@ -20,9 +20,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 gap-1.5 rounded-full px-4 text-[13px]',
-  md: 'h-11 gap-2 rounded-full px-5 text-sm',
-  lg: 'h-[54px] gap-2.5 rounded-full px-7 text-[15px]',
+  sm: 'min-h-9 gap-1.5 rounded-full px-4 py-1.5 text-[13px] leading-tight',
+  md: 'min-h-11 gap-2 rounded-full px-5 py-2 text-sm leading-tight',
+  lg: 'min-h-[54px] gap-2.5 rounded-full px-7 py-3 text-[15px] leading-tight',
   icon: 'size-10 rounded-full',
   'icon-sm': 'size-9 rounded-full',
 };
@@ -43,7 +43,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'btn-3d inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap font-semibold disabled:pointer-events-none disabled:opacity-50',
+        'btn-3d inline-flex max-w-full shrink-0 select-none items-center justify-center text-center font-semibold disabled:pointer-events-none disabled:opacity-50 [&>svg]:shrink-0',
         VARIANTS[variant],
         SIZES[size],
         className,

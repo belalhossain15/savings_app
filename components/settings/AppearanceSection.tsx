@@ -43,12 +43,12 @@ export function AppearanceSection() {
       id="appearance"
       icon={Palette}
       title="Appearance"
-      description="Pick how RollSave looks on this device. Your choice is saved on this device only."
+      description="Theme and sound for this device."
       tone="accent"
     >
       <SettingRow
         title="Theme"
-        description="Light, dark, or follow your device setting. Changes apply instantly."
+        description="Light, dark, or match your device."
       >
         <SegmentedControl<ThemePreference>
           ariaLabel="Theme"
@@ -70,7 +70,7 @@ export function AppearanceSection() {
 
       <SettingRow
         title="Sound effects"
-        description="Dice rattle, landing thud and a happy chime on confirm. Off by default — only plays when you turn it on."
+        description="Dice roll, landing thud and confirm chime. Off by default."
       >
         <div className="flex items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => playConfirmSound()} aria-label="Play confirmation sound sample">
@@ -87,7 +87,7 @@ export function AppearanceSection() {
       </SettingRow>
 
       <p className="text-[13px] leading-relaxed text-muted">
-        Animations (dice tumble, confetti, counting numbers) automatically calm down when your device has{' '}
+        Animations slow down when your device has{' '}
         <span className="font-semibold text-ink-soft">Reduce motion</span> enabled.
       </p>
     </SettingsSection>

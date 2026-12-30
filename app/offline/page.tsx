@@ -21,10 +21,12 @@ export default function OfflinePage() {
         <span className="mx-auto mt-6 grid size-12 place-items-center rounded-full bg-surface-2 text-ink-soft">
           <CloudOff className="size-5" aria-hidden />
         </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink">You’re offline</h1>
-        <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">
-          RollSave needs a connection to open this screen. Your rolls and settings already loaded on this device are
-          safe — reconnect and try again.
+        <h1 className="mt-4 break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+          You’re offline
+        </h1>
+        <p className="mx-auto mt-2 max-w-xs break-words text-pretty text-sm leading-relaxed text-muted">
+          This screen needs a connection. Your saved rolls and settings on this device are safe — reconnect and try
+          again.
         </p>
         <Link
           href="/"

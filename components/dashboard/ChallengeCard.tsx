@@ -43,7 +43,7 @@ export function ChallengeCard() {
     }
   }
 
-  let statusLine = 'Pick any amount from ৳1 to ৳365 each day, strike it off, and finish with ৳66,795.';
+  let statusLine = 'Pick any unsaved amount from ৳1 to ৳365 each day and finish with ৳66,795.';
   if (round && progress) {
     if (completed) {
       const completedDate = round.completedAt
@@ -74,7 +74,7 @@ export function ChallengeCard() {
             description={
               round
                 ? `Started ${formatDateMedium(round.startDate)} · separate from your dice total`
-                : 'A separate tracker — ৳1 to ৳365 in any order.'
+                : 'Separate from your dice total — ৳1 to ৳365 in any order.'
             }
             action={
               round ? (
@@ -116,7 +116,7 @@ export function ChallengeCard() {
             </div>
           ) : (
             <p className="mt-4 text-[13px] leading-relaxed text-muted">
-              {statusLine} One saving per calendar day; missed days can be filled later and are marked late.
+              {statusLine} One saving per calendar day; missed days can be filled later.
             </p>
           )}
         </div>

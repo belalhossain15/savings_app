@@ -11,9 +11,9 @@ function useInstallAction() {
   return async () => {
     const outcome = await promptInstall();
     if (outcome === 'accepted') {
-      toast('RollSave was installed. Open it any time from your home screen or app list.', 'success');
+      toast('RollSave installed. Open it from your home screen or app list.', 'success');
     } else if (outcome === 'dismissed') {
-      toast('No problem — you can install RollSave whenever you like.', 'info');
+      toast('You can install RollSave any time from here.', 'info');
     }
   };
 }
@@ -42,13 +42,13 @@ export function InstallAppRow() {
 
   let description: string;
   if (installed) {
-    description = 'Installed — you’re using RollSave as an app right now.';
+    description = 'Installed — RollSave is running as an app.';
   } else if (canInstall) {
-    description = 'Add RollSave to your home screen or desktop. It opens full-screen in its own window.';
+    description = 'Add RollSave to your home screen or desktop for a full-screen window.';
   } else if (isIos) {
-    description = 'On iPhone or iPad: tap the Share button, then “Add to Home Screen”.';
+    description = 'On iPhone or iPad: tap Share, then “Add to Home Screen”.';
   } else {
-    description = 'Open your browser menu and choose “Install app” (or “Add to Home screen”). It opens full-screen in its own window.';
+    description = 'Use your browser menu to choose “Install app” (or “Add to Home screen”).';
   }
 
   return (
@@ -58,7 +58,7 @@ export function InstallAppRow() {
           <Smartphone className="size-[18px]" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-ink">Install the app</p>
+          <p className="break-words text-sm font-semibold text-ink">Install the app</p>
           <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{description}</p>
         </div>
       </div>

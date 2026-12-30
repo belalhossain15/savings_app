@@ -77,7 +77,7 @@ function RegionForm({ saved }: { saved: string }) {
       id="timezone"
       icon={Globe}
       title="Timezone"
-      description="Your timezone decides when a new day (and a new roll) begins."
+      description="Sets when a new day and roll begin."
       tone="neutral"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
@@ -105,10 +105,7 @@ function RegionForm({ saved }: { saved: string }) {
         </Field>
         <div className="flex items-start gap-2.5 rounded-2xl bg-surface-2 px-4 py-3 text-[13px] leading-relaxed text-muted">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <p>
-            Rolls are tied to calendar dates, so changing timezone keeps every past roll on the date it was made. Your
-            reminder times are also interpreted in this timezone.
-          </p>
+          <p>Past rolls keep the date they were made. Reminder times also use this timezone.</p>
         </div>
         <div className="flex justify-end">
           <Button type="submit" loading={saving} disabled={!dirty}>

@@ -163,7 +163,7 @@ function HistoryRow({
             ) : state === 'pending_past' ? (
               <Badge tone="warning">
                 <Hourglass className="size-3" aria-hidden />
-                Pending · late confirm allowed
+                Pending · confirm late
               </Badge>
             ) : (
               <Badge tone="primary">
@@ -363,7 +363,7 @@ export function HistoryView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       <PageHeader
         title="History"
-        subtitle="Every roll and every confirmed saving. Pending rolls never count toward totals until you confirm them."
+        subtitle="Every roll and confirmed saving. Pending rolls don’t count toward totals until you confirm them."
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -463,7 +463,7 @@ export function HistoryView() {
           <EmptyState
             icon={Dices}
             title="No rolls yet"
-            description="Your first roll will show up here. Head to the dashboard and give the dice a toss."
+            description="Your first roll will appear here. Roll today’s dice on the dashboard."
             action={
               <Link href="/dashboard">
                 <Button>Go to dashboard</Button>
@@ -476,7 +476,7 @@ export function HistoryView() {
           <EmptyState
             icon={SearchX}
             title="No matching days"
-            description="Try a different search or clear the filters to see all of your history."
+            description="Try a different search or clear the filters to see all history."
             action={
               <Button variant="secondary" onClick={clearFilters}>
                 Clear filters

@@ -13,7 +13,7 @@ export function MobileTopBar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:hidden">
-      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-2 sm:px-6">
         <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-2 rounded-2xl">
           <Logo markClassName="size-8" wordClassName="text-[18px]" />
         </Link>

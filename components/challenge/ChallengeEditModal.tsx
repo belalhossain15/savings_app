@@ -188,7 +188,7 @@ function ChallengeEditForm({
         <Field
           label="Saving day"
           htmlFor={dateId}
-          hint="Pick today or any day since the challenge started that doesn't already have a saving."
+          hint="Pick today or any unused day since the challenge started."
         >
           <Select
             id={dateId}
@@ -206,15 +206,15 @@ function ChallengeEditForm({
         {dirty ? (
           <Alert tone="info" title="After saving">
             <p className="text-[13px] leading-relaxed">
-              This saving becomes <span className="font-semibold text-ink">{formatBDT(nextAmountMinor)}</span> (#{selectedNumber}) for{' '}
-              <span className="font-semibold text-ink">{formatDateMedium(selectedDate)}</span>
-              {nextIsLate ? ' and is marked as a late catch-up.' : '.'} The previous values, reason and time are kept in
-              the audit trail.
+              Saving becomes <span className="font-semibold text-ink">{formatBDT(nextAmountMinor)}</span> (#
+              {selectedNumber}) for <span className="font-semibold text-ink">{formatDateMedium(selectedDate)}</span>
+              {nextIsLate ? ' and is marked as a late catch-up.' : '.'} Previous values, reason and time stay in the
+              audit trail.
             </p>
           </Alert>
         ) : null}
 
-        <Field label="Reason (optional)" htmlFor={reasonId} hint="Helps future you remember why it changed.">
+        <Field label="Reason (optional)" htmlFor={reasonId} hint="Why it changed — shown in the audit trail.">
           <Textarea
             id={reasonId}
             value={reason}

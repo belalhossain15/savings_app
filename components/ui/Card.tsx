@@ -59,10 +59,12 @@ export function CardTitle({
       <div className="flex min-w-0 flex-1 basis-[190px] items-start gap-3">
         {Icon ? <IconTile icon={Icon} tone={tone} /> : null}
         <div className="min-w-0">
-          <h2 id={id} className="break-words text-base font-extrabold leading-6 tracking-tight text-ink">
+          <h2 id={id} className="break-words text-balance text-base font-extrabold leading-6 tracking-tight text-ink">
             {title}
           </h2>
-          {description ? <p className="mt-0.5 break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
+          {description ? (
+            <p className="mt-0.5 break-words text-pretty text-[13px] leading-relaxed text-muted">{description}</p>
+          ) : null}
         </div>
       </div>
       {action ? <div className="max-w-full shrink-0">{action}</div> : null}
