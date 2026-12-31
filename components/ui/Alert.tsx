@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { Icon } from './Icon';
 
@@ -29,7 +29,7 @@ export function Alert({
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
-      className={cn('flex items-start gap-s-xs rounded-tile px-s-sm py-s-xs text-sm leading-relaxed', config.surface, className)}
+      className={cn('flex items-start gap-s-xs rounded-tile px-s-sm py-s-xs text-body leading-relaxed', config.surface, className)}
     >
       <Icon icon={config.icon} size="md" className={cn('mt-0.5', config.iconColor)} />
       <div className="min-w-0 flex-1">

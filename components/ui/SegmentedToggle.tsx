@@ -1,6 +1,6 @@
 'use client';
 
-import { ChartColumn, Table2 } from 'lucide-react';
+import { ChartColumn, Table2 } from '@/components/ui/icons';
 import { Icon } from './Icon';
 import { SegmentedControl } from './SegmentedControl';
 

@@ -3,9 +3,10 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, CircleCheck, Dices, TriangleAlert } from 'lucide-react';
+import { ArrowRight, CircleCheck, Dices, TriangleAlert } from '@/components/ui/icons';
 import { Dice3D, type DicePhase } from '@/components/dice/Dice3D';
 import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { Icon } from '@/components/ui/Icon';
 import { useBusyAction } from '@/hooks/useBusyAction';
 import { fireConfetti } from '@/lib/confetti';
@@ -152,21 +153,21 @@ export function DiceHero({
               label={undefined}
             />
           </motion.button>
-          <p className="mt-s-3xs text-[13px] font-bold text-on-ink-card-muted">{diceCaption}</p>
+          <p className="mt-s-3xs text-label font-bold text-on-ink-card-muted">{diceCaption}</p>
         </div>
 
         {/* Copy + actions */}
         <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:items-start lg:text-start">
           <h2
             id="dice-hero-heading"
-            className="max-w-md break-words text-balance text-[24px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-ink-card sm:text-[32px]"
+            className="max-w-md break-words text-balance text-heading font-extrabold tracking-[-0.03em] text-on-ink-card sm:text-display-sm"
           >
             {heading}
           </h2>
-          <p className="mt-s-xs max-w-sm break-words text-sm leading-relaxed text-on-ink-card-muted sm:text-[15px]">{body}</p>
+          <p className="mt-s-xs max-w-sm break-words text-body leading-relaxed text-on-ink-card-muted sm:text-input">{body}</p>
 
           {atRisk ? (
-            <p className="mt-s-sm inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-sm py-s-2xs text-start text-[13px] font-bold text-on-ink-card-warning">
+            <p className="mt-s-sm inline-flex items-center gap-s-2xs rounded-full bg-ink-card-fill px-s-sm py-s-2xs text-start text-label font-bold text-on-ink-card-warning">
               <Icon icon={TriangleAlert} size="sm" />
               You missed yesterday — save today to start a fresh streak.
             </p>
@@ -188,20 +189,21 @@ export function DiceHero({
                   {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
                   {confirming ? 'Saving…' : 'I’ve Saved It'}
                 </Button>
-                <span className="text-xs leading-relaxed text-on-ink-card-muted">
+                <span className="text-caption leading-relaxed text-on-ink-card-muted">
                   Confirm only after you’ve set the money aside.
                 </span>
               </>
             ) : completed ? (
               <>
-                <Link href="/history" className="w-full sm:w-auto">
-                  <Button variant="on-dark" size="lg" className="w-full font-bold sm:w-auto">
-                    <Icon icon={CircleCheck} size="sm" />
-                    View in history
-                    <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
-                  </Button>
+                <Link
+                  href="/history"
+                  className={buttonClassName({ variant: 'on-dark', size: 'lg', className: 'w-full sm:w-auto' })}
+                >
+                  <Icon icon={CircleCheck} size="sm" />
+                  View in history
+                  <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
                 </Link>
-                <span className="text-xs leading-relaxed text-on-ink-card-muted">A fresh roll unlocks tomorrow.</span>
+                <span className="text-caption leading-relaxed text-on-ink-card-muted">A fresh roll unlocks tomorrow.</span>
               </>
             ) : (
               <>
@@ -209,7 +211,7 @@ export function DiceHero({
                   <Icon icon={Dices} size="sm" />
                   Roll the dice
                 </Button>
-                <span className="text-xs leading-relaxed text-on-ink-card-muted">One roll per day · no rerolls</span>
+                <span className="text-caption leading-relaxed text-on-ink-card-muted">One roll per day · no rerolls</span>
               </>
             )}
           </div>

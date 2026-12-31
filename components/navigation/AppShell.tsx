@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { CircleAlert, RefreshCw } from 'lucide-react';
+import { CircleAlert, RefreshCw } from '@/components/ui/icons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -28,8 +28,8 @@ function FullScreenLoader({ label }: { label: string }) {
       <div className="relative z-10 flex flex-col items-center gap-s-sm text-center" role="status" aria-live="polite">
         <LogoMark className="size-12" />
         <div>
-          <p className="text-base font-extrabold tracking-tight text-ink">RollSave</p>
-          <p className="mt-s-3xs text-[13px] text-muted">{label}</p>
+          <p className="text-lead font-extrabold tracking-tight text-ink">RollSave</p>
+          <p className="mt-s-3xs text-label text-muted">{label}</p>
         </div>
         <span className="block h-1.5 w-32 overflow-hidden rounded-full bg-surface-3">
           <span className="block h-full w-1/2 animate-loader-bar rounded-full bg-ink" />
@@ -47,7 +47,7 @@ function ErrorScreen({ message, onRetry }: { message: string | null; onRetry: ()
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-danger-soft text-danger-strong">
           <Icon icon={CircleAlert} size="lg" />
         </span>
-        <h1 className="mt-s-sm break-words text-balance text-2xl font-extrabold leading-tight tracking-tight text-ink">
+        <h1 className="mt-s-sm break-words text-balance text-heading font-extrabold leading-tight tracking-tight text-ink">
           We couldn&apos;t load your savings
         </h1>
         <Alert tone="danger" className="mt-s-sm text-start">

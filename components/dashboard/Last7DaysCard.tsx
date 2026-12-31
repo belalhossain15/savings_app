@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarClock, CircleCheck, CircleDashed, CircleX, Hourglass } from 'lucide-react';
+import { ArrowRight, CalendarClock, CircleCheck, CircleDashed, CircleX, Hourglass } from '@/components/ui/icons';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { CardTitle } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
@@ -48,17 +48,17 @@ function DayTile({
     >
       <span
         className={cn(
-          'text-[10px] font-extrabold uppercase tracking-[0.06em]',
+          'text-micro font-extrabold uppercase tracking-[0.06em]',
           completed ? 'text-on-primary-muted' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
         {relative === 'Today' ? 'Today' : weekdayShort(point.date)}
       </span>
-      <span className={cn('text-[15px] font-extrabold leading-none', completed ? 'text-on-primary' : 'text-ink')}>
+      <span className={cn('text-input font-extrabold leading-none', completed ? 'text-on-primary' : 'text-ink')}>
         {day}
       </span>
 
-      <span className="my-0.5 grid h-8 place-items-center">
+      <span className="grid h-8 place-items-center">
         {roll ? (
           <DiceGlyph value={roll.diceResult} className="size-7" muted={pending} />
         ) : missed ? (
@@ -70,7 +70,7 @@ function DayTile({
 
       <span
         className={cn(
-          'max-w-full break-words text-center text-[10px] font-extrabold leading-tight sm:text-[11px]',
+          'max-w-full break-words text-center text-micro font-extrabold leading-tight',
           completed ? 'text-on-primary' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >
@@ -110,7 +110,7 @@ export function Last7DaysCard({
         action={
           <Link
             href="/history"
-            className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-caption font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             History
             <Icon icon={ArrowRight} size="xs" className="rtl:rotate-180" />
@@ -124,7 +124,7 @@ export function Last7DaysCard({
         ))}
       </ol>
 
-      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs border-t border-border pt-s-sm text-xs font-semibold text-muted">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs border-t border-border pt-s-sm text-caption font-semibold text-muted">
         <span className="inline-flex items-center gap-s-2xs">
           <Icon icon={CircleCheck} size="xs" className="text-accent-strong" />
           {completedCount} saved

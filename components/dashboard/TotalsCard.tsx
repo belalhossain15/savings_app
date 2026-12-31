@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CircleCheck, Flame, PiggyBank, Trophy, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CircleCheck, Flame, PiggyBank, Trophy, type LucideIcon } from '@/components/ui/icons';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { CardTitle, type TileTone } from '@/components/ui/Card';
 import { Coin3D } from '@/components/ui/Coin3D';
@@ -32,11 +32,11 @@ function MiniStat({
 }) {
   return (
     <div className="min-w-0">
-      <p className="flex items-start gap-s-2xs break-words text-[11.5px] font-bold leading-snug text-muted">
+      <p className="flex items-start gap-s-2xs break-words text-micro font-bold leading-snug text-muted">
         <Icon icon={icon} size="xs" className={cn('mt-0.5', MINI_STAT_ICON_TONE[tone])} />
         {label}
       </p>
-      <p className="mt-s-2xs break-words text-[17px] font-extrabold leading-[1.05] tracking-tight text-ink">{value}</p>
+      <p className="mt-s-2xs break-words text-title font-extrabold leading-[1.05] tracking-tight text-ink numeric">{value}</p>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function TotalsCard({
         action={
           <Link
             href="/statistics"
-            className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-s-3xs rounded-full bg-surface-2 px-s-sm py-s-2xs text-caption font-bold text-ink-soft transition-colors hover:bg-surface-3 hover:text-ink"
           >
             Stats
             <Icon icon={ArrowRight} size="xs" className="rtl:rotate-180" />
@@ -78,9 +78,9 @@ export function TotalsCard({
           <AnimatedNumber
             value={stats.totalMinor}
             format={(value) => formatBDT(Math.round(value))}
-            className="block break-words text-[40px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[48px]"
+            className="block break-words text-display font-extrabold tracking-[-0.035em] text-ink numeric sm:text-display-lg"
           />
-          <p className="mt-s-xs text-[13px] leading-relaxed text-muted">
+          <p className="mt-s-xs text-label leading-relaxed text-muted">
             {stats.completedDays === 0
               ? 'Confirm your first saving to see it grow.'
               : `Across ${stats.completedDays} saved ${stats.completedDays === 1 ? 'day' : 'days'}.`}

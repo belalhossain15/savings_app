@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Target } from 'lucide-react';
+import { ArrowRight, Target } from '@/components/ui/icons';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { Card, CardTitle } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
 import { ProgressBar } from '@/components/ui/ProgressBar';
@@ -65,7 +65,7 @@ export function ChallengeCard() {
   }
 
   return (
-    <Card className="p-s-md sm:p-s-md">
+    <Card className="p-s-md">
       <div className="flex flex-col gap-s-md sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <CardTitle
@@ -93,16 +93,16 @@ export function ChallengeCard() {
           {round && progress ? (
             <div className="mt-s-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs">
-                <p className="text-[17px] font-extrabold leading-none tracking-tight text-ink">
+                <p className="text-title font-extrabold leading-none tracking-tight text-ink numeric">
                   <AnimatedNumber
                     value={progress.savedMinor}
                     format={(value) => formatBDT(Math.round(value))}
                   />
-                  <span className="ms-s-2xs text-[13px] font-medium text-muted">
+                  <span className="ms-s-2xs text-label font-medium text-muted">
                     of {formatBDT(progress.totalMinor)}
                   </span>
                 </p>
-                <p className="text-xs font-semibold text-muted sm:ms-auto sm:text-end">
+                <p className="text-caption font-semibold text-muted sm:ms-auto sm:text-end">
                   {progress.activeCount} of 365 struck off
                 </p>
               </div>
@@ -113,21 +113,22 @@ export function ChallengeCard() {
                 label="365-Day Challenge progress"
                 className="mt-s-xs"
               />
-              <p className="mt-s-xs text-xs leading-relaxed text-muted">{statusLine}</p>
+              <p className="mt-s-xs text-caption leading-relaxed text-muted">{statusLine}</p>
             </div>
           ) : (
-            <p className="mt-s-sm text-[13px] leading-relaxed text-muted">
+            <p className="mt-s-sm text-label leading-relaxed text-muted">
               {statusLine} One saving per calendar day; missed days can be filled later.
             </p>
           )}
         </div>
 
         <div className="shrink-0 sm:ps-s-2xs">
-          <Link href="/challenge" className="block">
-            <Button variant={buttonVariant} className="w-full sm:w-auto">
-              {buttonLabel}
-              <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
-            </Button>
+          <Link
+            href="/challenge"
+            className={buttonClassName({ variant: buttonVariant, className: 'w-full sm:w-auto' })}
+          >
+            {buttonLabel}
+            <Icon icon={ArrowRight} size="sm" className="rtl:rotate-180" />
           </Link>
         </div>
       </div>

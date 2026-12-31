@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleCheck, Pencil, Trash2, type LucideIcon } from 'lucide-react';
+import { CircleCheck, Pencil, Trash2, type LucideIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
 import { formatBDT } from '@/lib/savings/currency';
@@ -24,7 +24,7 @@ function ChangeRow({
   after: string;
 }) {
   return (
-    <p className="mt-s-2xs text-[13px] leading-relaxed text-ink-soft">
+    <p className="mt-s-2xs text-label leading-relaxed text-ink-soft">
       <span className="font-medium text-muted">{label}: </span>
       <span className="font-medium text-ink line-through decoration-danger/50">{before}</span>
       <span className="mx-s-2xs text-muted">→</span>
@@ -57,20 +57,20 @@ function AuditEntry({
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className="flex flex-wrap items-center gap-s-2xs">
-          <p className="text-sm font-semibold text-ink">{meta.label}</p>
+          <p className="text-body font-semibold text-ink">{meta.label}</p>
           {isLatest ? <Badge tone="outline">Latest</Badge> : null}
           {log.action === 'created' && log.metadata.late ? <Badge tone="warning">Late catch-up</Badge> : null}
           {log.metadata.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
         </div>
-        <p className="mt-s-3xs text-xs text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
+        <p className="mt-s-3xs text-caption text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
 
         {log.action === 'created' && after ? (
-          <p className="mt-s-2xs text-sm text-ink-soft">
+          <p className="mt-s-2xs text-body text-ink-soft">
             Saved <span className="font-semibold text-ink">{formatBDT(after.amountMinor)}</span> (#{after.number}) for{' '}
             <span className="font-medium text-ink">{formatDateMedium(after.savedDate)}</span>
           </p>
         ) : log.action === 'deleted' && before ? (
-          <p className="mt-s-2xs text-sm text-ink-soft">
+          <p className="mt-s-2xs text-body text-ink-soft">
             Removed <span className="font-semibold text-ink">{formatBDT(before.amountMinor)}</span> (#{before.number})
             for <span className="font-medium text-ink">{formatDateMedium(before.savedDate)}</span>
           </p>
@@ -91,13 +91,13 @@ function AuditEntry({
               />
             ) : null}
             {before.number === after.number && before.savedDate === after.savedDate ? (
-              <p className="mt-s-2xs text-[13px] text-muted">Details re-saved without changes.</p>
+              <p className="mt-s-2xs text-label text-muted">Details re-saved without changes.</p>
             ) : null}
           </div>
         ) : null}
 
         {log.metadata.reason ? (
-          <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-xs py-s-2xs text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-xs py-s-2xs text-label leading-relaxed text-ink-soft">
             “{log.metadata.reason}”
           </p>
         ) : null}

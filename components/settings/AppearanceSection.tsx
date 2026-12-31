@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { Monitor, Moon, Palette, Play, Sun } from 'lucide-react';
+import { Monitor, Moon, Palette, Play, Sun } from '@/components/ui/icons';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
@@ -94,7 +94,7 @@ export function AppearanceSection() {
         </div>
       </SettingRow>
 
-      <p className="text-[13px] leading-relaxed text-muted">
+      <p className="text-label leading-relaxed text-muted">
         Animations slow down when your device has{' '}
         <span className="font-semibold text-ink-soft">Reduce motion</span> enabled.
       </p>

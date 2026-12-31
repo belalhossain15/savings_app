@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleCheck, History, Pencil, Trash2, type LucideIcon } from 'lucide-react';
+import { CircleCheck, History, Pencil, Trash2, type LucideIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
@@ -30,27 +30,27 @@ function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: stri
       </span>
       <div className="min-w-0 flex-1 pt-0.5">
         <div className="flex flex-wrap items-center gap-s-2xs">
-          <p className="break-words text-sm font-semibold text-ink">{meta.label}</p>
+          <p className="break-words text-body font-semibold text-ink">{meta.label}</p>
           {isLatest ? <Badge tone="outline">Latest</Badge> : null}
           {log.metadata.late ? <Badge tone="warning">Late confirm</Badge> : null}
           {log.metadata.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
         </div>
-        <p className="mt-s-3xs text-xs text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
+        <p className="mt-s-3xs text-caption text-muted">{formatDateTime(log.createdAt, timeZone)}</p>
 
         {log.action === 'edited' && before !== null && after !== null ? (
-          <p className="mt-s-2xs text-sm text-ink-soft">
+          <p className="mt-s-2xs text-body text-ink-soft">
             <span className="font-medium text-ink">{formatBDT(before)}</span>
             <span className="mx-s-2xs text-muted">→</span>
             <span className="font-medium text-accent-strong">{formatBDT(after)}</span>
           </p>
         ) : after !== null ? (
-          <p className="mt-s-2xs text-sm text-ink-soft">
+          <p className="mt-s-2xs text-body text-ink-soft">
             Amount <span className="font-semibold text-ink">{formatBDT(after)}</span>
           </p>
         ) : null}
 
         {log.metadata.reason ? (
-          <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-xs py-s-2xs text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-xs py-s-2xs text-label leading-relaxed text-ink-soft">
             “{log.metadata.reason}”
           </p>
         ) : null}

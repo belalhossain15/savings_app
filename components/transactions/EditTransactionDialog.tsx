@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { Pencil } from 'lucide-react';
+import { Pencil } from '@/components/ui/icons';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Input, Textarea } from '@/components/ui/Input';
@@ -150,7 +150,7 @@ function EditTransactionForm({
             autoComplete="off"
             placeholder="0"
             invalid={Boolean(error)}
-            leadingIcon={<span className="text-[15px] font-bold text-ink-soft">৳</span>}
+            leadingIcon={<span className="text-input font-bold text-ink-soft">৳</span>}
             autoFocus
             disabled={saving}
           />
@@ -165,7 +165,7 @@ function EditTransactionForm({
                 setAmount(minorToInput(roll.targetAmountMinor));
                 setError(null);
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-caption font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Match target · {formatBDT(roll.targetAmountMinor)}
             </button>
@@ -176,7 +176,7 @@ function EditTransactionForm({
               type="button"
               disabled={saving}
               onClick={() => bumpAmount(taka)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-caption font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               +{formatBDT(taka * 100)}
             </button>
@@ -184,7 +184,7 @@ function EditTransactionForm({
         </div>
 
         {targetChanged && parsedPreview.minor !== transaction.amountMinor ? (
-          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
+          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-label text-ink-soft">
             New amount: <span className="font-semibold text-ink">{formatBDT(parsedPreview.minor)}</span>
             {parsedPreview.minor !== roll.targetAmountMinor ? (
               <span className="text-muted"> · target {formatBDT(roll.targetAmountMinor)}</span>

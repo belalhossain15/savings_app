@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Pencil, Target, Trash2 } from 'lucide-react';
+import { Pencil, Target, Trash2 } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -90,17 +90,17 @@ export function ChallengeDetailDialog({
       <div className="flex flex-col gap-s-sm">
         <dl className="grid gap-s-xs sm:grid-cols-2">
           <div className="rounded-tile bg-surface-2 p-s-sm sm:col-span-2">
-            <dt className="text-xs font-semibold text-muted">Amount saved</dt>
+            <dt className="text-caption font-semibold text-muted">Amount saved</dt>
             <dd className="mt-s-3xs flex flex-wrap items-center gap-s-2xs">
-              <span className="text-[28px] font-extrabold leading-none tracking-tight text-ink">
+              <span className="text-heading-lg font-extrabold leading-none tracking-tight text-ink">
                 {formatBDT(saving.amountMinor)}
               </span>
               <Badge tone="neutral">Number {saving.number} of 365</Badge>
             </dd>
           </div>
           <div className="rounded-tile bg-surface-2 p-s-sm">
-            <dt className="text-xs font-semibold text-muted">Saving day</dt>
-            <dd className="mt-s-3xs text-sm font-semibold leading-snug text-ink">{formatDateFull(saving.savedDate)}</dd>
+            <dt className="text-caption font-semibold text-muted">Saving day</dt>
+            <dd className="mt-s-3xs text-body font-semibold leading-snug text-ink">{formatDateFull(saving.savedDate)}</dd>
             <dd className="mt-s-2xs flex flex-wrap gap-s-2xs">
               {late ? (
                 <Badge tone="warning">Late catch-up</Badge>
@@ -111,20 +111,20 @@ export function ChallengeDetailDialog({
             </dd>
           </div>
           <div className="rounded-tile bg-surface-2 p-s-sm">
-            <dt className="text-xs font-semibold text-muted">Confirmed on</dt>
-            <dd className="mt-s-3xs text-sm font-semibold leading-snug text-ink">
+            <dt className="text-caption font-semibold text-muted">Confirmed on</dt>
+            <dd className="mt-s-3xs text-body font-semibold leading-snug text-ink">
               {formatDateTime(saving.savedAt, timeZone)}
             </dd>
-            <dd className="mt-s-2xs text-xs leading-snug text-muted">
+            <dd className="mt-s-2xs text-caption leading-snug text-muted">
               Challenge started {formatDateMedium(round.startDate)} · {timeZone}
             </dd>
           </div>
         </dl>
 
         <div>
-          <h3 className="text-sm font-bold text-ink">Audit trail</h3>
+          <h3 className="text-body font-bold text-ink">Audit trail</h3>
           {logs.length === 0 ? (
-            <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-muted">
+            <p className="mt-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label text-muted">
               No audit entries were recorded for this saving.
             </p>
           ) : (
@@ -135,7 +135,7 @@ export function ChallengeDetailDialog({
         </div>
 
         {!editable ? (
-          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-muted">
+          <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-muted">
             Past rounds are read-only.
           </p>
         ) : null}

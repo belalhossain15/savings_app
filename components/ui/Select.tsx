@@ -1,10 +1,10 @@
 'use client';
 
-import { forwardRef, type SelectHTMLAttributes } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { forwardRef, useContext, type SelectHTMLAttributes } from 'react';
+import { ChevronDown } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { Icon } from './Icon';
-import { inputBaseClass } from './Input';
+import { FieldControlContext, inputBaseClass } from './Input';
 
 export interface SelectOption {
   value: string;
@@ -19,14 +19,19 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { options, className, wrapperClassName, invalid, ...props },
+  { options, className, wrapperClassName, invalid, id, 'aria-describedby': ariaDescribedBy, ...props },
   ref,
 ) {
+  const field = useContext(FieldControlContext);
+  const describedBy = [ariaDescribedBy, field?.describedBy].filter(Boolean).join(' ') || undefined;
+  const isInvalid = Boolean(invalid || field?.invalid);
   return (
     <div className={cn('relative', wrapperClassName)}>
       <select
         ref={ref}
-        aria-invalid={invalid || undefined}
+        id={id ?? field?.controlId}
+        aria-invalid={isInvalid || undefined}
+        aria-describedby={describedBy}
         className={cn(inputBaseClass, 'min-h-12 cursor-pointer appearance-none truncate py-s-2xs leading-snug pe-s-xl', className)}
         {...props}
       >

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CloudOff } from 'lucide-react';
+import { CloudOff } from '@/components/ui/icons';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { Icon } from '@/components/ui/Icon';
 import { LogoMark } from '@/components/ui/Logo';
 
@@ -22,17 +23,14 @@ export default function OfflinePage() {
         <span className="mx-auto mt-s-md grid size-12 place-items-center rounded-full bg-surface-2 text-ink-soft">
           <Icon icon={CloudOff} size="lg" />
         </span>
-        <h1 className="mt-s-sm break-words text-balance text-[28px] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+        <h1 className="mt-s-sm break-words text-balance text-heading-lg font-extrabold tracking-[-0.03em] text-ink">
           You’re offline
         </h1>
-        <p className="mx-auto mt-s-2xs max-w-xs break-words text-pretty text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-s-2xs max-w-xs break-words text-pretty text-body leading-relaxed text-muted">
           This screen needs a connection. Your saved rolls and settings on this device are safe — reconnect and try
           again.
         </p>
-        <Link
-          href="/"
-          className="mt-s-md inline-flex h-12 items-center justify-center rounded-full bg-primary px-s-md text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong"
-        >
+        <Link href="/" className={buttonClassName({ size: 'lg', className: 'mt-s-md w-full sm:w-auto' })}>
           Try again
         </Link>
       </main>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { X } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { IconButton } from './Button';
 import { Icon } from './Icon';
@@ -153,12 +153,12 @@ export function Modal({
             {icon ? <div className="shrink-0">{icon}</div> : null}
             <div className="min-w-0 flex-1">
               {title ? (
-                <h2 id={titleId} className="break-words text-balance text-lg font-extrabold leading-7 tracking-tight text-ink">
+                <h2 id={titleId} className="break-words text-balance text-title font-extrabold leading-6 tracking-tight text-ink">
                   {title}
                 </h2>
               ) : null}
               {description ? (
-                <p id={descriptionId} className="mt-s-2xs break-words text-pretty text-sm leading-relaxed text-muted">
+                <p id={descriptionId} className="mt-s-2xs break-words text-pretty text-body leading-relaxed text-muted">
                   {description}
                 </p>
               ) : null}

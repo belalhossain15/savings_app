@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { CircleCheck, Target } from 'lucide-react';
+import { CircleCheck, Target } from '@/components/ui/icons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -153,22 +153,22 @@ function ChallengeEntryForm({
       <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <dl className="flex flex-wrap items-stretch gap-s-xs">
           <div className="min-w-[140px] flex-1 rounded-tile bg-surface-2 px-s-sm py-s-xs">
-            <dt className="text-xs font-semibold text-muted">Amount to save</dt>
-            <dd className="mt-s-3xs text-[28px] font-extrabold leading-none tracking-tight text-ink tabular-nums">
+            <dt className="text-caption font-semibold text-muted">Amount to save</dt>
+            <dd className="mt-s-3xs text-heading-lg font-extrabold leading-none tracking-tight text-ink numeric">
               {selectedNumber === null ? '—' : formatBDT(selectedNumber * 100)}
             </dd>
           </div>
           <div className="min-w-[140px] flex-1 rounded-tile bg-surface-2 px-s-sm py-s-xs">
-            <dt className="text-xs font-semibold text-muted">Saving day</dt>
-            <dd className="mt-s-2xs text-sm font-bold leading-tight text-ink">
+            <dt className="text-caption font-semibold text-muted">Saving day</dt>
+            <dd className="mt-s-2xs text-body font-bold leading-tight text-ink">
               {selectedDate === today ? 'Today' : 'Missed day'}
-              <span className="block text-[13px] font-medium text-muted">{formatDateMedium(selectedDate)}</span>
+              <span className="block text-label font-medium text-muted">{formatDateMedium(selectedDate)}</span>
             </dd>
           </div>
         </dl>
 
         <div>
-          <p id={numberLabelId} className="text-sm font-semibold text-ink">
+          <p id={numberLabelId} className="text-body font-semibold text-ink">
             Choose an amount <span className="font-medium text-muted">({availableNumbers.length} left)</span>
           </p>
           <div
@@ -190,7 +190,7 @@ function ChallengeEntryForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-caption font-bold numeric transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
@@ -227,7 +227,7 @@ function ChallengeEntryForm({
 
         {late ? (
           <Alert tone="warning" title="Late catch-up">
-            <p className="text-[13px] leading-relaxed">
+            <p className="text-label leading-relaxed">
               Counts for {formatDateMedium(selectedDate)} and is marked late. Use it for a day you saved but forgot to
               log.
             </p>
@@ -236,7 +236,7 @@ function ChallengeEntryForm({
 
         {willComplete ? (
           <Alert tone="success" title="Final amount">
-            <p className="text-[13px] leading-relaxed">
+            <p className="text-label leading-relaxed">
               This is the last remaining amount. Confirming it completes the challenge with{' '}
               {formatBDT(CHALLENGE_365_TOTAL_MINOR)} saved.
             </p>
@@ -244,18 +244,18 @@ function ChallengeEntryForm({
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-[13px] font-medium leading-snug text-danger-strong">
+          <p role="alert" className="text-label font-medium leading-snug text-danger-strong">
             {error}
           </p>
         ) : null}
 
-        <p className="text-[12.5px] leading-relaxed text-muted">
+        <p className="text-caption leading-relaxed text-muted">
           Confirm time: {formatDateMedium(today)} in {timeZone}. One saving per calendar day; each amount 1–365 is used
           once.
         </p>
 
         {selectedNumber === null ? (
-          <p id={pickHintId} className="text-[12.5px] leading-relaxed text-muted">
+          <p id={pickHintId} className="text-caption leading-relaxed text-muted">
             Pick an amount above to continue.
           </p>
         ) : null}

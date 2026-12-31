@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { Coins, Info } from 'lucide-react';
+import { Coins, Info } from '@/components/ui/icons';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -99,10 +99,10 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
             placeholder="10"
             invalid={Boolean(validationError || submitError)}
             disabled={saving}
-            leadingIcon={<span className="text-[15px] font-bold text-ink-soft">৳</span>}
+            leadingIcon={<span className="text-input font-bold text-ink-soft">৳</span>}
             className="pe-28"
             trailing={
-              <Button type="submit" size="sm" loading={saving} disabled={!dirty || saving} className="me-0.5">
+              <Button type="submit" size="sm" loading={saving} disabled={!dirty || saving} className="me-s-3xs">
                 {saving ? 'Saving…' : 'Save'}
               </Button>
             }
@@ -110,8 +110,8 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
         </Field>
 
         <div>
-          <p className="break-words text-sm font-semibold text-ink">Roll values at this multiplier</p>
-          <p className="mt-s-2xs text-[13px] text-muted">Dice roll × multiplier = target amount</p>
+          <p className="break-words text-body font-semibold text-ink">Roll values at this multiplier</p>
+          <p className="mt-s-2xs text-label text-muted">Dice roll × multiplier = target amount</p>
           <ul className="mt-s-xs grid grid-cols-3 gap-s-2xs sm:grid-cols-6">
             {DICE_VALUES.map((dice) => (
               <li
@@ -119,8 +119,8 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
                 className="flex flex-col items-center gap-s-2xs rounded-tile bg-surface-2 px-s-2xs py-s-xs text-center"
               >
                 <DiceGlyph value={dice} className="size-8" />
-                <span className="text-[11px] text-muted">Roll {dice}</span>
-                <span className="text-[13px] font-semibold tracking-tight text-ink">
+                <span className="text-micro text-muted">Roll {dice}</span>
+                <span className="text-label font-semibold tracking-tight text-ink numeric">
                   {inRange && minor !== null ? formatBDT(dice * minor) : '—'}
                 </span>
               </li>

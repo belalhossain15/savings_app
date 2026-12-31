@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { Icon, type IconSize } from './Icon';
 
@@ -64,11 +64,11 @@ export function CardTitle({
       <div className="flex min-w-0 flex-1 basis-[190px] items-start gap-s-xs">
         {icon ? <IconTile icon={icon} tone={tone} /> : null}
         <div className="min-w-0">
-          <h2 id={id} className="break-words text-balance text-base font-extrabold leading-6 tracking-tight text-ink">
+          <h2 id={id} className="break-words text-balance text-lead font-extrabold leading-6 tracking-tight text-ink">
             {title}
           </h2>
           {description ? (
-            <p className="mt-s-2xs break-words text-pretty text-[13px] leading-relaxed text-muted">{description}</p>
+            <p className="mt-s-2xs break-words text-pretty text-label leading-relaxed text-muted">{description}</p>
           ) : null}
         </div>
       </div>

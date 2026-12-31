@@ -10,7 +10,7 @@ import {
   SearchX,
   Trash2,
   X,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card, CardTitle } from '@/components/ui/Card';
@@ -81,18 +81,18 @@ function HistoryRow({
     <li className="flex flex-col gap-s-xs py-s-sm last:pb-0 sm:flex-row sm:items-center sm:gap-s-sm">
       <div className="flex min-w-0 flex-1 items-center gap-s-xs">
         <div className="grid w-[52px] shrink-0 place-items-center rounded-tile bg-primary-soft py-s-2xs text-ink">
-          <span className="text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-ink-soft">
+          <span className="text-micro font-medium uppercase leading-none tracking-[0.08em] text-ink-soft">
             {weekdayShort(entry.savedDate)}
           </span>
-          <span className="mt-s-3xs text-xl font-semibold leading-none tracking-tight">{parts.day}</span>
-          <span className="mt-s-3xs text-[10px] font-medium leading-none text-ink-soft">
+          <span className="mt-s-3xs text-heading-sm font-semibold leading-none tracking-tight">{parts.day}</span>
+          <span className="mt-s-3xs text-micro font-medium leading-none text-ink-soft">
             {monthName(parts.month, true)}
           </span>
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
-            <p className="text-[15px] font-extrabold tracking-tight text-ink">
+            <p className="text-input font-extrabold tracking-tight text-ink">
               {formatBDT(entry.amountMinor)}
             </p>
             <Badge tone="neutral">Number {entry.number}</Badge>
@@ -104,7 +104,7 @@ function HistoryRow({
             ) : null}
             {entry.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
           </div>
-          <p className="mt-s-3xs text-xs leading-snug text-muted">
+          <p className="mt-s-3xs text-caption leading-snug text-muted">
             For {formatDateFull(entry.savedDate)} · confirmed {formatDateTime(entry.savedAt, timeZone)}
           </p>
         </div>
@@ -228,14 +228,14 @@ export function ChallengeHistoryCard({
             }
           />
           {hasQuery ? (
-            <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-[13px] text-muted">
+            <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-label text-muted">
               <span>
                 Showing <span className="font-semibold text-ink">{filtered.length}</span> of {entries.length} savings
               </span>
               <button
                 type="button"
                 onClick={() => handleQueryChange('')}
-                className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-semibold text-ink transition-colors hover:bg-surface-2"
+                className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-caption font-semibold text-ink transition-colors hover:bg-surface-2"
               >
                 Clear search
               </button>
@@ -285,7 +285,7 @@ export function ChallengeHistoryCard({
               <Button variant="secondary" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
                 Show more
               </Button>
-              <p className="text-xs text-muted">
+              <p className="text-caption text-muted">
                 Showing {Math.min(visible, filtered.length)} of {filtered.length}
               </p>
             </div>

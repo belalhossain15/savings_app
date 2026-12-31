@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { ChartTooltip } from '@/components/statistics/ChartTooltip';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
 import type { WeeklyPoint } from '@/lib/savings/engine';
 
@@ -23,16 +24,11 @@ function WeeklyTooltip({ active, payload }: TooltipProps) {
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
-    <div className="rounded-tile border border-border bg-surface px-s-sm py-s-xs shadow-overlay">
-      <p className="text-xs text-muted">
-        Week of {point.rangeLabel}
-        {point.isCurrent ? ' · this week' : ''}
-      </p>
-      <p className="mt-0.5 text-base font-semibold tracking-tight text-ink">{formatBDT(point.totalMinor)}</p>
-      <p className="mt-0.5 text-xs text-muted">
-        {point.completedDays} of 7 {point.completedDays === 1 ? 'day' : 'days'} saved
-      </p>
-    </div>
+    <ChartTooltip
+      title={`Week of ${point.rangeLabel}${point.isCurrent ? ' · this week' : ''}`}
+      value={formatBDT(point.totalMinor)}
+      detail={`${point.completedDays} of 7 ${point.completedDays === 1 ? 'day' : 'days'} saved`}
+    />
   );
 }
 

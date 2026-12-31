@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from '@/components/ui/icons';
 import { Card, CardTitle, type TileTone } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
 
@@ -23,7 +23,7 @@ export function SettingsSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
-      <Card className="p-s-md sm:p-s-md">
+      <Card className="p-s-md">
         <CardTitle id={`${id}-title`} icon={icon} title={title} description={description} tone={tone} action={badge} />
         <div className="mt-s-md flex flex-col gap-s-md">{children}</div>
       </Card>
@@ -49,7 +49,7 @@ export function SettingNote({
   children: ReactNode;
 }) {
   return (
-    <div className={cn('border-s-2 ps-s-sm text-[13px] leading-relaxed', NOTE_TONES[tone], className)}>
+    <div className={cn('border-s-2 ps-s-sm text-label leading-relaxed', NOTE_TONES[tone], className)}>
       {children}
     </div>
   );
@@ -78,13 +78,13 @@ export function SettingRow({
     >
       <div className="min-w-0">
         {htmlFor ? (
-          <label htmlFor={htmlFor} className="block cursor-pointer break-words text-sm font-semibold text-ink">
+          <label htmlFor={htmlFor} className="block cursor-pointer break-words text-body font-semibold text-ink">
             {title}
           </label>
         ) : (
-          <p className="break-words text-sm font-semibold text-ink">{title}</p>
+          <p className="break-words text-body font-semibold text-ink">{title}</p>
         )}
-        {description ? <p className="mt-s-2xs break-words text-[13px] leading-relaxed text-muted">{description}</p> : null}
+        {description ? <p className="mt-s-2xs break-words text-label leading-relaxed text-muted">{description}</p> : null}
       </div>
       <div className="shrink-0">{children}</div>
     </div>

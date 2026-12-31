@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from '@/components/ui/icons';
 import { cn } from '@/lib/utils';
 import { IconTile, type TileTone } from './Card';
 
@@ -31,17 +31,17 @@ export function StatTile({
     <div className={cn('border-t border-border pt-s-sm', className)}>
       <div className="flex items-center gap-s-xs">
         <IconTile icon={icon} tone={tone} className="size-9" iconSize="md" />
-        <p className="min-w-0 flex-1 break-words text-[13px] font-semibold leading-snug text-ink-soft">{label}</p>
+        <p className="min-w-0 flex-1 break-words text-label font-semibold leading-snug text-ink-soft">{label}</p>
       </div>
       <p
         className={cn(
-          'mt-s-xs break-words text-[26px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[30px]',
+          'mt-s-xs break-words text-heading-lg font-extrabold leading-[1.05] tracking-tight text-ink numeric sm:text-display-sm',
           valueClassName,
         )}
       >
         {value}
       </p>
-      {hint ? <p className="mt-s-2xs break-words text-xs leading-snug text-muted">{hint}</p> : null}
+      {hint ? <p className="mt-s-2xs break-words text-caption leading-snug text-muted">{hint}</p> : null}
       {footer ? <div className="mt-s-xs">{footer}</div> : null}
     </div>
   );

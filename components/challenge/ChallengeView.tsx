@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Target } from 'lucide-react';
+import { Target } from '@/components/ui/icons';
 import { Card, CardTitle } from '@/components/ui/Card';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
@@ -195,8 +195,8 @@ export function ChallengeView() {
           className="flex flex-col gap-s-xs border-y border-border py-s-sm sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <p className="text-sm font-bold text-ink">Challenge rounds</p>
-            <p className="mt-s-2xs text-[13px] leading-relaxed text-muted">
+            <p className="text-body font-bold text-ink">Challenge rounds</p>
+            <p className="mt-s-2xs text-label leading-relaxed text-muted">
               {challenges.length} rounds. Older rounds stay here as read-only history.
             </p>
           </div>
@@ -262,10 +262,10 @@ export function ChallengeView() {
           <ol className="mt-s-sm grid gap-s-sm sm:grid-cols-2">
             {HOW_IT_WORKS.map((text, index) => (
               <li key={index} className="flex items-start gap-s-xs">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tile-lime text-[13px] font-extrabold text-on-tile">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tile-lime text-label font-extrabold text-on-tile">
                   {index + 1}
                 </span>
-                <p className="text-[13px] leading-relaxed text-ink-soft">{text}</p>
+                <p className="text-label leading-relaxed text-ink-soft">{text}</p>
               </li>
             ))}
           </ol>

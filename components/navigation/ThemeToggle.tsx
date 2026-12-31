@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Monitor, Moon, Sun } from '@/components/ui/icons';
 import { IconButton } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { changeTheme, nextThemePreference } from '@/lib/theme-actions';

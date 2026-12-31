@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { ChartTooltip } from '@/components/statistics/ChartTooltip';
 import { formatBDT, formatCompactBDT } from '@/lib/savings/currency';
 import { formatDateFull } from '@/lib/savings/dates';
 import type { DailyPoint } from '@/lib/savings/engine';
@@ -29,13 +30,11 @@ function DailyTooltip({ active, payload }: TooltipProps) {
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
-    <div className="rounded-tile border border-border bg-surface px-s-sm py-s-xs shadow-overlay">
-      <p className="text-xs text-muted">{formatDateFull(point.date)}</p>
-      <p className="mt-0.5 text-base font-semibold tracking-tight text-ink">
-        {point.state === 'completed' ? formatBDT(point.totalMinor) : STATE_LABEL[point.state]}
-      </p>
-      {point.state === 'completed' ? <p className="mt-0.5 text-xs text-muted">Confirmed saving</p> : null}
-    </div>
+    <ChartTooltip
+      title={formatDateFull(point.date)}
+      value={point.state === 'completed' ? formatBDT(point.totalMinor) : STATE_LABEL[point.state]}
+      detail={point.state === 'completed' ? 'Confirmed saving' : undefined}
+    />
   );
 }
 

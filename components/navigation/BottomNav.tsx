@@ -15,7 +15,7 @@ export function BottomNav() {
       aria-label="Main navigation"
       className="bottom-nav fixed z-40 mx-auto max-w-md lg:hidden"
     >
-      <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-panel bg-ink-card px-s-3xs py-s-2xs shadow-overlay sm:px-s-2xs">
+      <ul className="grid min-h-[72px] grid-cols-6 items-center gap-s-3xs rounded-panel bg-ink-card px-s-3xs py-s-2xs shadow-overlay sm:px-s-2xs">
         {NAV_ITEMS.map((item) => {
           const active = isNavActive(pathname, item.href);
           const label = item.mobileLabel ?? item.label;
@@ -39,7 +39,7 @@ export function BottomNav() {
                 </span>
                 <span
                   className={cn(
-                    'line-clamp-2 max-w-full break-words text-center text-[10px] font-bold leading-[1.15] transition-colors',
+                    'line-clamp-2 max-w-full break-words text-center text-micro font-bold leading-[1.15] transition-colors',
                     active ? 'text-primary' : 'text-on-ink-card-muted group-hover:text-on-ink-card',
                   )}
                 >

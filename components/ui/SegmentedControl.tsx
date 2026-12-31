@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { Check } from 'lucide-react';
+import { Check } from '@/components/ui/icons';
 import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { Icon } from './Icon';
@@ -102,7 +102,7 @@ export function SegmentedControl<T extends string>({
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
               'inline-flex min-w-0 flex-1 items-center justify-center gap-s-2xs rounded-full border px-s-sm py-s-2xs text-center leading-tight transition-[background-color,border-color,color,box-shadow,transform] duration-150 disabled:cursor-not-allowed disabled:opacity-50',
-              size === 'sm' ? 'min-h-11 text-xs' : 'min-h-11 px-s-sm text-sm',
+              size === 'sm' ? 'min-h-11 text-caption' : 'min-h-11 px-s-sm text-body',
               active
                 ? 'btn-3d btn-edge-ink border-transparent bg-ink font-bold text-bg'
                 : 'border-border-control bg-surface font-semibold text-muted hover:border-ink hover:text-ink enabled:active:scale-[0.97]',

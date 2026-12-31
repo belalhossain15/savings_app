@@ -46,8 +46,8 @@ export function Logo({
     <span className={cn('inline-flex items-center gap-s-xs', className)}>
       <LogoMark className={markClassName} />
       <span className="flex flex-col leading-none">
-        <span className={cn('text-[20px] font-extrabold tracking-tight text-ink', wordClassName)}>RollSave</span>
-        {showTagline ? <span className="mt-s-3xs text-[11px] text-muted">Roll. Save. Repeat.</span> : null}
+        <span className={cn('text-heading-sm font-extrabold tracking-tight text-ink', wordClassName)}>RollSave</span>
+        {showTagline ? <span className="mt-s-3xs text-micro text-muted">Roll. Save. Repeat.</span> : null}
       </span>
     </span>
   );

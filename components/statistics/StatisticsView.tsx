@@ -16,7 +16,7 @@ import {
   Sparkles,
   Trophy,
   type LucideIcon,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardTitle, type TileTone } from '@/components/ui/Card';
@@ -150,7 +150,7 @@ export function StatisticsView() {
     {
       icon: PiggyBank,
       label: 'Total saved',
-      value: <AnimatedNumber value={stats.totalMinor} format={(value) => formatBDT(Math.round(value))} className="tabular-nums" />,
+      value: <AnimatedNumber value={stats.totalMinor} format={(value) => formatBDT(Math.round(value))} className="numeric" />,
       hint: `Confirmed savings since ${formatDateMedium(startDate)}.`,
       tone: 'primary',
     },
@@ -232,13 +232,13 @@ export function StatisticsView() {
             hint={kpi.hint}
             tone={kpi.tone}
             className="h-full"
-            valueClassName="tabular-nums"
+            valueClassName="numeric"
           />
         ))}
       </div>
 
       {/* Monthly bars */}
-      <Card className="p-s-md sm:p-s-md">
+      <Card className="p-s-md">
         <CardTitle
           icon={ChartColumn}
           title="Monthly savings"
@@ -257,12 +257,12 @@ export function StatisticsView() {
             />
           )}
         </div>
-        <p className="mt-s-xs text-xs text-muted">The current month is highlighted; earlier months are faded.</p>
+        <p className="mt-s-xs text-caption text-muted">The current month is highlighted; earlier months are faded.</p>
       </Card>
 
       <div className="grid gap-s-md xl:grid-cols-2 xl:gap-s-lg">
         {/* Daily area */}
-        <Card className="p-s-md sm:p-s-md">
+        <Card className="p-s-md">
           <CardTitle
             icon={ChartLine}
             title="Daily savings"
@@ -282,13 +282,13 @@ export function StatisticsView() {
               />
             )}
           </div>
-          <p className="mt-s-xs text-xs text-muted">
+          <p className="mt-s-xs text-caption text-muted">
             30-day total: <span className="font-semibold text-ink">{formatBDT(daily.reduce((sum, point) => sum + point.totalMinor, 0))}</span>
           </p>
         </Card>
 
         {/* Weekly comparison */}
-        <Card className="p-s-md sm:p-s-md">
+        <Card className="p-s-md">
           <CardTitle
             icon={Activity}
             title="Weekly comparison"
@@ -308,7 +308,7 @@ export function StatisticsView() {
               />
             )}
           </div>
-          <p className="mt-s-xs text-xs text-muted">
+          <p className="mt-s-xs text-caption text-muted">
             {weeklyAverageMinor > 0 ? (
               <>
                 <span className="me-s-3xs inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning-strong align-middle" aria-hidden />
@@ -323,7 +323,7 @@ export function StatisticsView() {
       </div>
 
       {/* Heatmap */}
-      <Card className="p-s-md sm:p-s-md">
+      <Card className="p-s-md">
         <CardTitle
           icon={Grid3x3}
           title="Consistency heatmap"
@@ -342,7 +342,7 @@ export function StatisticsView() {
             />
           )}
         </div>
-        <p className="mt-s-xs text-xs text-muted">
+        <p className="mt-s-xs text-caption text-muted">
           Today is <span className="font-medium text-ink-soft">{formatDateFull(today)}</span>. An outline marks today&apos;s
           square; hatched squares were rolled but not confirmed.
         </p>

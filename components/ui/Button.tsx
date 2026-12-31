@@ -1,36 +1,22 @@
 'use client';
 
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle } from '@/components/ui/icons';
 import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
+import {
+  BUTTON_SIZES,
+  BUTTON_VARIANTS,
+  buttonBaseClass,
+  buttonClassName,
+  onDarkSurfaceClass,
+  type ButtonSize,
+  type ButtonVariant,
+} from './button-styles';
 import { Icon } from './Icon';
 
-export type ButtonVariant = 'primary' | 'on-dark' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'danger-soft';
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
-
-/** Shared semantic surface for secondary actions placed on the dark ink-card hero. */
-export const onDarkSurfaceClass =
-  'border border-ink-card-border bg-ink-card-fill text-on-ink-card hover:bg-ink-card-fill-hover';
-
-const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'btn-edge-primary bg-primary text-on-primary hover:bg-primary-strong',
-  'on-dark': onDarkSurfaceClass,
-  secondary: 'btn-edge-secondary border border-border-control bg-surface-2 text-ink hover:bg-surface-3',
-  soft: 'btn-edge-soft bg-primary-soft text-primary-ink hover:brightness-[0.97] dark:hover:brightness-110',
-  ghost: 'text-ink-soft hover:bg-surface-2 hover:text-ink',
-  danger: 'btn-edge-danger bg-danger text-on-danger hover:bg-danger-strong',
-  'danger-soft': 'bg-danger-soft text-danger-strong hover:brightness-95 dark:hover:brightness-110',
-};
-
-const SIZES: Record<ButtonSize, string> = {
-  // Touch targets: compact buttons still keep a 44px (min-h-11) hit area.
-  sm: 'min-h-11 gap-s-2xs rounded-full px-s-sm py-s-2xs text-[13px] leading-tight',
-  md: 'min-h-11 gap-s-2xs rounded-full px-s-md py-s-2xs text-sm leading-tight',
-  lg: 'min-h-[54px] gap-s-xs rounded-full px-s-lg py-s-xs text-[15px] leading-tight',
-  icon: 'size-12 rounded-full',
-  'icon-sm': 'size-11 rounded-full',
-};
+export { buttonClassName, onDarkSurfaceClass };
+export type { ButtonLinkSize, ButtonSize, ButtonVariant } from './button-styles';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -59,12 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={unavailable}
       aria-busy={loading || undefined}
-      className={cn(
-        'btn-3d inline-flex max-w-full shrink-0 select-none items-center justify-center text-center font-semibold disabled:pointer-events-none disabled:opacity-50 [&>svg]:shrink-0',
-        VARIANTS[variant],
-        SIZES[size],
-        className,
-      )}
+      className={cn(buttonBaseClass, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], className)}
       onClick={(event) => {
         if (unavailable) return;
         haptic('tap');
@@ -111,9 +92,12 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       disabled={unavailable}
       aria-busy={loading || undefined}
       className={cn(
-        'btn-3d inline-grid shrink-0 place-items-center disabled:pointer-events-none disabled:opacity-50',
-        VARIANTS[variant],
-        SIZES[size],
+        buttonBaseClass,
+        'inline-grid place-items-center',
+        BUTTON_VARIANTS[variant],
+        size === 'sm' && 'size-11 rounded-full',
+        size === 'md' && 'size-12 rounded-full',
+        size === 'icon-sm' && 'size-11 rounded-full',
         className,
       )}
       onClick={(event) => {

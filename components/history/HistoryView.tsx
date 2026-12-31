@@ -13,7 +13,7 @@ import {
   SearchX,
   Trash2,
   X,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { AuditTrailDialog } from '@/components/transactions/AuditTrailDialog';
 import { DeleteTransactionDialog } from '@/components/transactions/DeleteTransactionDialog';
@@ -23,6 +23,7 @@ import {
 } from '@/components/transactions/EditTransactionDialog';
 import { Badge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
@@ -121,14 +122,14 @@ function HistoryRow({
         >
           <span
             className={cn(
-              'text-[10px] font-medium uppercase leading-none tracking-[0.08em]',
+              'text-micro font-medium uppercase leading-none tracking-[0.08em]',
               completed && 'text-ink-soft',
             )}
           >
             {weekdayShort(roll.rollDate)}
           </span>
-          <span className="mt-s-3xs text-xl font-semibold leading-none tracking-tight text-ink">{parts.day}</span>
-          <span className={cn('mt-s-3xs text-[10px] font-medium leading-none', completed && 'text-ink-soft')}>
+          <span className="mt-s-3xs text-heading-sm font-semibold leading-none tracking-tight text-ink">{parts.day}</span>
+          <span className={cn('mt-s-3xs text-micro font-medium leading-none', completed && 'text-ink-soft')}>
             {monthName(parts.month, true)}
           </span>
         </div>
@@ -137,7 +138,7 @@ function HistoryRow({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
-            <p className="text-[15px] font-semibold tracking-tight text-ink">
+            <p className="text-input font-semibold tracking-tight text-ink">
               {completed ? formatBDT(txn.amountMinor) : formatBDT(roll.targetAmountMinor)}
             </p>
             {completed ? (
@@ -157,7 +158,7 @@ function HistoryRow({
               </Badge>
             )}
           </div>
-          <p className="mt-s-3xs break-words text-xs leading-snug text-muted">
+          <p className="mt-s-3xs break-words text-caption leading-snug text-muted">
             Rolled {roll.diceResult} × {formatBDT(roll.multiplierMinor)} = {formatBDT(roll.targetAmountMinor)}
             {completed && txn.amountMinor !== roll.targetAmountMinor
               ? ` · target was ${formatBDT(roll.targetAmountMinor)}`
@@ -367,21 +368,21 @@ export function HistoryView() {
           tone="accent"
           label={hasFilters ? 'Saved in these results' : 'Total saved (all time)'}
           value={formatBDT(totals.savedMinor)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
         <StatTile
           icon={CalendarCheck}
           tone="primary"
           label={hasFilters ? 'Confirmed days in results' : 'Confirmed days (all time)'}
           value={String(totals.completedCount)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
         <StatTile
           icon={Hourglass}
           tone="warning"
           label={hasFilters ? 'Pending rolls in results' : 'Pending rolls (all time)'}
           value={String(totals.pendingCount)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
       </div>
 
@@ -448,14 +449,14 @@ export function HistoryView() {
           </div>
         </div>
         {hasFilters ? (
-          <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-[13px] text-muted">
+          <div className="mt-s-xs flex flex-wrap items-center justify-between gap-s-2xs text-label text-muted">
             <span>
               Showing <span className="font-medium text-ink">{filtered.length}</span> of {allEntries.length} rolled days
             </span>
             <button
               type="button"
               onClick={clearFilters}
-              className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-surface-2 active:scale-95"
+              className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-caption font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-surface-2 active:scale-95"
             >
               Clear filters
             </button>
@@ -470,8 +471,8 @@ export function HistoryView() {
           description="Your first roll will appear here. Roll today’s dice on the dashboard."
           className="rounded-card border border-dashed border-border bg-surface"
           action={
-            <Link href="/dashboard">
-              <Button>Go to dashboard</Button>
+            <Link href="/dashboard" className={buttonClassName()}>
+              Go to dashboard
             </Link>
           }
         />
@@ -493,8 +494,8 @@ export function HistoryView() {
             <section key={group.monthKey} aria-label={formatMonthYear(group.monthKey)}>
               <Card className="p-s-sm sm:p-s-md">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-s-xs gap-y-s-3xs">
-                  <h2 className="text-sm font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
-                  <p className="text-xs text-muted sm:text-end">
+                  <h2 className="text-body font-semibold tracking-tight text-ink">{formatMonthYear(group.monthKey)}</h2>
+                  <p className="text-caption text-muted sm:text-end">
                     {group.count} {group.count === 1 ? 'roll' : 'rolls'} · {formatBDT(group.savedMinor)} saved
                   </p>
                 </div>
@@ -524,7 +525,7 @@ export function HistoryView() {
               <Button variant="secondary" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
                 Show more
               </Button>
-              <p className="text-xs text-muted">
+              <p className="text-caption text-muted">
                 Showing {Math.min(visible, filtered.length)} of {filtered.length}
               </p>
             </div>

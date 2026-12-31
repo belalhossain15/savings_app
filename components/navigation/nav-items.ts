@@ -1,4 +1,4 @@
-import { CalendarDays, ChartColumn, History, House, Settings, Target, type LucideIcon } from 'lucide-react';
+import { CalendarDays, ChartColumn, History, House, Settings, Target, type LucideIcon } from '@/components/ui/icons';
 
 export interface NavItem {
   href: string;

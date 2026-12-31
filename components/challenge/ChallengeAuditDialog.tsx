@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { History } from 'lucide-react';
+import { History } from '@/components/ui/icons';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';

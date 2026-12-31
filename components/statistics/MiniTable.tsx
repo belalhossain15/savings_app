@@ -22,9 +22,9 @@ export function MiniTable<T>({
 }) {
   return (
     <div className="max-h-[300px] overflow-auto rounded-tile border border-border">
-      <table className="w-full border-collapse text-start text-[13px]">
+      <table className="w-full border-collapse text-start text-label numeric">
         <caption className="sr-only">{caption}</caption>
-        <thead className="sticky top-0 z-10 bg-surface-2 text-[11px] uppercase tracking-[0.06em] text-muted">
+        <thead className="sticky top-0 z-10 bg-surface-2 text-micro uppercase tracking-[0.06em] text-muted">
           <tr>
             {columns.map((column) => (
               <th
@@ -45,7 +45,7 @@ export function MiniTable<T>({
                   key={column.key}
                   className={cn(
                     'px-s-sm py-s-xs text-ink-soft',
-                    column.align === 'end' && 'text-end tabular-nums',
+                    column.align === 'end' && 'text-end',
                   )}
                 >
                   {column.render(row, index)}

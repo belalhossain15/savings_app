@@ -10,7 +10,7 @@ import {
   CircleCheck,
   Hourglass,
   Wallet,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { AuditTrailDialog } from '@/components/transactions/AuditTrailDialog';
 import { DeleteTransactionDialog } from '@/components/transactions/DeleteTransactionDialog';
@@ -99,22 +99,22 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
       <span className="flex w-full items-center justify-between gap-s-3xs">
         <span
           className={cn(
-            'grid size-6 place-items-center rounded-full text-[13px] font-semibold leading-none',
+            'grid size-6 place-items-center rounded-full text-label font-semibold leading-none',
             cell.isToday ? 'bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]' : interactive ? 'text-ink' : 'text-muted',
           )}
         >
           {day}
         </span>
         {cell.isToday ? (
-          <span className="hidden text-[10px] font-bold uppercase tracking-[0.08em] text-muted sm:inline">Today</span>
+          <span className="hidden text-micro font-bold uppercase tracking-[0.08em] text-muted sm:inline">Today</span>
         ) : null}
       </span>
 
-      <span className="flex w-full flex-col items-center gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-s-3xs">
+      <span className="flex w-full flex-col items-center gap-s-3xs sm:flex-row sm:items-center sm:justify-between">
         {cell.state === 'completed' && cell.roll && cell.txn ? (
           <>
             <DiceGlyph value={cell.roll.diceResult} className="size-6 sm:size-7" />
-            <span className="text-[10.5px] font-bold leading-none text-ink sm:text-[13px]">
+            <span className="text-micro font-bold leading-none text-ink sm:text-label">
               {formatCompactBDT(cell.txn.amountMinor)}
             </span>
             <Icon icon={CircleCheck} size="sm" className="hidden text-accent-strong sm:block" />
@@ -122,12 +122,12 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         ) : cell.state === 'pending_today' || cell.state === 'pending_past' ? (
           <>
             <DiceGlyph value={cell.roll?.diceResult ?? 1} className="size-6 sm:size-7" muted />
-            <span className="text-[10px] font-medium text-warning-strong sm:text-[11.5px]">Pending</span>
+            <span className="text-micro font-medium text-warning-strong">Pending</span>
           </>
         ) : cell.state === 'missed' ? (
-          <span className="w-full break-words text-[10px] font-medium leading-tight text-muted sm:text-[11.5px]">Missed</span>
+          <span className="w-full break-words text-micro font-medium leading-tight text-muted">Missed</span>
         ) : cell.state === 'not_rolled' ? (
-          <span className="w-full break-words text-[11px] font-semibold leading-tight text-ink sm:text-[12px]">Roll today</span>
+          <span className="w-full break-words text-micro font-semibold leading-tight text-ink sm:text-caption">Roll today</span>
         ) : null}
       </span>
     </button>
@@ -193,28 +193,28 @@ export function CalendarView() {
           tone="accent"
           label="Saved this month"
           value={formatBDT(summary.savedMinor)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
         <StatTile
           icon={CalendarCheck}
           tone="primary"
           label="Days saved"
           value={String(summary.completedDays)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
         <StatTile
           icon={Hourglass}
           tone="warning"
           label="Pending rolls"
           value={String(summary.pendingDays)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
         <StatTile
           icon={CalendarX}
           tone="danger"
           label="Missed days"
           value={String(summary.missedDays)}
-          valueClassName="tabular-nums"
+          valueClassName="numeric"
         />
       </div>
 
@@ -231,7 +231,7 @@ export function CalendarView() {
           </IconButton>
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-s-2xs">
             <h2
-              className="min-w-0 break-words text-center text-xl font-extrabold tracking-tight text-ink sm:text-2xl"
+              className="min-w-0 break-words text-center text-heading-sm font-extrabold tracking-tight text-ink sm:text-heading"
               aria-live="polite"
             >
               {formatMonthYear(activeMonthKey)}
@@ -258,7 +258,7 @@ export function CalendarView() {
             <div
               key={label}
               role="columnheader"
-              className="pb-s-3xs text-center text-[10.5px] font-medium uppercase tracking-[0.08em] text-muted sm:ps-s-3xs sm:text-start sm:text-[11px]"
+              className="pb-s-3xs text-center text-micro font-medium uppercase tracking-[0.08em] text-muted sm:ps-s-3xs sm:text-start"
             >
               <span className="sm:hidden">{label.slice(0, 1)}</span>
               <span className="hidden sm:inline">{label}</span>
@@ -275,7 +275,7 @@ export function CalendarView() {
           )}
         </div>
 
-        <div className="mt-s-md flex flex-wrap items-center gap-x-s-sm gap-y-s-xs border-t border-border pt-s-sm text-[11.5px] font-medium text-muted">
+        <div className="mt-s-md flex flex-wrap items-center gap-x-s-sm gap-y-s-xs border-t border-border pt-s-sm text-micro font-medium text-muted">
           <span className="inline-flex items-center gap-s-2xs">
             <span className="size-3 rounded-swatch border border-accent-strong bg-accent-soft" aria-hidden />
             Saved
@@ -295,7 +295,7 @@ export function CalendarView() {
         </div>
       </Card>
 
-      <div className="flex items-start gap-s-xs px-s-3xs text-[13px] leading-relaxed text-muted">
+      <div className="flex items-start gap-s-xs px-s-3xs text-label leading-relaxed text-muted">
         <Icon icon={CalendarDays} size="sm" className="mt-0.5" />
         <p>
           Dates use your timezone (<span className="font-semibold text-ink-soft">{profile.timezone}</span>). Pending

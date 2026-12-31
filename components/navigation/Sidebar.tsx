@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HardDrive } from 'lucide-react';
+import { HardDrive } from '@/components/ui/icons';
 import { InstallIconButton } from '@/components/pwa/InstallControls';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
@@ -37,7 +37,7 @@ export function Sidebar() {
               aria-current={active ? 'page' : undefined}
               onClick={() => haptic('tap')}
               className={cn(
-                'flex min-h-11 items-center gap-s-xs rounded-full px-s-sm py-s-xs text-sm font-bold transition-[background-color,color,transform] duration-200 active:scale-[0.98]',
+                'flex min-h-11 items-center gap-s-xs rounded-full px-s-sm py-s-xs text-body font-bold transition-[background-color,color,transform] duration-200 active:scale-[0.98]',
                 active ? 'bg-primary text-on-primary' : 'text-ink-soft hover:bg-surface hover:text-ink',
               )}
             >
@@ -52,20 +52,20 @@ export function Sidebar() {
         <div className="flex items-center gap-s-xs">
           <span
             aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-sm font-extrabold text-on-primary"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-body font-extrabold text-on-primary"
           >
             {initials(displayName)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="break-words text-sm font-extrabold leading-tight text-ink">{displayName}</p>
-            <p className="mt-s-3xs flex items-start gap-s-3xs break-words text-[11.5px] font-medium leading-snug text-muted">
+            <p className="break-words text-body font-extrabold leading-tight text-ink">{displayName}</p>
+            <p className="mt-s-3xs flex items-start gap-s-3xs break-words text-micro font-medium leading-snug text-muted">
               <Icon icon={HardDrive} size="xs" className="mt-0.5" />
               Saved on this device
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-s-2xs border-t border-border pt-s-xs">
-          <span className="text-xs font-semibold text-muted">Appearance</span>
+          <span className="text-caption font-semibold text-muted">Appearance</span>
           <div className="flex items-center gap-s-2xs">
             <InstallIconButton />
             <ThemeToggle />

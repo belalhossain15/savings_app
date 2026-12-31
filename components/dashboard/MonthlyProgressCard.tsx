@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarDays, Minus, TrendingDown, TrendingUp } from 'lucide-react';
+import { CalendarDays, Minus, TrendingDown, TrendingUp } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { CardTitle } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
@@ -55,12 +55,12 @@ export function MonthlyProgressCard({
       <div className="mt-s-md flex flex-1 flex-col justify-center">
         <div className="flex flex-wrap items-end justify-between gap-s-xs">
           <div className="min-w-0">
-            <p className="text-[13px] text-muted">Saved this month</p>
-            <p className="mt-s-2xs break-words text-[32px] font-extrabold leading-[1.05] tracking-tight text-ink">
+            <p className="text-label text-muted">Saved this month</p>
+            <p className="mt-s-2xs break-words text-display-sm font-extrabold leading-[1.05] tracking-tight text-ink numeric">
               {formatBDT(stats.thisMonthMinor)}
             </p>
           </div>
-          <p className="pb-s-3xs text-end text-[13px] leading-snug text-muted">
+          <p className="pb-s-3xs text-end text-label leading-snug text-muted">
             <span className="font-bold text-ink">{stats.monthCompletedDays}</span> of {stats.monthElapsedDays} days
             <br />
             saved so far
@@ -74,7 +74,7 @@ export function MonthlyProgressCard({
           label="Days saved this month"
           className="mt-s-sm"
         />
-        <div className="mt-s-xs flex flex-wrap items-center justify-between gap-x-s-xs gap-y-s-3xs text-xs text-muted">
+        <div className="mt-s-xs flex flex-wrap items-center justify-between gap-x-s-xs gap-y-s-3xs text-caption text-muted">
           <span>{pct}% of days elapsed</span>
           <span className="text-end">
             {daysLeft === 0

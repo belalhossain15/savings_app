@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, Smartphone } from 'lucide-react';
+import { Download, Smartphone } from '@/components/ui/icons';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { useBusyAction } from '@/hooks/useBusyAction';
@@ -85,8 +85,8 @@ export function InstallAppRow() {
           <Icon icon={Smartphone} size="lg" />
         </span>
         <div className="min-w-0">
-          <p className="break-words text-sm font-semibold text-ink">Install the app</p>
-          <p className="mt-s-2xs text-[13px] leading-relaxed text-muted">{description}</p>
+          <p className="break-words text-body font-semibold text-ink">Install the app</p>
+          <p className="mt-s-2xs text-label leading-relaxed text-muted">{description}</p>
         </div>
       </div>
       {canInstall && !installed ? (

@@ -11,7 +11,7 @@ import {
   Palette,
   UserRound,
   type LucideIcon,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { haptic } from '@/lib/haptics';
@@ -88,7 +88,7 @@ export function SettingsView() {
                     onClick={() => jumpTo(section.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'flex min-h-11 w-full items-center gap-s-xs rounded-full px-s-sm py-s-xs text-[13px] font-bold transition-[background-color,color,transform] duration-150 active:scale-[0.98]',
+                      'flex min-h-11 w-full items-center gap-s-xs rounded-full px-s-sm py-s-xs text-label font-bold transition-[background-color,color,transform] duration-150 active:scale-[0.98]',
                       isActive ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface hover:text-ink',
                     )}
                   >

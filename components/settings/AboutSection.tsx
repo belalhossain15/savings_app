@@ -1,6 +1,6 @@
 'use client';
 
-import { HardDrive, Info } from 'lucide-react';
+import { HardDrive, Info } from '@/components/ui/icons';
 import { InstallAppRow } from '@/components/pwa/InstallControls';
 import { Badge } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
@@ -28,7 +28,7 @@ export function AboutSection() {
         </p>
       </SettingNote>
 
-      <p className="text-[13px] leading-relaxed text-muted">
+      <p className="text-label leading-relaxed text-muted">
         {APP_NAME} is open source. Amounts are stored as integer paisa; dates use your own timezone.
       </p>
     </SettingsSection>

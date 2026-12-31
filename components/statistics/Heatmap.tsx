@@ -49,18 +49,18 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
           {/* Month labels */}
           <div className="mb-s-2xs flex gap-[3px] ps-[30px]">
             {weeks.map((week) => (
-              <div key={week.weekStart} className="w-4 whitespace-nowrap text-[10px] font-medium leading-none text-muted">
+              <div key={week.weekStart} className="w-4 whitespace-nowrap text-micro font-medium leading-none text-muted">
                 {week.monthLabel ?? '\u00A0'}
               </div>
             ))}
           </div>
           <div className="flex gap-[3px]">
             {/* Weekday labels */}
-            <div className="me-0.5 flex w-[26px] flex-col gap-[3px] pe-s-3xs">
+            <div className="me-s-3xs flex w-[26px] flex-col gap-[3px] pe-s-3xs">
               {ROW_LABELS.map((label, index) => (
                 <span
                   key={index}
-                  className="flex h-4 items-center justify-end text-[10px] font-semibold leading-none text-muted"
+                  className="flex h-4 items-center justify-end text-micro font-semibold leading-none text-muted"
                 >
                   {label}
                 </span>
@@ -86,7 +86,7 @@ export function Heatmap({ weeks }: { weeks: HeatWeek[] }) {
         </div>
       </div>
 
-      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-[11.5px] font-medium text-muted">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-caption font-medium text-muted">
         <span className="inline-flex items-center gap-s-2xs">
           Less
           <span className="size-3 rounded-swatch bg-surface-2" aria-hidden />

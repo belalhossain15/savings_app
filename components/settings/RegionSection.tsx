@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 
-import { Globe, Info } from 'lucide-react';
+import { Globe, Info } from '@/components/ui/icons';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field } from '@/components/ui/Input';

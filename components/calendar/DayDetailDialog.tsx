@@ -10,12 +10,13 @@ import {
   Info,
   Pencil,
   Trash2,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import type { TransactionDialogTarget } from '@/components/transactions/EditTransactionDialog';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/button-styles';
 import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { useBusyAction } from '@/hooks/useBusyAction';
@@ -57,8 +58,8 @@ const STATE_BADGE: Record<CalendarDayState, { label: string; tone: 'accent' | 'w
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-s-xs py-s-2xs">
-      <dt className="min-w-0 shrink-0 text-[13px] font-medium text-muted">{label}</dt>
-      <dd className="min-w-0 break-words text-end text-sm font-semibold text-ink">{children}</dd>
+      <dt className="min-w-0 shrink-0 text-label font-medium text-muted">{label}</dt>
+      <dd className="min-w-0 break-words text-end text-body font-semibold text-ink">{children}</dd>
     </div>
   );
 }
@@ -170,7 +171,7 @@ export function DayDetailDialog({
                 <InfoRow label="Amount saved">
                   <span className="text-accent-strong">{formatBDT(txn.amountMinor)}</span>
                   {txn.amountMinor !== roll.targetAmountMinor ? (
-                    <span className="ms-s-2xs text-xs font-medium text-muted line-through">
+                    <span className="ms-s-2xs text-caption font-medium text-muted line-through">
                       {formatBDT(roll.targetAmountMinor)}
                     </span>
                   ) : null}
@@ -183,7 +184,7 @@ export function DayDetailDialog({
 
         {state === 'completed' && txn && roll ? (
           <>
-            <div className="flex items-center gap-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] text-ink-soft">
+            <div className="flex items-center gap-s-2xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label text-ink-soft">
               <Icon icon={CircleCheck} size="md" className="text-accent-strong" />
               Confirmed and counted toward your totals and streak.
             </div>
@@ -220,7 +221,7 @@ export function DayDetailDialog({
                 </p>
               </Alert>
             ) : (
-              <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+              <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-ink-soft">
                 <Icon icon={Hourglass} size="sm" className="mt-0.5 text-warning-strong" />
                 <p>Set aside {formatBDT(roll.targetAmountMinor)}, then confirm. Pending rolls don’t count until you do.</p>
               </div>
@@ -240,20 +241,22 @@ export function DayDetailDialog({
 
         {state === 'not_rolled' ? (
           <>
-            <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+            <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-ink-soft">
               <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
               <p>Roll today’s dice on the dashboard to set today’s target.</p>
             </div>
-            <Link href="/dashboard" onClick={onClose} className="block">
-              <Button className="w-full" size="lg">
-                Go to today’s roll
-              </Button>
+            <Link
+              href="/dashboard"
+              onClick={onClose}
+              className={buttonClassName({ size: 'lg', className: 'w-full' })}
+            >
+              Go to today’s roll
             </Link>
           </>
         ) : null}
 
         {state === 'missed' ? (
-          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-ink-soft">
             <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>
               No roll was made on this day. Past dates can’t be rolled; only pending rolls can still be confirmed
@@ -263,14 +266,14 @@ export function DayDetailDialog({
         ) : null}
 
         {state === 'future' ? (
-          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-ink-soft">
             <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>This day hasn’t happened yet. Come back on {formatDateFull(date)} for a fresh roll.</p>
           </div>
         ) : null}
 
         {state === 'no_activity' ? (
-          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-[13px] leading-relaxed text-ink-soft">
+          <div className="flex items-start gap-s-xs rounded-tile bg-surface-2 px-s-sm py-s-xs text-label leading-relaxed text-ink-soft">
             <Icon icon={Info} size="sm" className="mt-0.5 text-muted" />
             <p>This day is before you started using RollSave.</p>
           </div>

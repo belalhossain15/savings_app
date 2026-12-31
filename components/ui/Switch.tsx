@@ -47,7 +47,7 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
         <span
           className={cn(
             'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[var(--switch-knob-shadow)] transition-[inset-inline-start,width] duration-200 ease-out group-enabled:group-active:w-6',
-            checked ? 'start-[24px] bg-ink-card' : 'start-1 bg-on-ink-card ring-1 ring-border-control',
+            checked ? 'start-6 bg-ink-card' : 'start-1 bg-on-ink-card ring-1 ring-border-control',
           )}
         />
       </span>

@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardTitle } from '@/components/ui/Card';
 import { CHALLENGE_365_NUMBERS } from '@/lib/challenge/engine';
@@ -53,26 +53,26 @@ export function ChallengeGrid({
         }
       />
 
-      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-xs text-muted">
+      <div className="mt-s-sm flex flex-wrap items-center gap-x-s-sm gap-y-s-2xs text-caption text-muted">
         <span className="inline-flex items-center gap-s-2xs">
           <span
             aria-hidden
-            className="grid size-5 place-items-center rounded-swatch border border-primary-ink bg-primary-soft text-[9px] font-bold text-primary-ink line-through decoration-[1.5px]"
+            className="grid size-6 place-items-center rounded-swatch border border-primary-ink bg-primary-soft text-micro font-bold text-primary-ink line-through decoration-[1.5px]"
           >
             7
           </span>
           Saved &amp; struck off
         </span>
         <span className="inline-flex items-center gap-s-2xs">
-          <span aria-hidden className="size-5 rounded-swatch border border-border-control bg-surface" />
+          <span aria-hidden className="size-6 rounded-swatch border border-border-control bg-surface" />
           Not saved yet
         </span>
-        <span className="ms-auto font-semibold text-ink-soft tabular-nums">
+        <span className="ms-auto font-semibold text-ink-soft numeric">
           {savedCount} saved · {remainingCount} to go
         </span>
       </div>
 
-      <p className="mt-s-xs text-[12.5px] leading-relaxed text-muted">{hint}</p>
+      <p className="mt-s-xs text-caption leading-relaxed text-muted">{hint}</p>
 
       <div
         role="group"
@@ -101,7 +101,7 @@ export function ChallengeGrid({
                 else if (canAddNumber) onAddNumber(number);
               }}
               className={cn(
-                'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,filter,transform] duration-150 enabled:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                'grid min-h-11 place-items-center rounded-control border px-s-3xs text-caption font-bold numeric transition-[background-color,border-color,color,filter,transform] duration-150 enabled:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                 saved
                   ? 'border-primary-ink bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
                   : canAddNumber

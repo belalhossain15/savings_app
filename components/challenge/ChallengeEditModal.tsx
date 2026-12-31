@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState, type FormEvent } from 'react';
-import { Pencil } from 'lucide-react';
+import { Pencil } from '@/components/ui/icons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -155,7 +155,7 @@ function ChallengeEditForm({
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <div>
-          <p className="text-sm font-semibold text-ink">
+          <p className="text-body font-semibold text-ink">
             Amount number <span className="font-medium text-muted">({availableNumbers.length} available)</span>
           </p>
           <div
@@ -177,7 +177,7 @@ function ChallengeEditForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-caption font-bold numeric transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
@@ -210,7 +210,7 @@ function ChallengeEditForm({
 
         {dirty ? (
           <Alert tone="info" title="After saving">
-            <p className="text-[13px] leading-relaxed">
+            <p className="text-label leading-relaxed">
               Saving becomes <span className="font-semibold text-ink">{formatBDT(nextAmountMinor)}</span> (#
               {selectedNumber}) for <span className="font-semibold text-ink">{formatDateMedium(selectedDate)}</span>
               {nextIsLate ? ' and is marked as a late catch-up.' : '.'} Previous values, reason and time stay in the
@@ -231,13 +231,13 @@ function ChallengeEditForm({
         </Field>
 
         {error ? (
-          <p role="alert" className="text-[13px] font-medium leading-snug text-danger-strong">
+          <p role="alert" className="text-label font-medium leading-snug text-danger-strong">
             {error}
           </p>
         ) : null}
 
         {!dirty ? (
-          <p className="text-[12.5px] leading-relaxed text-muted">
+          <p className="text-caption leading-relaxed text-muted">
             Change the amount or saving day to enable saving.
           </p>
         ) : null}

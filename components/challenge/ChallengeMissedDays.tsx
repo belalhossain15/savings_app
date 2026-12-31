@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarClock, Clock } from 'lucide-react';
+import { CalendarClock, Clock } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardTitle } from '@/components/ui/Card';
@@ -54,8 +54,8 @@ export function ChallengeMissedDays({
                 <Icon icon={Clock} size="md" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-bold leading-tight text-ink">{formatDateMedium(date)}</p>
-                <p className="mt-s-2xs text-xs text-muted">{weekdayLong(date)} · will be marked as late</p>
+                <p className="text-body font-bold leading-tight text-ink">{formatDateMedium(date)}</p>
+                <p className="mt-s-2xs text-caption text-muted">{weekdayLong(date)} · will be marked as late</p>
               </div>
             </div>
             <Button
@@ -81,11 +81,11 @@ export function ChallengeMissedDays({
       ) : null}
 
       {remainingCount === 0 ? (
-        <p className="mt-s-xs text-xs leading-relaxed text-muted">
+        <p className="mt-s-xs text-caption leading-relaxed text-muted">
           All 365 amounts are already saved in this challenge.
         </p>
       ) : !showAll && hiddenCount > 0 ? (
-        <p className="mt-s-2xs text-start text-xs text-muted">
+        <p className="mt-s-2xs text-start text-caption text-muted">
           {hiddenCount} more missed {hiddenCount === 1 ? 'day' : 'days'} hidden
         </p>
       ) : null}

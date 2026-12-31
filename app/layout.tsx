@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh bg-bg font-sans text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only z-[200] rounded-control bg-primary px-s-sm py-s-2xs text-sm font-semibold text-on-primary focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+          className="sr-only z-[200] rounded-control bg-primary px-s-sm py-s-2xs text-body font-semibold text-on-primary focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
         >
           Skip to main content
         </a>

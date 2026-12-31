@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   Smartphone,
   Wifi,
-} from 'lucide-react';
+} from '@/components/ui/icons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -57,7 +57,7 @@ export function SyncSection() {
       description="Merge phone and laptop savings over your own Wi-Fi. No account or cloud."
     >
       {mode === 'checking' ? (
-        <p className="border-s-2 border-border-strong ps-s-sm text-[13px] text-muted" role="status">
+        <p className="border-s-2 border-border-strong ps-s-sm text-label text-muted" role="status">
           Checking sync options…
         </p>
       ) : mode === 'laptop' ? (
@@ -197,7 +197,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   if (!info) {
     return (
-      <p className="border-s-2 border-border-strong ps-s-sm text-[13px] text-muted" role="status">
+      <p className="border-s-2 border-border-strong ps-s-sm text-label text-muted" role="status">
         Starting sync…
       </p>
     );
@@ -224,7 +224,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
     <>
       <SettingNote tone="accent" className="flex items-start gap-s-xs">
         <Icon icon={Wifi} size="md" className="mt-0.5 text-accent-strong" />
-        <p className="text-[13px] leading-relaxed text-ink-soft">
+        <p className="text-label leading-relaxed text-ink-soft">
           <span className="font-bold text-ink">Sync is ready.</span> Keep RollSave open here. On your phone, go to
           Settings → Sync laptop &amp; phone and enter the address and pairing code below. Both devices must use the
           same Wi-Fi.
@@ -237,7 +237,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
             <Icon icon={Laptop} size="md" />
           </span>
-          <p className="break-words text-sm font-semibold text-ink">This laptop’s address</p>
+          <p className="break-words text-body font-semibold text-ink">This laptop’s address</p>
         </div>
         {info.addresses.length === 0 ? (
           <Alert tone="warning" title="No Wi-Fi network found" className="mt-s-xs">
@@ -250,7 +250,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
                 key={address}
                 className="flex items-center justify-between gap-s-xs py-s-xs"
               >
-                <code className="min-w-0 break-all text-[14px] font-semibold leading-snug tracking-tight text-ink">
+                <code className="min-w-0 break-all text-body font-semibold leading-snug tracking-tight text-ink">
                   {address.replace(/^https?:\/\//i, '')}
                 </code>
                 <Button
@@ -276,7 +276,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           </ul>
         )}
         {info.addresses.length > 1 ? (
-          <p className="mt-s-2xs text-[12px] leading-relaxed text-muted">
+          <p className="mt-s-2xs text-caption leading-relaxed text-muted">
             If there are several, use the one for your Wi-Fi network (usually starting with 192.168. or 10.).
           </p>
         ) : null}
@@ -290,12 +290,12 @@ function LaptopSync({ timezone }: { timezone: string }) {
               <Icon icon={KeyRound} size="md" />
             </span>
             <div className="min-w-0">
-              <p className="break-words text-sm font-semibold text-ink">Pairing code</p>
-              <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
+              <p className="break-words text-body font-semibold text-ink">Pairing code</p>
+              <p className="mt-s-3xs text-label leading-relaxed text-muted">
                 Enter this 6-digit code on your phone. Devices without it can’t sync.
               </p>
               <p
-                className="mt-s-xs select-all text-[30px] font-extrabold leading-none tracking-[0.32em] text-ink tabular-nums"
+                className="mt-s-xs select-all text-display-sm font-extrabold leading-none tracking-[0.32em] text-ink numeric"
                 aria-label={`Pairing code ${info.code.split('').join(' ')}`}
               >
                 {info.code}
@@ -318,8 +318,8 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
       {/* Steps */}
       <div className="border-t border-border pt-s-md">
-        <p className="break-words text-sm font-semibold text-ink">How to sync</p>
-        <ol className="mt-s-2xs flex list-decimal flex-col gap-s-2xs ps-s-md text-[13px] leading-relaxed text-muted">
+        <p className="break-words text-body font-semibold text-ink">How to sync</p>
+        <ol className="mt-s-2xs flex list-decimal flex-col gap-s-2xs ps-s-md text-label leading-relaxed text-muted">
           <li>Connect the phone and this laptop to the same Wi-Fi network.</li>
           <li>
             On the phone, open <span className="font-medium text-ink-soft">Settings → Sync laptop &amp; phone</span>.
@@ -327,7 +327,7 @@ function LaptopSync({ timezone }: { timezone: string }) {
           <li>Enter the address and pairing code shown above, then tap “Sync now”.</li>
           <li>If Windows asks to allow RollSave on the network, tick “Private networks” and click “Allow access”.</li>
         </ol>
-        <p className="mt-s-xs flex items-start gap-s-2xs text-[12px] leading-relaxed text-muted">
+        <p className="mt-s-xs flex items-start gap-s-2xs text-caption leading-relaxed text-muted">
           <Icon icon={ShieldCheck} size="sm" className="mt-0.5" />
           Both devices merge rolls, savings and shared settings. Theme and sound stay device-specific.
         </p>
@@ -462,7 +462,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
             {busy ? null : <Icon icon={RefreshCw} size="sm" />}
             {busy ? 'Syncing…' : 'Sync now'}
           </Button>
-          <p className="text-[12px] leading-relaxed text-muted">
+          <p className="text-caption leading-relaxed text-muted">
             Nothing leaves your Wi-Fi network.
           </p>
         </div>
@@ -474,7 +474,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
           <button
             type="button"
             onClick={() => document.getElementById('sync-form-submit')?.focus()}
-            className="mt-s-2xs inline-flex min-h-11 items-center rounded-control px-s-2xs text-xs font-medium text-danger-strong underline underline-offset-2"
+            className="mt-s-2xs inline-flex min-h-11 items-center rounded-control px-s-2xs text-caption font-medium text-danger-strong underline underline-offset-2"
           >
             Back to sync form
           </button>
@@ -498,8 +498,8 @@ function PhoneSync({ timezone }: { timezone: string }) {
             <Icon icon={Smartphone} size="md" />
           </span>
           <div className="min-w-0">
-            <p className="break-words text-sm font-semibold text-ink">No Wi-Fi handy?</p>
-            <p className="mt-s-3xs text-[13px] leading-relaxed text-muted">
+            <p className="break-words text-body font-semibold text-ink">No Wi-Fi handy?</p>
+            <p className="mt-s-3xs text-label leading-relaxed text-muted">
               Move data with a JSON backup: download it from “Your data” on one device and import it on the other.
             </p>
           </div>

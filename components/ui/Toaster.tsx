@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
+import { CircleAlert, CircleCheck, Info, X } from '@/components/ui/icons';
 import { useUIStore } from '@/stores/useUIStore';
 import { Icon } from './Icon';
 
@@ -33,7 +33,7 @@ export function Toaster() {
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               role={toast.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-md items-center gap-s-xs rounded-full bg-ink-card py-s-3xs pe-s-3xs ps-s-md text-start text-sm font-semibold text-on-ink-card shadow-overlay"
+              className="pointer-events-auto flex w-full max-w-md items-center gap-s-xs rounded-full bg-ink-card py-s-3xs pe-s-3xs ps-s-md text-start text-body font-semibold text-on-ink-card shadow-overlay"
             >
               <Icon icon={toneIcon} size="md" className="text-primary" />
               <span className="min-w-0 flex-1 py-s-3xs leading-snug">{toast.message}</span>
