@@ -211,7 +211,14 @@ export function ChallengeHistoryCard({
             placeholder="Search amount, number, date or “late”…"
             leadingIcon={<Icon icon={Search} size="md" />}
             type="search"
+            inputMode="search"
+            enterKeyHint="search"
             autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') event.currentTarget.blur();
+            }}
             trailing={
               query ? (
                 <IconButton label="Clear search" size="icon-sm" onClick={() => handleQueryChange('')}>

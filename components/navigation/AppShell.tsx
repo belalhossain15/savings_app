@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <MobileTopBar />
           <main
             id="main-content"
-            className="mx-auto w-full max-w-[1040px] flex-1 px-s-sm pb-32 pt-s-md sm:px-s-md sm:pt-s-lg lg:px-s-xl lg:pb-s-xl lg:pt-s-xl"
+            className="app-main-gutter mx-auto w-full max-w-[1040px] flex-1 pb-32 pt-s-md sm:pt-s-lg lg:pb-s-xl lg:pt-s-xl"
           >
             <div key={pathname} className="page-enter">
               {children}

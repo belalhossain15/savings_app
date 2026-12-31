@@ -350,10 +350,17 @@ function PhoneSync({ timezone }: { timezone: string }) {
             onChange={(event) => setUrl(event.target.value)}
             placeholder="192.168.0.5:47810"
             inputMode="url"
+            enterKeyHint="next"
             autoCapitalize="off"
             autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                document.getElementById(codeId)?.focus();
+              }
+            }}
             leadingIcon={<Icon icon={Laptop} size="md" />}
             disabled={busy}
             trailing={
@@ -376,7 +383,11 @@ function PhoneSync({ timezone }: { timezone: string }) {
             onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
             placeholder="••••••"
             inputMode="numeric"
+            enterKeyHint="go"
+            pattern="[0-9]*"
             autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             maxLength={6}
             leadingIcon={<Icon icon={KeyRound} size="md" />}
             disabled={busy}

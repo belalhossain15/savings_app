@@ -19,7 +19,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[130] flex flex-col items-center gap-s-2xs px-s-sm lg:bottom-6"
+      className="toaster safe-px pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+96px)] z-[130] flex flex-col items-center gap-s-2xs lg:bottom-6"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => {

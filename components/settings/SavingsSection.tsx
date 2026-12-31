@@ -90,6 +90,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
               setSubmitError(null);
             }}
             inputMode="decimal"
+            enterKeyHint="done"
             autoComplete="off"
             placeholder="10"
             invalid={Boolean(validationError || submitError)}

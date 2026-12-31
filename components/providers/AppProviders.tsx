@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from '@/components/ui/Toaster';
+import { useKeyboardViewport } from '@/hooks/useKeyboardViewport';
 import { handleIncomingSync } from '@/lib/sync/service';
 import { usePwaStore } from '@/stores/usePwaStore';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -14,6 +15,8 @@ import { useUIStore } from '@/stores/useUIStore';
  * besides the global toaster.
  */
 export function AppProviders({ children }: { children: ReactNode }) {
+  useKeyboardViewport();
+
   useEffect(() => {
     useUIStore.getState().initPreferences();
     usePwaStore.getState().init();

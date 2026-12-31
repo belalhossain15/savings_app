@@ -142,6 +142,7 @@ function EditTransactionForm({
               setError(null);
             }}
             inputMode="decimal"
+            enterKeyHint="done"
             autoComplete="off"
             placeholder="0"
             invalid={Boolean(error)}

@@ -71,6 +71,8 @@ function ProfileForm({ savedName }: { savedName: string }) {
               }}
               maxLength={60}
               autoComplete="given-name"
+              autoCapitalize="words"
+              enterKeyHint="done"
               placeholder="Your name"
               invalid={Boolean(nameValidation || nameError)}
               leadingIcon={<Icon icon={UserRound} size="md" />}

@@ -21,13 +21,6 @@ export interface ModalProps {
   icon?: ReactNode;
 }
 
-const SIZES: Record<NonNullable<ModalProps['size']>, string> = {
-  sm: 'sm:w-[min(92vw,380px)]',
-  md: 'sm:w-[min(92vw,460px)]',
-  lg: 'sm:w-[min(92vw,620px)]',
-  xl: 'sm:w-[min(94vw,800px)]',
-};
-
 /**
  * Accessible modal built on the native <dialog> element (focus trapping,
  * Escape handling and inert background come from the browser).
@@ -60,7 +53,20 @@ export function Modal({
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open) {
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        // React's autoFocus focuses on mount, which can happen before the native
+        // dialog is open (its content is display:none until then). Apply the
+        // intended initial focus once the dialog is actually modal.
+        const preferred = dialog.querySelector<HTMLElement>('[autofocus], [data-autofocus]');
+        if (preferred) {
+          window.requestAnimationFrame(() => {
+            if (dialog.open && dialog.contains(preferred) && document.activeElement !== preferred) {
+              preferred.focus({ preventScroll: true });
+            }
+          });
+        }
+      }
       const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
@@ -72,10 +78,64 @@ export function Modal({
     return undefined;
   }, [open]);
 
+  // Keep the focused field inside the scrollable panel when the on-screen
+  // keyboard resizes or repositions the visual viewport. The panel (header,
+  // body and actions together) stays scrollable rather than pinning a footer.
+  useEffect(() => {
+    if (!open) return undefined;
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+    let frame = 0;
+    let settle = 0;
+
+    const ensureFocusedVisible = (): void => {
+      const active = document.activeElement;
+      if (!(active instanceof HTMLElement) || !dialog.contains(active)) return;
+      const panel = dialog.querySelector<HTMLElement>('.modal-panel');
+      if (!panel) return;
+      const activeRect = active.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const visibleTop = Math.max(panelRect.top, viewport ? viewport.offsetTop : panelRect.top);
+      const visibleBottom = Math.min(
+        panelRect.bottom,
+        viewport ? viewport.offsetTop + Math.min(viewport.height, window.innerHeight) : panelRect.bottom,
+      );
+      const pad = 16;
+      if (activeRect.bottom > visibleBottom - pad) {
+        panel.scrollTop += activeRect.bottom - (visibleBottom - pad);
+      } else if (activeRect.top < visibleTop + pad) {
+        panel.scrollTop -= visibleTop + pad - activeRect.top;
+      }
+    };
+
+    const schedule = (): void => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(ensureFocusedVisible);
+      window.clearTimeout(settle);
+      settle = window.setTimeout(ensureFocusedVisible, 320);
+    };
+
+    const onFocusIn = (): void => schedule();
+    dialog.addEventListener('focusin', onFocusIn);
+    window.visualViewport?.addEventListener('resize', schedule);
+    window.visualViewport?.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+      dialog.removeEventListener('focusin', onFocusIn);
+      window.visualViewport?.removeEventListener('resize', schedule);
+      window.visualViewport?.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [open]);
+
   return (
     <dialog
       ref={dialogRef}
-      className={cn('modal', variant === 'sheet' ? 'modal--sheet' : 'modal--center')}
+      className={cn('modal', variant === 'sheet' ? 'modal--sheet' : 'modal--center', `modal--${size}`)}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
@@ -86,9 +146,9 @@ export function Modal({
         if (event.target === dialogRef.current && dismissibleRef.current) onCloseRef.current();
       }}
     >
-      <div className={cn('modal-panel', size === 'sm' ? 'sm:w-[min(92vw,380px)]' : '', SIZES[size])}>
+      <div className="modal-panel">
         {title || !hideClose ? (
-          <div className="flex items-start gap-s-xs px-s-md pb-s-2xs pt-s-md">
+          <div className="modal-pad-x flex items-start gap-s-xs pb-s-2xs pt-s-md">
             {icon ? <div className="shrink-0">{icon}</div> : null}
             <div className="min-w-0 flex-1">
               {title ? (
@@ -109,9 +169,9 @@ export function Modal({
             ) : null}
           </div>
         ) : null}
-        <div className="px-s-md pb-s-md pt-s-xs">{children}</div>
+        <div className="modal-pad-x pb-s-md pt-s-xs">{children}</div>
         {footer ? (
-          <div className="flex flex-col-reverse gap-s-2xs border-t border-border px-s-md py-s-sm sm:flex-row sm:flex-wrap sm:justify-end">
+          <div className="modal-pad-x flex flex-col-reverse gap-s-2xs border-t border-border py-s-sm sm:flex-row sm:flex-wrap sm:justify-end">
             {footer}
           </div>
         ) : null}

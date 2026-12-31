@@ -17,7 +17,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { className, wrapperClassName, leadingIcon, trailing, invalid, ...props },
+  { className, wrapperClassName, leadingIcon, trailing, invalid, autoFocus, ...props },
   ref,
 ) {
   return (
@@ -30,6 +30,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <input
         ref={ref}
         aria-invalid={invalid || undefined}
+        autoFocus={autoFocus}
+        // Modal mounts closed (display:none), so React's commit-time focus can
+        // miss; Modal uses this marker to focus after showModal().
+        data-autofocus={autoFocus ? '' : undefined}
         className={cn(inputBaseClass, 'min-h-12 py-s-2xs leading-snug', leadingIcon && 'ps-12', trailing && 'pe-12', className)}
         {...props}
       />
@@ -43,7 +47,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { className, invalid, rows = 3, ...props },
+  { className, invalid, rows = 3, autoFocus, ...props },
   ref,
 ) {
   return (
@@ -51,6 +55,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       ref={ref}
       rows={rows}
       aria-invalid={invalid || undefined}
+      autoFocus={autoFocus}
+      data-autofocus={autoFocus ? '' : undefined}
       className={cn(inputBaseClass, 'min-h-[84px] resize-y py-s-xs leading-relaxed', className)}
       {...props}
     />

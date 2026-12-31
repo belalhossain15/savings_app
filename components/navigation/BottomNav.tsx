@@ -12,7 +12,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed inset-x-s-xs bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto max-w-md lg:hidden"
+      className="bottom-nav fixed z-40 mx-auto max-w-md lg:hidden"
     >
       <ul className="grid min-h-[72px] grid-cols-6 items-center gap-0.5 rounded-panel bg-ink-card px-s-3xs py-s-2xs shadow-overlay sm:px-s-2xs">
         {NAV_ITEMS.map((item) => {
