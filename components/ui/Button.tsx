@@ -1,5 +1,8 @@
+'use client';
+
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { LoaderCircle } from 'lucide-react';
+import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { Icon } from './Icon';
 
@@ -36,23 +39,40 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant = 'primary', size = 'md', loading = false, disabled, children, type = 'button', ...props },
+  {
+    className,
+    variant = 'primary',
+    size = 'md',
+    loading = false,
+    disabled,
+    children,
+    type = 'button',
+    onClick,
+    ...props
+  },
   ref,
 ) {
+  const unavailable = disabled || loading;
   return (
     <button
       ref={ref}
       type={type}
-      disabled={disabled || loading}
+      disabled={unavailable}
+      aria-busy={loading || undefined}
       className={cn(
         'btn-3d inline-flex max-w-full shrink-0 select-none items-center justify-center text-center font-semibold disabled:pointer-events-none disabled:opacity-50 [&>svg]:shrink-0',
         VARIANTS[variant],
         SIZES[size],
         className,
       )}
+      onClick={(event) => {
+        if (unavailable) return;
+        haptic('tap');
+        onClick?.(event);
+      }}
       {...props}
     >
-      {loading ? <Icon icon={LoaderCircle} size="sm" className="animate-spin" /> : null}
+      {loading ? <Icon icon={LoaderCircle} size="sm" className="animate-spin motion-reduce:animate-none" /> : null}
       {children}
     </button>
   );
@@ -67,25 +87,43 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 
 /** Square icon-only button with a required accessible label. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { className, variant = 'ghost', size = 'sm', label, loading = false, disabled, children, type = 'button', ...props },
+  {
+    className,
+    variant = 'ghost',
+    size = 'sm',
+    label,
+    loading = false,
+    disabled,
+    children,
+    type = 'button',
+    onClick,
+    ...props
+  },
   ref,
 ) {
+  const unavailable = disabled || loading;
   return (
     <button
       ref={ref}
       type={type}
       aria-label={label}
       title={label}
-      disabled={disabled || loading}
+      disabled={unavailable}
+      aria-busy={loading || undefined}
       className={cn(
         'btn-3d inline-grid shrink-0 place-items-center disabled:pointer-events-none disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],
         className,
       )}
+      onClick={(event) => {
+        if (unavailable) return;
+        haptic('tap');
+        onClick?.(event);
+      }}
       {...props}
     >
-      {loading ? <Icon icon={LoaderCircle} size="md" className="animate-spin" /> : children}
+      {loading ? <Icon icon={LoaderCircle} size="md" className="animate-spin motion-reduce:animate-none" /> : children}
     </button>
   );
 });

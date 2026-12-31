@@ -40,6 +40,18 @@ export function getErrorMessage(error: unknown, fallback = 'Something went wrong
   return fallback;
 }
 
+/** Smooth scrolling unless the user prefers reduced motion. */
+export function preferredScrollBehavior(): ScrollBehavior {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'auto';
+    } catch {
+      // Ignore matchMedia errors and fall back to smooth.
+    }
+  }
+  return 'smooth';
+}
+
 /** Read a File as UTF-8 text. */
 export function readFileAsText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

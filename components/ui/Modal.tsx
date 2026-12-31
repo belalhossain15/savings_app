@@ -138,6 +138,7 @@ export function Modal({
       className={cn('modal', variant === 'sheet' ? 'modal--sheet' : 'modal--center', `modal--${size}`)}
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descriptionId : undefined}
+      aria-busy={!dismissible || undefined}
       onCancel={(event) => {
         event.preventDefault();
         if (dismissibleRef.current) onCloseRef.current();
@@ -163,7 +164,13 @@ export function Modal({
               ) : null}
             </div>
             {!hideClose ? (
-              <IconButton label="Close dialog" size="icon-sm" onClick={onClose} className="-me-s-2xs -mt-s-2xs">
+              <IconButton
+                label={dismissible ? 'Close dialog' : 'Close dialog — waiting for the current action'}
+                size="icon-sm"
+                onClick={onClose}
+                disabled={!dismissible}
+                className="-me-s-2xs -mt-s-2xs"
+              >
                 <Icon icon={X} size="md" />
               </IconButton>
             ) : null}

@@ -7,6 +7,7 @@ import {
   Download,
   FileJson,
   FileSpreadsheet,
+  RefreshCw,
   ShieldAlert,
   Target,
   Trash2,
@@ -16,9 +17,11 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { buildChallengeCsv, buildHistoryCsv } from '@/lib/data/csv';
 import { downloadJson, downloadTextFile } from '@/lib/data/download';
 import { parseImportText } from '@/lib/data/import-json';
+import { haptic } from '@/lib/haptics';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateMedium, todayInTimeZone } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -55,12 +58,13 @@ export function DataSection() {
   const [challengeCsvBusy, setChallengeCsvBusy] = useState(false);
   const [jsonBusy, setJsonBusy] = useState(false);
   const [fileReading, setFileReading] = useState(false);
-  const [importBusy, setImportBusy] = useState(false);
+  const [importBusy, beginImport, endImport] = useBusyAction();
   const [importErrors, setImportErrors] = useState<string[] | null>(null);
+  const [importSubmitError, setImportSubmitError] = useState<string | null>(null);
   const [importPreview, setImportPreview] = useState<ImportPreview | null>(null);
   const [lastImport, setLastImport] = useState<ImportSummary | null>(null);
   const [clearOpen, setClearOpen] = useState(false);
-  const [clearing, setClearing] = useState(false);
+  const [clearing, beginClear, endClear] = useBusyAction();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const fileInputId = useId();
@@ -146,6 +150,7 @@ export function DataSection() {
     event.target.value = ''; // allow choosing the same file again later
     if (!file) return;
     setImportErrors(null);
+    setImportSubmitError(null);
     setLastImport(null);
     if (file.size > MAX_BACKUP_BYTES) {
       setImportErrors(['That file is larger than 5 MB. RollSave backups are usually much smaller.']);
@@ -168,38 +173,46 @@ export function DataSection() {
   }
 
   async function handleImportConfirm(): Promise<void> {
-    if (!importPreview || importBusy) return;
-    setImportBusy(true);
+    if (!importPreview) return;
+    if (!beginImport()) return;
+    setImportSubmitError(null);
     setImportErrors(null);
     try {
       const summary = await importData(importPreview.payload);
       setImportPreview(null);
+      setImportSubmitError(null);
       setLastImport(summary);
+      haptic('success');
       toast(
         `Import complete: ${summary.rollsImported} ${summary.rollsImported === 1 ? 'roll' : 'rolls'}, ${summary.transactionsImported} ${summary.transactionsImported === 1 ? 'saving' : 'savings'} and ${summary.challengeSavingsImported} 365 Challenge ${summary.challengeSavingsImported === 1 ? 'saving' : 'savings'} added.`,
         'success',
       );
     } catch (error) {
-      setImportPreview(null);
-      setImportErrors([getErrorMessage(error, 'Import failed. Your data was not changed.')]);
+      // Keep the preview open so the user can retry with the same file.
+      haptic('error');
+      setImportSubmitError(
+        getErrorMessage(error, 'Import failed. Your data was not changed. Check the file and try again.'),
+      );
     } finally {
-      setImportBusy(false);
+      endImport();
     }
   }
 
   async function handleClearLocal(): Promise<void> {
-    if (clearing) return;
-    setClearing(true);
+    if (!beginClear()) return;
     try {
       await resetAllData();
       setLastImport(null);
       setImportErrors(null);
+      setImportSubmitError(null);
+      haptic('select');
       toast('All local data cleared.', 'success');
       setClearOpen(false);
     } catch (error) {
+      haptic('error');
       toast(getErrorMessage(error, 'Could not clear local data. Please try again.'), 'error');
     } finally {
-      setClearing(false);
+      endClear();
     }
   }
 
@@ -235,7 +248,7 @@ export function DataSection() {
           </p>
           <Button variant="secondary" onClick={() => void handleExportCsv()} loading={csvBusy} disabled={rolls.length === 0}>
             {csvBusy ? null : <Icon icon={Download} size="sm" />}
-            Download CSV
+            {csvBusy ? 'Exporting…' : 'Download CSV'}
           </Button>
         </div>
 
@@ -256,7 +269,7 @@ export function DataSection() {
             disabled={confirmedChallengeCount === 0}
           >
             {challengeCsvBusy ? null : <Icon icon={Download} size="sm" />}
-            Download CSV
+            {challengeCsvBusy ? 'Exporting…' : 'Download CSV'}
           </Button>
         </div>
 
@@ -273,7 +286,7 @@ export function DataSection() {
           </p>
           <Button variant="secondary" onClick={() => void handleExportJson()} loading={jsonBusy}>
             {jsonBusy ? null : <Icon icon={Download} size="sm" />}
-            Download JSON
+            {jsonBusy ? 'Preparing backup…' : 'Download JSON'}
           </Button>
         </div>
       </div>
@@ -300,10 +313,11 @@ export function DataSection() {
             variant="secondary"
             onClick={() => fileInputRef.current?.click()}
             loading={fileReading}
+            disabled={fileReading}
             className="shrink-0"
           >
             {fileReading ? null : <Icon icon={Upload} size="sm" />}
-            Choose backup file
+            {fileReading ? 'Reading file…' : 'Choose backup file'}
           </Button>
         </div>
 
@@ -367,7 +381,9 @@ export function DataSection() {
       <Modal
         open={Boolean(importPreview)}
         onClose={() => {
-          if (!importBusy) setImportPreview(null);
+          if (importBusy) return;
+          setImportPreview(null);
+          setImportSubmitError(null);
         }}
         title="Import this backup?"
         description={importPreview ? importPreview.fileName : undefined}
@@ -426,13 +442,26 @@ export function DataSection() {
               </ul>
             </Alert>
 
+            {importSubmitError ? (
+              <Alert tone="danger" title="Import didn’t finish">
+                <p>{importSubmitError}</p>
+              </Alert>
+            ) : null}
+
             <div className="flex flex-col-reverse gap-s-2xs sm:flex-row sm:justify-end">
-              <Button variant="secondary" onClick={() => setImportPreview(null)} disabled={importBusy}>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setImportPreview(null);
+                  setImportSubmitError(null);
+                }}
+                disabled={importBusy}
+              >
                 Cancel
               </Button>
               <Button loading={importBusy} onClick={() => void handleImportConfirm()}>
-                {importBusy ? null : <Icon icon={CircleCheck} size="sm" />}
-                Import backup
+                {importBusy ? null : <Icon icon={importSubmitError ? RefreshCw : CircleCheck} size="sm" />}
+                {importBusy ? 'Importing…' : importSubmitError ? 'Try import again' : 'Import backup'}
               </Button>
             </div>
           </div>
@@ -468,7 +497,7 @@ export function DataSection() {
               Cancel
             </Button>
             <Button variant="danger" loading={clearing} onClick={() => void handleClearLocal()}>
-              Clear everything
+              {clearing ? 'Clearing…' : 'Clear everything'}
             </Button>
           </div>
         </div>

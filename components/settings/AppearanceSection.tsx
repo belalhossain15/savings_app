@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 import { Monitor, Moon, Palette, Play, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Switch } from '@/components/ui/Switch';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { playConfirmSound } from '@/lib/sound/synth';
 import { changeTheme } from '@/lib/theme-actions';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -23,11 +24,10 @@ export function AppearanceSection() {
   const toast = useUIStore((state) => state.toast);
 
   const [themePending, startThemeTransition] = useTransition();
-  const [soundSaving, setSoundSaving] = useState(false);
+  const [soundSaving, beginSoundSave, endSoundSave] = useBusyAction();
 
   async function handleSoundToggle(next: boolean): Promise<void> {
-    if (soundSaving) return;
-    setSoundSaving(true);
+    if (!beginSoundSave()) return;
     setSoundEnabled(next); // instant feedback
     try {
       await updateSettings({ soundEnabled: next });
@@ -35,7 +35,7 @@ export function AppearanceSection() {
       setSoundEnabled(!next); // roll back
       toast(getErrorMessage(error, 'Could not save the sound preference.'), 'error');
     } finally {
-      setSoundSaving(false);
+      endSoundSave();
     }
   }
 
@@ -55,11 +55,13 @@ export function AppearanceSection() {
           ariaLabel="Theme"
           value={theme}
           onChange={(next) => {
-            startThemeTransition(() => {
-              void changeTheme(next);
+            if (themePending || next === theme) return;
+            startThemeTransition(async () => {
+              await changeTheme(next);
             });
           }}
           size="sm"
+          disabled={themePending}
           className={themePending ? 'opacity-80' : undefined}
           options={[
             { value: 'light', label: 'Light', icon: <Icon icon={Sun} size="xs" /> },
@@ -74,7 +76,12 @@ export function AppearanceSection() {
         description="Dice roll, landing thud and confirm chime. Off by default."
       >
         <div className="flex items-center gap-s-2xs">
-          <Button variant="secondary" size="sm" onClick={() => playConfirmSound()} aria-label="Play confirmation sound sample">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => playConfirmSound()}
+            aria-label="Play confirmation sound sample"
+          >
             <Icon icon={Play} size="sm" />
             Play sample
           </Button>

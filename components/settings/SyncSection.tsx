@@ -3,6 +3,7 @@
 import {
   useEffect,
   useId,
+  useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
@@ -23,13 +24,15 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { formatDateTime } from '@/lib/savings/dates';
 import { describeSyncSummary, syncWithLaptop } from '@/lib/sync/service';
 import { loadSyncMeta, subscribeSyncUpdated } from '@/lib/sync/meta';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import type { DesktopSyncInfo, SyncMeta } from '@/types/sync';
-import { getErrorMessage } from '@/lib/utils';
+import { getErrorMessage, preferredScrollBehavior } from '@/lib/utils';
 import { SettingNote, SettingsSection } from './SettingsSection';
 
 const noopSubscribe = () => () => undefined;
@@ -92,23 +95,33 @@ function LaptopSync({ timezone }: { timezone: string }) {
   const [info, setInfo] = useState<DesktopSyncInfo | null>(null);
   const [infoError, setInfoError] = useState<string | null>(null);
   const [meta, setMeta] = useState<SyncMeta>(() => loadSyncMeta());
-  const [rotating, setRotating] = useState(false);
+  const [rotating, beginRotate, endRotate] = useBusyAction();
   const [copied, setCopied] = useState<string | null>(null);
+  const [copying, setCopying] = useState<string | null>(null);
+  const copyingRef = useRef<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [infoLoading, setInfoLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     const load = () => {
       const bridge = window.RollSaveDesktop;
-      if (!bridge) return;
+      if (!bridge) {
+        setInfoLoading(false);
+        return;
+      }
+      setInfoLoading(true);
       bridge.getSyncInfo().then(
         (next) => {
           if (!active) return;
           setInfo(next);
           setInfoError(null);
+          setInfoLoading(false);
         },
         (error) => {
           if (!active) return;
           setInfoError(getErrorMessage(error, 'Could not read the sync address.'));
+          setInfoLoading(false);
         },
       );
     };
@@ -124,36 +137,59 @@ function LaptopSync({ timezone }: { timezone: string }) {
       unsubscribe();
       window.removeEventListener('focus', onFocus);
     };
-  }, []);
+  }, [reloadKey]);
+
+  function retryInfo(): void {
+    setInfoError(null);
+    setReloadKey((value) => value + 1);
+  }
 
   async function copyAddress(value: string): Promise<void> {
+    if (copyingRef.current) return;
+    copyingRef.current = value;
+    setCopying(value);
     try {
       await navigator.clipboard.writeText(value);
       setCopied(value);
+      haptic('select');
       window.setTimeout(() => setCopied((current) => (current === value ? null : current)), 1800);
     } catch {
+      haptic('error');
       toast('Could not copy automatically. Select the address and copy it.', 'error');
+    } finally {
+      copyingRef.current = null;
+      setCopying(null);
     }
   }
 
   async function handleRotate(): Promise<void> {
     const bridge = window.RollSaveDesktop;
-    if (!bridge || rotating) return;
-    setRotating(true);
+    if (!bridge) return;
+    if (!beginRotate()) return;
     try {
       const next = await bridge.rotateSyncCode();
       setInfo(next);
+      haptic('success');
       toast('New pairing code created. The old code no longer works.', 'success');
     } catch (error) {
-      toast(getErrorMessage(error, 'Could not create a new code.'), 'error');
+      haptic('error');
+      toast(getErrorMessage(error, 'Could not create a new code. Please try again.'), 'error');
     } finally {
-      setRotating(false);
+      endRotate();
     }
   }
 
   if (infoError) {
     return (
-      <Alert tone="danger" title="Could not read the sync settings">
+      <Alert
+        tone="danger"
+        title="Could not read the sync settings"
+        action={
+          <Button variant="secondary" size="sm" loading={infoLoading} onClick={retryInfo}>
+            Try again
+          </Button>
+        }
+      >
         {infoError}
       </Alert>
     );
@@ -169,7 +205,15 @@ function LaptopSync({ timezone }: { timezone: string }) {
 
   if (!info.running) {
     return (
-      <Alert tone="danger" title="Sync could not start">
+      <Alert
+        tone="danger"
+        title="Sync could not start"
+        action={
+          <Button variant="secondary" size="sm" loading={infoLoading} onClick={retryInfo}>
+            Check again
+          </Button>
+        }
+      >
         {info.error ??
           'RollSave could not open a sync address on this laptop. Close RollSave completely and open it again, then come back here.'}
       </Alert>
@@ -212,15 +256,20 @@ function LaptopSync({ timezone }: { timezone: string }) {
                 <Button
                   variant="secondary"
                   size="sm"
+                  loading={copying === address}
+                  disabled={Boolean(copying)}
                   onClick={() => void copyAddress(address)}
                   aria-label={`Copy address ${address}`}
                 >
-                  {copied === address ? (
-                    <Icon icon={Check} size="sm" />
+                  {copying === address || copied === address ? null : <Icon icon={Copy} size="sm" />}
+                  {copying === address ? null : copied === address ? (
+                    <>
+                      <Icon icon={Check} size="sm" />
+                      Copied
+                    </>
                   ) : (
-                    <Icon icon={Copy} size="sm" />
+                    'Copy'
                   )}
-                  {copied === address ? 'Copied' : 'Copy'}
                 </Button>
               </li>
             ))}
@@ -253,9 +302,16 @@ function LaptopSync({ timezone }: { timezone: string }) {
               </p>
             </div>
           </div>
-          <Button variant="secondary" size="sm" onClick={() => void handleRotate()} loading={rotating} className="shrink-0 self-start sm:self-center">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => void handleRotate()}
+            loading={rotating}
+            disabled={rotating}
+            className="shrink-0 self-start sm:self-center"
+          >
             {rotating ? null : <Icon icon={RefreshCw} size="sm" />}
-            New code
+            {rotating ? 'Creating code…' : 'New code'}
           </Button>
         </div>
       </div>
@@ -288,7 +344,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
   const toast = useUIStore((state) => state.toast);
   const urlId = useId();
   const codeId = useId();
-  const [busy, setBusy] = useState(false);
+  const [busy, beginSync, endSync] = useBusyAction();
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ message: string; partnerName: string } | null>(null);
   const [meta, setMeta] = useState<SyncMeta>(() => loadSyncMeta());
@@ -306,8 +362,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (busy) return;
-    setBusy(true);
+    if (!beginSync()) return;
     setError(null);
     setResult(null);
     try {
@@ -315,18 +370,20 @@ function PhoneSync({ timezone }: { timezone: string }) {
       const message = describeSyncSummary(outcome.summary);
       setResult({ message, partnerName: outcome.partnerName });
       setMeta(loadSyncMeta());
+      haptic('success');
       toast(message, 'success');
     } catch (err) {
+      haptic('error');
       setError(
         getErrorMessage(err, 'Sync failed. Make sure both apps are open and on the same Wi-Fi, then try again.'),
       );
     } finally {
-      setBusy(false);
+      endSync();
     }
   }
 
   function jumpToBackups(): void {
-    document.getElementById('data')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('data')?.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'start' });
   }
 
   return (
@@ -337,7 +394,12 @@ function PhoneSync({ timezone }: { timezone: string }) {
         6-digit pairing code. Keep RollSave open and connect both devices to the same Wi-Fi.
       </SettingNote>
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-s-sm" noValidate>
+      <form
+        onSubmit={(event) => void handleSubmit(event)}
+        className="flex flex-col gap-s-sm"
+        noValidate
+        aria-busy={busy || undefined}
+      >
         <Field
           label="Laptop address"
           htmlFor={urlId}
@@ -396,7 +458,7 @@ function PhoneSync({ timezone }: { timezone: string }) {
         </Field>
 
         <div className="flex flex-col gap-s-2xs sm:flex-row sm:items-center">
-          <Button type="submit" loading={busy} className="sm:w-auto">
+          <Button id="sync-form-submit" type="submit" loading={busy} disabled={busy} className="sm:w-auto">
             {busy ? null : <Icon icon={RefreshCw} size="sm" />}
             {busy ? 'Syncing…' : 'Sync now'}
           </Button>
@@ -408,7 +470,14 @@ function PhoneSync({ timezone }: { timezone: string }) {
 
       {error ? (
         <Alert tone="danger" title="Couldn’t sync" className="mt-0">
-          {error}
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => document.getElementById('sync-form-submit')?.focus()}
+            className="mt-s-2xs inline-flex min-h-11 items-center rounded-control px-s-2xs text-xs font-medium text-danger-strong underline underline-offset-2"
+          >
+            Back to sync form
+          </button>
         </Alert>
       ) : null}
 

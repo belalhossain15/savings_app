@@ -7,7 +7,9 @@ import { ArrowRight, CircleCheck, Dices, TriangleAlert } from 'lucide-react';
 import { Dice3D, type DicePhase } from '@/components/dice/Dice3D';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { fireConfetti } from '@/lib/confetti';
+import { haptic } from '@/lib/haptics';
 import { formatBDT } from '@/lib/savings/currency';
 import type { TodayView } from '@/lib/savings/engine';
 import { playConfirmSound, playLandSound, playRollSound } from '@/lib/sound/synth';
@@ -35,10 +37,11 @@ export function DiceHero({
   const toast = useUIStore((state) => state.toast);
 
   const [phase, setPhase] = useState<DicePhase>(() => (view.roll ? 'done' : 'idle'));
-  const [confirming, setConfirming] = useState(false);
+  const [rollBusy, beginRoll, endRoll] = useBusyAction();
+  const [confirming, beginConfirm, endConfirm] = useBusyAction();
   const [wobble, setWobble] = useState(0);
 
-  const rolling = phase === 'windup' || phase === 'tumbling';
+  const rolling = phase === 'windup' || phase === 'tumbling' || rollBusy;
 
   // The phase is initialised from the saved roll on mount and advanced only by
   // the handlers below. DashboardView re-mounts this component when the
@@ -54,35 +57,42 @@ export function DiceHero({
     if (view.roll) {
       // Already rolled today: never reroll. Just a playful wobble + a reminder.
       setWobble((n) => n + 1);
+      haptic('select');
       toast(`Today’s roll is locked in at ${view.roll.diceResult}. One roll per day — see you tomorrow!`, 'info');
       return;
     }
+    if (!beginRoll()) return;
     setPhase('windup');
     if (soundEnabled) playRollSound();
     try {
       await Promise.all([sleep(WINDUP_MS), rollToday()]);
-      // The windup takes at least as long as the network call, so the result
+      // The windup takes at least as long as the persistence call, so the result
       // is known and committed before the throw animation starts.
       setPhase('tumbling');
     } catch (error) {
       setPhase('idle');
+      haptic('error');
       toast(getErrorMessage(error, 'Could not roll the dice. Please try again.'), 'error');
+    } finally {
+      endRoll();
     }
   }
 
   async function handleConfirm(): Promise<void> {
-    if (!view.roll || confirming || view.txn) return;
-    setConfirming(true);
+    if (!view.roll || view.txn) return;
+    if (!beginConfirm()) return;
     try {
       const txn = await confirmSaving(view.roll.id);
       setPhase('done');
+      haptic('success');
       fireConfetti();
       if (useUIStore.getState().soundEnabled) playConfirmSound();
       toast(`Saved ${formatBDT(txn.amountMinor)} for today. Streak secured!`, 'success');
     } catch (error) {
+      haptic('error');
       toast(getErrorMessage(error, 'Could not confirm your saving. Please try again.'), 'error');
     } finally {
-      setConfirming(false);
+      endConfirm();
     }
   }
 
@@ -123,6 +133,7 @@ export function DiceHero({
             type="button"
             onClick={() => void handleRoll()}
             disabled={rolling}
+            aria-busy={rolling || undefined}
             whileTap={rolling ? undefined : { scale: 0.95 }}
             aria-label={
               rolling

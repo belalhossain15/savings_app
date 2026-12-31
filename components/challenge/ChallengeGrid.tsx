@@ -4,6 +4,7 @@ import { LayoutGrid } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardTitle } from '@/components/ui/Card';
 import { CHALLENGE_365_NUMBERS } from '@/lib/challenge/engine';
+import { haptic } from '@/lib/haptics';
 import { formatDateMedium } from '@/lib/savings/dates';
 import type { ChallengeRound, ChallengeSaving } from '@/types/domain';
 import { cn } from '@/lib/utils';
@@ -94,11 +95,13 @@ export function ChallengeGrid({
               aria-label={label}
               title={label}
               onClick={() => {
+                if (!interactive) return;
+                haptic(saved ? 'tap' : 'select');
                 if (saved) onOpenSaving(saved.id);
                 else if (canAddNumber) onAddNumber(number);
               }}
               className={cn(
-                'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,filter,transform] duration-150 enabled:active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                 saved
                   ? 'border-primary-ink bg-primary-soft text-primary-ink line-through decoration-[1.5px] decoration-primary-ink/60 hover:brightness-[0.96] dark:hover:brightness-110'
                   : canAddNumber

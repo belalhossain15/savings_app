@@ -5,6 +5,8 @@ import { HardDrive, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
 import { getErrorMessage } from '@/lib/utils';
@@ -24,7 +26,7 @@ function ProfileForm({ savedName }: { savedName: string }) {
 
   const [name, setName] = useState(savedName);
   const [nameError, setNameError] = useState<string | null>(null);
-  const [savingName, setSavingName] = useState(false);
+  const [savingName, beginSavingName, endSavingName] = useBusyAction();
   const nameId = useId();
 
   const trimmed = name.trim();
@@ -34,16 +36,18 @@ function ProfileForm({ savedName }: { savedName: string }) {
 
   async function handleSaveName(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (!nameDirty || nameValidation || savingName) return;
-    setSavingName(true);
+    if (!nameDirty || nameValidation) return;
+    if (!beginSavingName()) return;
     setNameError(null);
     try {
       await updateProfile({ displayName: trimmed });
+      haptic('success');
       toast('Display name updated.', 'success');
     } catch (error) {
+      haptic('error');
       setNameError(getErrorMessage(error, 'Could not update your name. Please try again.'));
     } finally {
-      setSavingName(false);
+      endSavingName();
     }
   }
 
@@ -75,11 +79,12 @@ function ProfileForm({ savedName }: { savedName: string }) {
               enterKeyHint="done"
               placeholder="Your name"
               invalid={Boolean(nameValidation || nameError)}
+              disabled={savingName}
               leadingIcon={<Icon icon={UserRound} size="md" />}
               wrapperClassName="flex-1"
             />
             <Button type="submit" loading={savingName} disabled={!nameDirty || Boolean(nameValidation)}>
-              Save name
+              {savingName ? 'Saving…' : 'Save name'}
             </Button>
           </div>
         </Field>

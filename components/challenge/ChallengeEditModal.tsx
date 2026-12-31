@@ -8,6 +8,8 @@ import { Icon } from '@/components/ui/Icon';
 import { Field, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { CHALLENGE_365_NUMBERS, challengeAmountMinor } from '@/lib/challenge/engine';
 import { formatBDT } from '@/lib/savings/currency';
 import { eachDay, formatDateFull, formatDateMedium } from '@/lib/savings/dates';
@@ -71,7 +73,7 @@ function ChallengeEditForm({
   const [selectedDate, setSelectedDate] = useState(saving.savedDate);
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitting, beginSubmitting, endSubmitting] = useBusyAction();
   const dateId = useId();
   const reasonId = useId();
 
@@ -111,12 +113,11 @@ function ChallengeEditForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (submitting) return;
     if (!dirty) {
       setError('Pick a different amount or saving day first.');
       return;
     }
-    setSubmitting(true);
+    if (!beginSubmitting()) return;
     setError(null);
     try {
       await editChallengeSaving(
@@ -127,12 +128,14 @@ function ChallengeEditForm({
         },
         reason.trim() || undefined,
       );
+      haptic('success');
       toast('Challenge saving updated.', 'success');
       onClose();
     } catch (err) {
+      haptic('error');
       setError(getErrorMessage(err, 'Could not update this challenge saving. Please try again.'));
     } finally {
-      setSubmitting(false);
+      endSubmitting();
     }
   }
 
@@ -166,6 +169,7 @@ function ChallengeEditForm({
                 <button
                   key={number}
                   type="button"
+                  disabled={submitting}
                   aria-pressed={selected}
                   aria-label={`Number ${number} — ${formatBDT(number * 100)}`}
                   onClick={() => {
@@ -173,7 +177,7 @@ function ChallengeEditForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
@@ -232,12 +236,18 @@ function ChallengeEditForm({
           </p>
         ) : null}
 
+        {!dirty ? (
+          <p className="text-[12.5px] leading-relaxed text-muted">
+            Change the amount or saving day to enable saving.
+          </p>
+        ) : null}
+
         <div className="flex flex-col-reverse gap-s-2xs pt-s-3xs sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onClose} disabled={submitting}>
             Cancel
           </Button>
           <Button type="submit" loading={submitting} disabled={!dirty}>
-            Save changes
+            {submitting ? 'Saving…' : 'Save changes'}
           </Button>
         </div>
       </form>

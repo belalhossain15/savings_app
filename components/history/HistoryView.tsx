@@ -30,8 +30,10 @@ import { Input } from '@/components/ui/Input';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Select } from '@/components/ui/Select';
 import { StatTile } from '@/components/ui/StatTile';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { useToday } from '@/hooks/useToday';
 import { fireConfetti } from '@/lib/confetti';
+import { haptic } from '@/lib/haptics';
 import { formatBDT, minorToInput } from '@/lib/savings/currency';
 import {
   formatDateFull,
@@ -88,6 +90,7 @@ function entryMatchesQuery(entry: HistoryEntry, rawQuery: string): boolean {
 function HistoryRow({
   entry,
   confirming,
+  confirmDisabled,
   onConfirm,
   onEdit,
   onDelete,
@@ -96,6 +99,7 @@ function HistoryRow({
 }: {
   entry: HistoryEntry;
   confirming: boolean;
+  confirmDisabled: boolean;
   onConfirm: () => void;
   onEdit: () => void;
   onDelete: () => void;
@@ -183,9 +187,15 @@ function HistoryRow({
           </>
         ) : (
           <>
-            <Button variant="primary" size="sm" loading={confirming} onClick={onConfirm}>
+            <Button
+              variant="primary"
+              size="sm"
+              loading={confirming}
+              disabled={confirmDisabled}
+              onClick={onConfirm}
+            >
               {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
-              I’ve Saved It
+              {confirming ? 'Saving…' : 'I’ve Saved It'}
             </Button>
             {hasAudit ? (
               <IconButton
@@ -221,6 +231,7 @@ export function HistoryView() {
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [, beginConfirm, endConfirm] = useBusyAction();
   const [editTarget, setEditTarget] = useState<TransactionDialogTarget | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<TransactionDialogTarget | null>(null);
@@ -309,17 +320,20 @@ export function HistoryView() {
   }
 
   async function handleConfirm(entry: HistoryEntry): Promise<void> {
-    if (confirmingId) return;
+    if (!beginConfirm()) return;
     setConfirmingId(entry.roll.id);
     try {
       const txn = await confirmSaving(entry.roll.id);
+      haptic('success');
       fireConfetti();
       if (useUIStore.getState().soundEnabled) playConfirmSound();
       toast(`Saving confirmed for ${formatDateMedium(entry.roll.rollDate)} · ${formatBDT(txn.amountMinor)}`, 'success');
     } catch (error) {
+      haptic('error');
       toast(getErrorMessage(error, 'Could not confirm this saving. Please try again.'), 'error');
     } finally {
       setConfirmingId(null);
+      endConfirm();
     }
   }
 
@@ -441,7 +455,7 @@ export function HistoryView() {
             <button
               type="button"
               onClick={clearFilters}
-              className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-medium text-ink transition-colors hover:bg-surface-2"
+              className="-my-s-3xs inline-flex min-h-11 items-center rounded-full px-s-xs text-xs font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-surface-2 active:scale-95"
             >
               Clear filters
             </button>
@@ -491,6 +505,7 @@ export function HistoryView() {
                         key={entry.roll.id}
                         entry={entry}
                         confirming={confirmingId === entry.roll.id}
+                        confirmDisabled={Boolean(confirmingId) && confirmingId !== entry.roll.id}
                         onConfirm={() => void handleConfirm(entry)}
                         onEdit={() => openEdit(entry)}
                         onDelete={() => openDelete(entry)}

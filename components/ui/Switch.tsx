@@ -1,5 +1,6 @@
 'use client';
 
+import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 
 export interface SwitchProps {
@@ -22,9 +23,13 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       id={id}
       aria-checked={checked}
       disabled={disabled}
-      onClick={() => onCheckedChange(!checked)}
+      onClick={() => {
+        if (disabled) return;
+        haptic('select');
+        onCheckedChange(!checked);
+      }}
       className={cn(
-        'group inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-50',
+        'group inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-full transition-transform duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...aria}
@@ -33,7 +38,7 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       <span
         aria-hidden
         className={cn(
-          'relative inline-flex h-7 w-12 items-center rounded-full border transition-colors duration-200',
+          'relative inline-flex h-7 w-12 items-center rounded-full border transition-colors duration-200 group-enabled:group-active:brightness-95',
           checked
             ? 'border-transparent bg-primary shadow-[var(--switch-track-shadow)]'
             : 'border-border-control bg-surface-3 shadow-[var(--switch-track-shadow)]',
@@ -41,7 +46,7 @@ export function Switch({ checked, onCheckedChange, disabled, id, className, ...a
       >
         <span
           className={cn(
-            'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[var(--switch-knob-shadow)] transition-[inset-inline-start] duration-200 ease-out',
+            'absolute top-1/2 inline-block size-5 -translate-y-1/2 rounded-full shadow-[var(--switch-knob-shadow)] transition-[inset-inline-start,width] duration-200 ease-out group-enabled:group-active:w-6',
             checked ? 'start-[24px] bg-ink-card' : 'start-1 bg-on-ink-card ring-1 ring-border-control',
           )}
         />

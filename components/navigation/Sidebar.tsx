@@ -7,6 +7,7 @@ import { InstallIconButton } from '@/components/pwa/InstallControls';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { useSavingsStore } from '@/stores/useSavingsStore';
+import { haptic } from '@/lib/haptics';
 import { cn, initials } from '@/lib/utils';
 import { NAV_ITEMS, isNavActive } from './nav-items';
 import { ThemeToggle } from './ThemeToggle';
@@ -18,7 +19,11 @@ export function Sidebar() {
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-e border-border px-s-sm py-s-md lg:flex">
-      <Link href="/dashboard" aria-label="RollSave dashboard" className="flex items-center gap-s-2xs rounded-tile px-s-2xs py-s-3xs">
+      <Link
+        href="/dashboard"
+        aria-label="RollSave dashboard"
+        className="flex min-h-11 items-center gap-s-2xs rounded-tile px-s-2xs py-s-3xs transition-transform duration-150 active:scale-[0.98]"
+      >
         <Logo />
       </Link>
 
@@ -30,8 +35,9 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               aria-current={active ? 'page' : undefined}
+              onClick={() => haptic('tap')}
               className={cn(
-                'flex min-h-11 items-center gap-s-xs rounded-full px-s-sm py-s-xs text-sm font-bold transition-colors duration-200',
+                'flex min-h-11 items-center gap-s-xs rounded-full px-s-sm py-s-xs text-sm font-bold transition-[background-color,color,transform] duration-200 active:scale-[0.98]',
                 active ? 'bg-primary text-on-primary' : 'text-ink-soft hover:bg-surface hover:text-ink',
               )}
             >

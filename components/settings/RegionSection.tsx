@@ -7,7 +7,9 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { TIMEZONE_OPTIONS } from '@/lib/config';
+import { haptic } from '@/lib/haptics';
 import { formatDateFull, formatTime, toDateKey } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -26,7 +28,7 @@ function RegionForm({ saved }: { saved: string }) {
   const toast = useUIStore((state) => state.toast);
 
   const [value, setValue] = useState(saved);
-  const [saving, setSaving] = useState(false);
+  const [saving, beginSaving, endSaving] = useBusyAction();
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => new Date().toISOString());
   const selectId = useId();
@@ -60,16 +62,18 @@ function RegionForm({ saved }: { saved: string }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (!dirty || saving) return;
-    setSaving(true);
+    if (!dirty) return;
+    if (!beginSaving()) return;
     setError(null);
     try {
       await updateProfile({ timezone: value });
+      haptic('success');
       toast(`Timezone changed to ${value}.`, 'success');
     } catch (err) {
+      haptic('error');
       setError(getErrorMessage(err, 'Could not update your timezone. Please try again.'));
     } finally {
-      setSaving(false);
+      endSaving();
     }
   }
 
@@ -101,6 +105,7 @@ function RegionForm({ saved }: { saved: string }) {
               setError(null);
             }}
             options={options}
+            disabled={saving}
             wrapperClassName="sm:max-w-md"
           />
         </Field>
@@ -110,7 +115,7 @@ function RegionForm({ saved }: { saved: string }) {
         </SettingNote>
         <div className="flex justify-end">
           <Button type="submit" loading={saving} disabled={!dirty}>
-            Save timezone
+            {saving ? 'Saving…' : 'Save timezone'}
           </Button>
         </div>
       </form>

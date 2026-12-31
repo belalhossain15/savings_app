@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   CalendarClock,
@@ -18,7 +18,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { fireConfetti } from '@/lib/confetti';
+import { haptic } from '@/lib/haptics';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateFull, formatDateTime, toDateKey } from '@/lib/savings/dates';
 import { playConfirmSound } from '@/lib/sound/synth';
@@ -85,7 +87,7 @@ export function DayDetailDialog({
   const timeZone = useSavingsStore((state) => state.profile?.timezone ?? 'Asia/Dhaka');
   const confirmSaving = useSavingsStore((state) => state.confirmSaving);
   const toast = useUIStore((state) => state.toast);
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, beginConfirm, endConfirm] = useBusyAction();
 
   if (!date) return null;
   const dayKey = date;
@@ -104,10 +106,11 @@ export function DayDetailDialog({
   const savedOnLaterDay = txn ? toDateKey(new Date(txn.savedAt), timeZone) > dayKey : false;
 
   async function handleConfirm(): Promise<void> {
-    if (!roll || confirming) return;
-    setConfirming(true);
+    if (!roll) return;
+    if (!beginConfirm()) return;
     try {
       const created = await confirmSaving(roll.id);
+      haptic('success');
       fireConfetti();
       if (useUIStore.getState().soundEnabled) playConfirmSound();
       toast(
@@ -117,9 +120,10 @@ export function DayDetailDialog({
         'success',
       );
     } catch (error) {
+      haptic('error');
       toast(getErrorMessage(error, 'Could not confirm this saving. Please try again.'), 'error');
     } finally {
-      setConfirming(false);
+      endConfirm();
     }
   }
 
@@ -129,6 +133,7 @@ export function DayDetailDialog({
       onClose={onClose}
       variant="sheet"
       size="md"
+      dismissible={!confirming}
       title={formatDateFull(date)}
       description={state === 'pending_past' ? 'Rolled on this day, still waiting for your confirmation.' : undefined}
       icon={
@@ -222,7 +227,7 @@ export function DayDetailDialog({
             )}
             <Button variant="primary" size="lg" className="w-full" loading={confirming} onClick={() => void handleConfirm()}>
               {confirming ? null : <Icon icon={CircleCheck} size="sm" />}
-              I’ve Saved It · {formatBDT(roll.targetAmountMinor)}
+              {confirming ? 'Saving…' : `I’ve Saved It · ${formatBDT(roll.targetAmountMinor)}`}
             </Button>
             {hasAudit ? (
               <Button variant="ghost" onClick={() => onAudit(dayKey)}>

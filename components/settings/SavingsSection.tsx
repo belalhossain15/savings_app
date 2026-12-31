@@ -6,7 +6,9 @@ import { DiceGlyph } from '@/components/dice/DiceGlyph';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { MAX_MULTIPLIER_MINOR, MIN_MULTIPLIER_MINOR } from '@/lib/config';
+import { haptic } from '@/lib/haptics';
 import { formatBDT, minorToInput, parseBDT } from '@/lib/savings/currency';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -27,7 +29,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
   const toast = useUIStore((state) => state.toast);
 
   const [value, setValue] = useState(() => minorToInput(savedMinor));
-  const [saving, setSaving] = useState(false);
+  const [saving, beginSaving, endSaving] = useBusyAction();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const inputId = useId();
 
@@ -51,15 +53,17 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
     if (!check.ok) return;
     if (check.minor < MIN_MULTIPLIER_MINOR || check.minor > MAX_MULTIPLIER_MINOR) return;
     if (check.minor === savedMinor) return;
-    setSaving(true);
+    if (!beginSaving()) return;
     setSubmitError(null);
     try {
       const updated = await updateSettings({ savingsMultiplierMinor: check.minor });
+      haptic('success');
       toast(`Multiplier updated to ${formatBDT(updated.savingsMultiplierMinor)}.`, 'success');
     } catch (error) {
+      haptic('error');
       setSubmitError(getErrorMessage(error, 'Could not update the multiplier. Please try again.'));
     } finally {
-      setSaving(false);
+      endSaving();
     }
   }
 
@@ -94,11 +98,12 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
             autoComplete="off"
             placeholder="10"
             invalid={Boolean(validationError || submitError)}
+            disabled={saving}
             leadingIcon={<span className="text-[15px] font-bold text-ink-soft">৳</span>}
             className="pe-28"
             trailing={
-              <Button type="submit" size="sm" loading={saving} disabled={!dirty} className="me-0.5">
-                {saving ? null : 'Save'}
+              <Button type="submit" size="sm" loading={saving} disabled={!dirty || saving} className="me-0.5">
+                {saving ? 'Saving…' : 'Save'}
               </Button>
             }
           />

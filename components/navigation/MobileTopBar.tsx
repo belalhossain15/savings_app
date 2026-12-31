@@ -14,7 +14,11 @@ export function MobileTopBar() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:hidden">
       <div className="safe-px flex min-h-16 flex-wrap items-center justify-between gap-s-xs gap-s-2xs py-s-2xs">
-        <Link href="/dashboard" aria-label="RollSave dashboard" className="flex min-h-11 min-w-0 items-center gap-s-2xs rounded-tile">
+        <Link
+          href="/dashboard"
+          aria-label="RollSave dashboard"
+          className="flex min-h-11 min-w-0 items-center gap-s-2xs rounded-tile transition-transform duration-150 active:scale-[0.98]"
+        >
           <Logo markClassName="size-8" wordClassName="text-[18px]" />
         </Link>
         <div className="ms-auto flex shrink-0 flex-wrap items-center justify-end gap-s-2xs">
@@ -23,7 +27,7 @@ export function MobileTopBar() {
           <Link
             href="/settings"
             aria-label="Profile and settings"
-            className="grid size-11 place-items-center rounded-full bg-primary text-xs font-extrabold text-on-primary"
+            className="grid size-11 place-items-center rounded-full bg-primary text-xs font-extrabold text-on-primary transition-transform duration-150 active:scale-95"
           >
             {initials(displayName)}
           </Link>

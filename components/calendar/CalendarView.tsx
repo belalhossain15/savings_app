@@ -40,6 +40,7 @@ import {
   summarizeMonth,
   type CalendarCell,
 } from '@/lib/savings/engine';
+import { haptic } from '@/lib/haptics';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { cn } from '@/lib/utils';
 import { DayDetailDialog } from './DayDetailDialog';
@@ -82,13 +83,17 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
   return (
     <button
       type="button"
-      onClick={() => onSelect(cell.date)}
+      onClick={() => {
+        if (!interactive) return;
+        haptic('tap');
+        onSelect(cell.date);
+      }}
       disabled={!interactive}
       aria-label={cellAriaLabel(cell)}
       className={cn(
-        'group relative flex min-h-[76px] w-full min-w-0 flex-col items-center justify-between gap-s-3xs rounded-tile border p-s-2xs text-center transition-colors duration-150 sm:min-h-[98px] sm:items-stretch sm:p-s-xs sm:text-start',
+        'group relative flex min-h-[76px] w-full min-w-0 flex-col items-center justify-between gap-s-3xs rounded-tile border p-s-2xs text-center transition-[background-color,border-color,color,filter,transform] duration-150 sm:min-h-[98px] sm:items-stretch sm:p-s-xs sm:text-start',
         variant,
-        interactive && 'cursor-pointer active:scale-[0.98]',
+        interactive && 'cursor-pointer enabled:active:scale-[0.98]',
       )}
     >
       <span className="flex w-full items-center justify-between gap-s-3xs">

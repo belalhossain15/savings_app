@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/Icon';
+import { haptic } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 import { NAV_ITEMS, isNavActive } from './nav-items';
 
@@ -25,7 +26,8 @@ export function BottomNav() {
                 aria-current={active ? 'page' : undefined}
                 aria-label={item.label}
                 title={item.label}
-                className="group flex w-full min-w-0 flex-col items-center justify-center gap-s-3xs rounded-tile py-s-3xs focus-visible:outline-ring-on-dark"
+                onClick={() => haptic('tap')}
+                className="group flex w-full min-w-0 flex-col items-center justify-center gap-s-3xs rounded-tile py-s-3xs transition-transform duration-150 active:scale-95 focus-visible:outline-ring-on-dark"
               >
                 <span
                   className={cn(

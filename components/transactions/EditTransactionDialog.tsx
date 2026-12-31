@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Input, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { MAX_TXN_MINOR, MIN_TXN_MINOR } from '@/lib/config';
+import { haptic } from '@/lib/haptics';
 import { formatBDT, minorToInput, parseBDT } from '@/lib/savings/currency';
 import { formatDateFull } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -61,7 +63,7 @@ function EditTransactionForm({
   const [amount, setAmount] = useState(() => minorToInput(transaction.amountMinor));
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [saving, beginSaving, endSaving] = useBusyAction();
   const fieldId = useId();
   const reasonId = useId();
 
@@ -96,16 +98,18 @@ function EditTransactionForm({
       setError('That is already the saved amount. Change it or cancel.');
       return;
     }
-    setSaving(true);
+    if (!beginSaving()) return;
     setError(null);
     try {
       await editTransaction(transaction.id, parsed.minor, reason.trim() || undefined);
+      haptic('success');
       toast('Saving updated.', 'success');
       onClose();
     } catch (err) {
+      haptic('error');
       setError(getErrorMessage(err, 'Could not update this saving. Please try again.'));
     } finally {
-      setSaving(false);
+      endSaving();
     }
   }
 
@@ -148,6 +152,7 @@ function EditTransactionForm({
             invalid={Boolean(error)}
             leadingIcon={<span className="text-[15px] font-bold text-ink-soft">৳</span>}
             autoFocus
+            disabled={saving}
           />
         </Field>
 
@@ -155,11 +160,12 @@ function EditTransactionForm({
           {roll.targetAmountMinor !== transaction.amountMinor ? (
             <button
               type="button"
+              disabled={saving}
               onClick={() => {
                 setAmount(minorToInput(roll.targetAmountMinor));
                 setError(null);
               }}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Match target · {formatBDT(roll.targetAmountMinor)}
             </button>
@@ -168,8 +174,9 @@ function EditTransactionForm({
             <button
               key={taka}
               type="button"
+              disabled={saving}
               onClick={() => bumpAmount(taka)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-surface-2 px-s-sm py-s-2xs text-xs font-medium text-ink-soft transition-[background-color,color,transform] duration-150 hover:text-ink enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               +{formatBDT(taka * 100)}
             </button>
@@ -192,6 +199,7 @@ function EditTransactionForm({
             onChange={(event) => setReason(event.target.value)}
             maxLength={200}
             placeholder="e.g. Topped up the round-up."
+            disabled={saving}
           />
         </Field>
 
@@ -200,7 +208,7 @@ function EditTransactionForm({
             Cancel
           </Button>
           <Button type="submit" loading={saving}>
-            Save changes
+            {saving ? 'Saving…' : 'Save changes'}
           </Button>
         </div>
       </form>

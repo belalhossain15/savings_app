@@ -17,19 +17,26 @@ const LABELS = {
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useUIStore((state) => state.theme);
   const resolvedTheme = useUIStore((state) => state.resolvedTheme);
-  const [, startTransition] = useTransition();
+  const [pending, startTransition] = useTransition();
   const next = nextThemePreference(theme, resolvedTheme);
   const themeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
 
   return (
     <IconButton
-      label={`${LABELS[theme]} — switch to ${LABELS[next].toLowerCase()}`}
+      label={
+        pending
+          ? 'Saving theme preference…'
+          : `${LABELS[theme]} — switch to ${LABELS[next].toLowerCase()}`
+      }
       variant="secondary"
       size="icon-sm"
       className={className}
+      loading={pending}
+      disabled={pending}
       onClick={() => {
-        startTransition(() => {
-          void changeTheme(next);
+        if (pending) return;
+        startTransition(async () => {
+          await changeTheme(next);
         });
       }}
     >

@@ -28,7 +28,8 @@ interface UIState {
   dismissToast: (id: number) => void;
 }
 
-const TOAST_DURATION_MS = 3800;
+const TOAST_DURATION_MS = 4200;
+const ERROR_TOAST_DURATION_MS = 6500;
 
 let prefsInitialized = false;
 let toastSequence = 0;
@@ -121,9 +122,12 @@ export const useUIStore = create<UIState>((set, get) => ({
     toastSequence += 1;
     const id = toastSequence;
     set((state) => ({ toasts: [...state.toasts.slice(-2), { id, message, tone }] }));
-    window.setTimeout(() => {
-      get().dismissToast(id);
-    }, TOAST_DURATION_MS);
+    window.setTimeout(
+      () => {
+        get().dismissToast(id);
+      },
+      tone === 'error' ? ERROR_TOAST_DURATION_MS : TOAST_DURATION_MS,
+    );
   },
 
   dismissToast: (id) => {

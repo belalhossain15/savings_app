@@ -8,7 +8,9 @@ import { Icon } from '@/components/ui/Icon';
 import { Field } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
+import { useBusyAction } from '@/hooks/useBusyAction';
 import { fireConfetti } from '@/lib/confetti';
+import { haptic } from '@/lib/haptics';
 import { CHALLENGE_365_NUMBERS } from '@/lib/challenge/engine';
 import { CHALLENGE_365_TOTAL_MINOR } from '@/lib/config';
 import { formatBDT } from '@/lib/savings/currency';
@@ -81,7 +83,8 @@ function ChallengeEntryForm({
     return availableDates[0] ?? today;
   });
   const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [saving, beginSaving, endSaving] = useBusyAction();
+  const pickHintId = useId();
 
   const late = selectedDate < today;
   const willComplete = Boolean(activeRound) && activeCount + 1 >= CHALLENGE_365_NUMBERS.length;
@@ -92,19 +95,23 @@ function ChallengeEntryForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (saving) return;
     if (selectedNumber === null) {
       setError('Pick an amount from ৳1 to ৳365 first.');
+      return;
+    }
+    if (!availableNumbers.includes(selectedNumber)) {
+      setError('That amount was just saved. Pick another remaining amount.');
       return;
     }
     if (!availableDates.includes(selectedDate)) {
       setError('Choose a day that still needs a saving.');
       return;
     }
-    setSaving(true);
+    if (!beginSaving()) return;
     setError(null);
     try {
       const saved = await addChallengeSaving({ number: selectedNumber, savedDate: selectedDate });
+      haptic('success');
       fireConfetti();
       if (useUIStore.getState().soundEnabled) playConfirmSound();
       if (willComplete) {
@@ -118,9 +125,10 @@ function ChallengeEntryForm({
       onSaved();
       onClose();
     } catch (err) {
+      haptic('error');
       setError(getErrorMessage(err, 'Could not save that amount. Please try again.'));
     } finally {
-      setSaving(false);
+      endSaving();
     }
   }
 
@@ -174,6 +182,7 @@ function ChallengeEntryForm({
                 <button
                   key={number}
                   type="button"
+                  disabled={saving}
                   aria-pressed={selected}
                   aria-label={`Save ${formatBDT(number * 100)}`}
                   onClick={() => {
@@ -181,7 +190,7 @@ function ChallengeEntryForm({
                     setError(null);
                   }}
                   className={cn(
-                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-colors',
+                    'grid min-h-11 place-items-center rounded-control border px-s-3xs text-xs font-bold tabular-nums transition-[background-color,border-color,color,transform] duration-150 enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
                     selected
                       ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                       : 'border-border-control bg-surface text-ink-soft hover:border-ink hover:bg-surface-3',
@@ -245,13 +254,24 @@ function ChallengeEntryForm({
           once.
         </p>
 
+        {selectedNumber === null ? (
+          <p id={pickHintId} className="text-[12.5px] leading-relaxed text-muted">
+            Pick an amount above to continue.
+          </p>
+        ) : null}
+
         <div className="flex flex-col-reverse gap-s-2xs pt-s-3xs sm:flex-row sm:justify-end">
           <Button variant="secondary" onClick={onClose} disabled={saving}>
             Cancel
           </Button>
-          <Button type="submit" loading={saving} disabled={selectedNumber === null}>
+          <Button
+            type="submit"
+            loading={saving}
+            disabled={selectedNumber === null}
+            aria-describedby={selectedNumber === null ? pickHintId : undefined}
+          >
             {saving ? null : <Icon icon={CircleCheck} size="sm" />}
-            I&apos;ve Saved It
+            {saving ? 'Saving…' : "I've Saved It"}
           </Button>
         </div>
       </form>

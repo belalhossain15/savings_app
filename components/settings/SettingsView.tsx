@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { cn } from '@/lib/utils';
+import { haptic } from '@/lib/haptics';
+import { cn, preferredScrollBehavior } from '@/lib/utils';
 import { AboutSection } from './AboutSection';
 import { AppearanceSection } from './AppearanceSection';
 import { DataSection } from './DataSection';
@@ -60,10 +61,11 @@ export function SettingsView() {
   }, []);
 
   function jumpTo(id: string): void {
+    haptic('tap');
     setActive(id);
     const element = document.getElementById(id);
     if (!element) return;
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    element.scrollIntoView({ behavior: preferredScrollBehavior(), block: 'start' });
   }
 
   return (
@@ -86,7 +88,7 @@ export function SettingsView() {
                     onClick={() => jumpTo(section.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'flex min-h-11 w-full items-center gap-s-xs rounded-full px-s-sm py-s-xs text-[13px] font-bold transition-colors',
+                      'flex min-h-11 w-full items-center gap-s-xs rounded-full px-s-sm py-s-xs text-[13px] font-bold transition-[background-color,color,transform] duration-150 active:scale-[0.98]',
                       isActive ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface hover:text-ink',
                     )}
                   >

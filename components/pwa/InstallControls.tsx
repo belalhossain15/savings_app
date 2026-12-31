@@ -3,30 +3,54 @@
 import { Download, Smartphone } from 'lucide-react';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { usePwaStore } from '@/stores/usePwaStore';
 import { useUIStore } from '@/stores/useUIStore';
 
 function useInstallAction() {
   const promptInstall = usePwaStore((state) => state.promptInstall);
   const toast = useUIStore((state) => state.toast);
-  return async () => {
-    const outcome = await promptInstall();
-    if (outcome === 'accepted') {
-      toast('RollSave installed. Open it from your home screen or app list.', 'success');
-    } else if (outcome === 'dismissed') {
-      toast('You can install RollSave any time from here.', 'info');
+  const [pending, begin, end] = useBusyAction();
+
+  async function install(): Promise<void> {
+    if (!begin()) return;
+    try {
+      const outcome = await promptInstall();
+      if (outcome === 'accepted') {
+        haptic('success');
+        toast('RollSave installed. Open it from your home screen or app list.', 'success');
+      } else if (outcome === 'dismissed') {
+        toast('You can install RollSave any time from here.', 'info');
+      } else {
+        toast(
+          'The browser did not show an install prompt. Use your browser menu to choose “Install app” or “Add to Home screen”.',
+          'info',
+        );
+      }
+    } finally {
+      end();
     }
-  };
+  }
+
+  return { install, pending };
 }
 
 /** Compact icon button for the top bar / sidebar. Only shown when the browser offers an install prompt. */
 export function InstallIconButton() {
   const canInstall = usePwaStore((state) => state.canInstall);
   const installed = usePwaStore((state) => state.installed);
-  const install = useInstallAction();
+  const { install, pending } = useInstallAction();
   if (!canInstall || installed) return null;
   return (
-    <IconButton label="Install RollSave app" variant="secondary" size="icon-sm" onClick={() => void install()}>
+    <IconButton
+      label={pending ? 'Opening install prompt…' : 'Install RollSave app'}
+      variant="secondary"
+      size="icon-sm"
+      loading={pending}
+      disabled={pending}
+      onClick={() => void install()}
+    >
       <Icon icon={Download} size="md" />
     </IconButton>
   );
@@ -36,7 +60,7 @@ export function InstallIconButton() {
 export function InstallAppRow() {
   const canInstall = usePwaStore((state) => state.canInstall);
   const installed = usePwaStore((state) => state.installed);
-  const install = useInstallAction();
+  const { install, pending } = useInstallAction();
 
   const isIos =
     typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -44,6 +68,8 @@ export function InstallAppRow() {
   let description: string;
   if (installed) {
     description = 'Installed — RollSave is running as an app.';
+  } else if (pending) {
+    description = 'Waiting for the browser’s install prompt…';
   } else if (canInstall) {
     description = 'Add RollSave to your home screen or desktop for a full-screen window.';
   } else if (isIos) {
@@ -64,9 +90,15 @@ export function InstallAppRow() {
         </div>
       </div>
       {canInstall && !installed ? (
-        <Button size="sm" className="shrink-0 self-start sm:self-auto" onClick={() => void install()}>
-          <Icon icon={Download} size="sm" />
-          Install app
+        <Button
+          size="sm"
+          className="shrink-0 self-start sm:self-auto"
+          loading={pending}
+          disabled={pending}
+          onClick={() => void install()}
+        >
+          {pending ? null : <Icon icon={Download} size="sm" />}
+          {pending ? 'Opening prompt…' : 'Install app'}
         </Button>
       ) : null}
     </div>

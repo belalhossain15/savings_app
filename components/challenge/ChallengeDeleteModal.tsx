@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Field, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { formatBDT } from '@/lib/savings/currency';
 import { formatDateFull } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
@@ -52,22 +54,23 @@ function ChallengeDeleteForm({
   const toast = useUIStore((state) => state.toast);
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState(false);
+  const [deleting, beginDeleting, endDeleting] = useBusyAction();
   const reasonId = useId();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (deleting) return;
-    setDeleting(true);
+    if (!beginDeleting()) return;
     setError(null);
     try {
       await deleteChallengeSaving(saving.id, reason.trim() || undefined);
+      haptic('select');
       toast(`Removed ${formatBDT(saving.amountMinor)} (#${saving.number}). That amount and day are available again.`, 'info');
       onClose();
     } catch (err) {
+      haptic('error');
       setError(getErrorMessage(err, 'Could not delete this challenge saving. Please try again.'));
     } finally {
-      setDeleting(false);
+      endDeleting();
     }
   }
 
@@ -113,7 +116,7 @@ function ChallengeDeleteForm({
             Keep saving
           </Button>
           <Button type="submit" variant="danger" loading={deleting}>
-            Delete saving
+            {deleting ? 'Deleting…' : 'Delete saving'}
           </Button>
         </div>
       </form>

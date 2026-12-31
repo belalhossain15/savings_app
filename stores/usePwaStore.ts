@@ -25,6 +25,7 @@ interface PwaState {
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let initialized = false;
+let promptInFlight: Promise<InstallOutcome> | null = null;
 
 export function isStandaloneDisplay(): boolean {
   if (typeof window === 'undefined') return false;
@@ -77,18 +78,25 @@ export const usePwaStore = create<PwaState>((set) => ({
   },
 
   promptInstall: async () => {
+    // Both the top bar and Settings can offer install; share one in-flight prompt.
+    if (promptInFlight) return promptInFlight;
     const prompt = deferredPrompt;
     if (!prompt) return 'unavailable';
-    try {
-      await prompt.prompt();
-      const choice = await prompt.userChoice;
-      deferredPrompt = null;
-      set({ canInstall: false });
-      return choice.outcome;
-    } catch {
-      deferredPrompt = null;
-      set({ canInstall: false });
-      return 'unavailable';
-    }
+    promptInFlight = (async () => {
+      try {
+        await prompt.prompt();
+        const choice = await prompt.userChoice;
+        deferredPrompt = null;
+        set({ canInstall: false });
+        return choice.outcome;
+      } catch {
+        deferredPrompt = null;
+        set({ canInstall: false });
+        return 'unavailable';
+      } finally {
+        promptInFlight = null;
+      }
+    })();
+    return promptInFlight;
   },
 }));

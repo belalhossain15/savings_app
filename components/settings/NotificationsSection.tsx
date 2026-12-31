@@ -8,6 +8,8 @@ import { Icon } from '@/components/ui/Icon';
 import { Field, Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
+import { useBusyAction } from '@/hooks/useBusyAction';
+import { haptic } from '@/lib/haptics';
 import { formatTimeLabel, isValidTimeString, WEEKDAYS_SHORT } from '@/lib/savings/dates';
 import { useSavingsStore } from '@/stores/useSavingsStore';
 import { useUIStore } from '@/stores/useUIStore';
@@ -62,7 +64,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
   const [secondaryTime, setSecondaryTime] = useState(settings.secondaryReminderTime ?? '08:00');
   const [frequency, setFrequency] = useState<ReminderFrequency>(settings.reminderFrequency);
   const [days, setDays] = useState<number[]>([...settings.reminderDays]);
-  const [saving, setSaving] = useState(false);
+  const [saving, beginSaving, endSaving] = useBusyAction();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const primaryTimeId = useId();
@@ -123,8 +125,8 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (!dirty || validationError || saving) return;
-    setSaving(true);
+    if (!dirty || validationError) return;
+    if (!beginSaving()) return;
     setSubmitError(null);
     try {
       await updateSettings({
@@ -135,11 +137,13 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
         reminderFrequency: frequency,
         reminderDays: [...days].sort((a, b) => a - b),
       });
+      haptic('success');
       toast('Reminder schedule saved.', 'success');
     } catch (error) {
+      haptic('error');
       setSubmitError(getErrorMessage(error, 'Could not save your reminder schedule. Please try again.'));
     } finally {
-      setSaving(false);
+      endSaving();
     }
   }
 
@@ -173,7 +177,15 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           title="Daily reminder"
           description="Shared by the daily roll and 365-Day Challenge."
         >
-          <Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Reminder enabled" />
+          <Switch
+            checked={enabled}
+            onCheckedChange={(next) => {
+              setEnabled(next);
+              setSubmitError(null);
+            }}
+            disabled={saving}
+            aria-label="Reminder enabled"
+          />
         </SettingRow>
 
         <div className="grid gap-s-sm sm:grid-cols-2">
@@ -183,7 +195,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
               type="time"
               value={time}
               onChange={(event) => setTime(event.target.value)}
-              disabled={!enabled}
+              disabled={!enabled || saving}
               className="tabular-nums sm:max-w-[200px]"
             />
           </Field>
@@ -193,8 +205,11 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             <div className="flex items-center gap-s-xs">
               <Switch
                 checked={secondaryEnabled}
-                onCheckedChange={setSecondaryEnabled}
-                disabled={!enabled}
+                onCheckedChange={(next) => {
+                  setSecondaryEnabled(next);
+                  setSubmitError(null);
+                }}
+                disabled={!enabled || saving}
                 aria-label="Second reminder enabled"
               />
               <span className="text-[13px] text-muted">{secondaryEnabled ? 'On' : 'Off'}</span>
@@ -209,7 +224,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
               type="time"
               value={secondaryTime}
               onChange={(event) => setSecondaryTime(event.target.value)}
-              disabled={!enabled}
+              disabled={!enabled || saving}
               className="tabular-nums sm:max-w-[200px]"
             />
           </Field>
@@ -220,7 +235,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             id={frequencyId}
             value={frequency}
             onChange={(event) => handleFrequency(event.target.value as ReminderFrequency)}
-            disabled={!enabled}
+            disabled={!enabled || saving}
             options={FREQUENCY_OPTIONS}
             wrapperClassName="sm:max-w-xs"
           />
@@ -240,16 +255,17 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
                   type="button"
                   aria-pressed={interactive ? selected : undefined}
                   aria-label={WEEKDAYS_SHORT[day]}
-                  disabled={!interactive}
+                  disabled={!interactive || saving}
                   onClick={() => toggleDay(day)}
                   className={cn(
-                    'min-h-11 min-w-12 rounded-full border px-s-xs py-s-2xs text-xs font-medium leading-tight transition-colors',
+                    'min-h-11 min-w-12 rounded-full border px-s-xs py-s-2xs text-xs font-medium leading-tight transition-[background-color,border-color,color,transform] duration-150',
                     selected
                       ? interactive
                         ? 'border-transparent bg-primary text-on-primary shadow-[0_2px_0_0_var(--edge-primary)]'
                         : 'border-transparent bg-surface-3 text-ink'
                       : 'border-border-control bg-transparent text-muted',
-                    interactive ? 'cursor-pointer hover:border-ink' : 'cursor-default',
+                    interactive ? 'cursor-pointer hover:border-ink enabled:active:scale-95' : 'cursor-default',
+                    saving ? 'opacity-60' : '',
                   )}
                 >
                   {WEEKDAYS_SHORT[day]}
@@ -283,7 +299,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
             </span>
           ) : null}
           <Button type="submit" loading={saving} disabled={!dirty || Boolean(validationError)}>
-            Save schedule
+            {saving ? 'Saving…' : 'Save schedule'}
           </Button>
         </div>
       </form>
