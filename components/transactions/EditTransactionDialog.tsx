@@ -133,7 +133,7 @@ function EditTransactionForm({
           error={error}
           hint={
             <>
-              Target was <span className="font-semibold text-ink-soft">{formatBDT(roll.targetAmountMinor)}</span>. The
+              Target was <span className="font-semibold text-ink-soft numeric">{formatBDT(roll.targetAmountMinor)}</span>. The
               change is recorded in the audit trail.
             </>
           }
@@ -185,7 +185,7 @@ function EditTransactionForm({
 
         {targetChanged && parsedPreview.minor !== transaction.amountMinor ? (
           <p className="rounded-tile bg-surface-2 px-s-sm py-s-xs text-label text-ink-soft">
-            New amount: <span className="font-semibold text-ink">{formatBDT(parsedPreview.minor)}</span>
+            New amount: <span className="font-semibold text-ink numeric">{formatBDT(parsedPreview.minor)}</span>
             {parsedPreview.minor !== roll.targetAmountMinor ? (
               <span className="text-muted"> · target {formatBDT(roll.targetAmountMinor)}</span>
             ) : null}

@@ -66,12 +66,12 @@ function AuditEntry({
 
         {log.action === 'created' && after ? (
           <p className="mt-s-2xs text-body text-ink-soft">
-            Saved <span className="font-semibold text-ink">{formatBDT(after.amountMinor)}</span> (#{after.number}) for{' '}
+            Saved <span className="font-semibold text-ink numeric">{formatBDT(after.amountMinor)}</span> (#{after.number}) for{' '}
             <span className="font-medium text-ink">{formatDateMedium(after.savedDate)}</span>
           </p>
         ) : log.action === 'deleted' && before ? (
           <p className="mt-s-2xs text-body text-ink-soft">
-            Removed <span className="font-semibold text-ink">{formatBDT(before.amountMinor)}</span> (#{before.number})
+            Removed <span className="font-semibold text-ink numeric">{formatBDT(before.amountMinor)}</span> (#{before.number})
             for <span className="font-medium text-ink">{formatDateMedium(before.savedDate)}</span>
           </p>
         ) : log.action === 'edited' && before && after ? (

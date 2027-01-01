@@ -53,7 +53,7 @@ export function DashboardView() {
 
       <ChallengeCard />
 
-      <div className="grid gap-s-md lg:grid-cols-12 lg:gap-x-s-lg lg:gap-y-s-lg">
+      <div className="grid grid-cols-1 gap-s-md lg:grid-cols-12 lg:gap-x-s-lg lg:gap-y-s-lg">
         <TotalsCard stats={stats} startDate={startDate} className="order-1 lg:col-span-7" />
         <Last7DaysCard points={last7} rolls={rolls} today={today} className="order-2 lg:order-3 lg:col-span-12" />
         <MonthlyProgressCard stats={stats} today={today} className="order-3 lg:order-2 lg:col-span-5" />

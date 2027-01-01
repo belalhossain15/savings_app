@@ -260,7 +260,7 @@ export function StatisticsView() {
         <p className="mt-s-xs text-caption text-muted">The current month is highlighted; earlier months are faded.</p>
       </Card>
 
-      <div className="grid gap-s-md xl:grid-cols-2 xl:gap-s-lg">
+      <div className="grid grid-cols-1 gap-s-md xl:grid-cols-2 xl:gap-s-lg">
         {/* Daily area */}
         <Card className="p-s-md">
           <CardTitle
@@ -283,7 +283,7 @@ export function StatisticsView() {
             )}
           </div>
           <p className="mt-s-xs text-caption text-muted">
-            30-day total: <span className="font-semibold text-ink">{formatBDT(daily.reduce((sum, point) => sum + point.totalMinor, 0))}</span>
+            30-day total: <span className="font-semibold text-ink numeric">{formatBDT(daily.reduce((sum, point) => sum + point.totalMinor, 0))}</span>
           </p>
         </Card>
 
@@ -312,8 +312,8 @@ export function StatisticsView() {
             {weeklyAverageMinor > 0 ? (
               <>
                 <span className="me-s-3xs inline-block h-0.5 w-4 translate-y-[-3px] border-t-2 border-dashed border-warning-strong align-middle" aria-hidden />
-                8-week average: <span className="font-semibold text-ink">{formatBDT(weeklyAverageMinor)}</span> · this week:{' '}
-                <span className="font-semibold text-ink">{formatBDT(stats.thisWeekMinor)}</span>
+                8-week average: <span className="font-semibold text-ink numeric">{formatBDT(weeklyAverageMinor)}</span> · this
+                week: <span className="font-semibold text-ink numeric">{formatBDT(stats.thisWeekMinor)}</span>
               </>
             ) : (
               'No confirmed savings in the last 8 weeks yet.'

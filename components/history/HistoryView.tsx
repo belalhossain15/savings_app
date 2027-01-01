@@ -138,7 +138,7 @@ function HistoryRow({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
-            <p className="text-input font-semibold tracking-tight text-ink">
+            <p className="text-input font-semibold tracking-tight text-ink numeric">
               {completed ? formatBDT(txn.amountMinor) : formatBDT(roll.targetAmountMinor)}
             </p>
             {completed ? (
@@ -387,7 +387,7 @@ export function HistoryView() {
       </div>
 
       <div role="search" aria-label="Filter history" className="flex flex-col">
-        <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-[1fr_220px_190px]">
+        <div className="grid grid-cols-1 gap-s-xs sm:grid-cols-2 lg:grid-cols-[1fr_220px_190px]">
           <div className="relative sm:col-span-2 lg:col-span-1">
             <label htmlFor="history-search" className="sr-only">
               Search history

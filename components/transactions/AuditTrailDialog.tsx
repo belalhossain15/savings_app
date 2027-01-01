@@ -45,7 +45,7 @@ function AuditEntry({ log, timeZone, isLatest }: { log: AuditLog; timeZone: stri
           </p>
         ) : after !== null ? (
           <p className="mt-s-2xs text-body text-ink-soft">
-            Amount <span className="font-semibold text-ink">{formatBDT(after)}</span>
+            Amount <span className="font-semibold text-ink numeric">{formatBDT(after)}</span>
           </p>
         ) : null}
 

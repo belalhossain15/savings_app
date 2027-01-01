@@ -9,7 +9,7 @@ import { Icon, type IconSize } from './Icon';
  * blocks stay flat (whitespace, hairlines and dividers) instead.
  */
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-card border border-border bg-surface shadow-raised', className)} {...props} />;
+  return <div className={cn('min-w-0 rounded-card border border-border bg-surface shadow-raised', className)} {...props} />;
 }
 
 export type TileTone = 'primary' | 'accent' | 'warning' | 'danger' | 'neutral';

@@ -86,7 +86,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         // Modal mounts closed (display:none), so React's commit-time focus can
         // miss; Modal uses this marker to focus after showModal().
         data-autofocus={autoFocus ? '' : undefined}
-        className={cn(inputBaseClass, 'min-h-12 py-s-2xs leading-snug', leadingIcon && 'ps-12', trailing && 'pe-12', className)}
+        className={cn(
+          inputBaseClass,
+          'min-h-12 py-s-2xs leading-snug',
+          // Reserve room for the leading/trailing adornments, but cap the
+          // reserve at large text sizes so the field never outgrows its box.
+          leadingIcon && 'ps-[min(3rem,24%)]',
+          trailing && 'pe-[min(3rem,24%)]',
+          className,
+        )}
         {...props}
       />
       {trailing ? <span className="absolute end-s-3xs top-1/2 -translate-y-1/2">{trailing}</span> : null}

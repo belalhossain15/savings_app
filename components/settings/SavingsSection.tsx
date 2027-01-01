@@ -82,7 +82,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
           hint={
             <>
               Between {formatBDT(MIN_MULTIPLIER_MINOR)} and {formatBDT(MAX_MULTIPLIER_MINOR)}. Currently saved:{' '}
-              <span className="font-semibold text-ink-soft">{formatBDT(savedMinor)}</span>.
+              <span className="font-semibold text-ink-soft numeric">{formatBDT(savedMinor)}</span>.
             </>
           }
         >
@@ -100,7 +100,7 @@ function SavingsForm({ savedMinor }: { savedMinor: number }) {
             invalid={Boolean(validationError || submitError)}
             disabled={saving}
             leadingIcon={<span className="text-input font-bold text-ink-soft">৳</span>}
-            className="pe-28"
+            className="pe-[min(7rem,52%)]"
             trailing={
               <Button type="submit" size="sm" loading={saving} disabled={!dirty || saving} className="me-s-3xs">
                 {saving ? 'Saving…' : 'Save'}

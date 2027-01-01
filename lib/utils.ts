@@ -1,5 +1,38 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/**
+ * Tailwind-merge needs to know our custom semantic text-size tokens so it
+ * never confuses `text-body` / `text-input` / `text-heading-*` (font sizes)
+ * with `text-ink` / `text-on-primary` / `text-muted` (colors) when resolving
+ * conflicting classes inside `cn()`.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [
+        {
+          text: [
+            'micro',
+            'caption',
+            'label',
+            'body',
+            'input',
+            'lead',
+            'title',
+            'heading-sm',
+            'heading',
+            'heading-lg',
+            'heading-xl',
+            'display-sm',
+            'display',
+            'display-lg',
+          ],
+        },
+      ],
+    },
+  },
+});
 
 /** Merge conditional class names with Tailwind conflict resolution. */
 export function cn(...inputs: ClassValue[]): string {

@@ -70,7 +70,7 @@ function DayTile({
 
       <span
         className={cn(
-          'max-w-full break-words text-center text-micro font-extrabold leading-tight',
+          'max-w-full break-words text-center text-micro font-extrabold leading-tight numeric',
           completed ? 'text-on-primary' : pending ? 'text-warning-strong' : 'text-muted',
         )}
       >

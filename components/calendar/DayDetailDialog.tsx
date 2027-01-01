@@ -59,7 +59,7 @@ function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-s-xs py-s-2xs">
       <dt className="min-w-0 shrink-0 text-label font-medium text-muted">{label}</dt>
-      <dd className="min-w-0 break-words text-end text-body font-semibold text-ink">{children}</dd>
+      <dd className="min-w-0 break-words text-end text-body font-semibold text-ink numeric">{children}</dd>
     </div>
   );
 }

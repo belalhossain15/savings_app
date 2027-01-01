@@ -114,7 +114,7 @@ function CalendarDayButton({ cell, onSelect }: { cell: CalendarCell; onSelect: (
         {cell.state === 'completed' && cell.roll && cell.txn ? (
           <>
             <DiceGlyph value={cell.roll.diceResult} className="size-6 sm:size-7" />
-            <span className="text-micro font-bold leading-none text-ink sm:text-label">
+            <span className="text-micro font-bold leading-none text-ink numeric sm:text-label">
               {formatCompactBDT(cell.txn.amountMinor)}
             </span>
             <Icon icon={CircleCheck} size="sm" className="hidden text-accent-strong sm:block" />

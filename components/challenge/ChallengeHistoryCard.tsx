@@ -92,7 +92,7 @@ function HistoryRow({
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-s-2xs gap-y-s-3xs">
-            <p className="text-input font-extrabold tracking-tight text-ink">
+            <p className="text-input font-extrabold tracking-tight text-ink numeric">
               {formatBDT(entry.amountMinor)}
             </p>
             <Badge tone="neutral">Number {entry.number}</Badge>

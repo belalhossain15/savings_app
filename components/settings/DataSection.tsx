@@ -234,8 +234,8 @@ export function DataSection() {
       </SettingNote>
 
       {/* Export */}
-      <div className="grid gap-s-xs sm:grid-cols-2 lg:grid-cols-3">
-        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
+      <div className="grid grid-cols-1 gap-s-xs sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Icon icon={FileSpreadsheet} size="md" />
@@ -252,7 +252,7 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
+        <div className="flex min-w-0 flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Icon icon={Target} size="md" />
@@ -273,7 +273,7 @@ export function DataSection() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
+        <div className="flex min-w-0 flex-col gap-s-xs rounded-tile bg-surface-2 p-s-sm sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-s-xs">
             <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-ink-soft">
               <Icon icon={FileJson} size="md" />

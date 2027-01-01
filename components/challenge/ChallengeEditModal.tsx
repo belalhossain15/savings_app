@@ -211,7 +211,7 @@ function ChallengeEditForm({
         {dirty ? (
           <Alert tone="info" title="After saving">
             <p className="text-label leading-relaxed">
-              Saving becomes <span className="font-semibold text-ink">{formatBDT(nextAmountMinor)}</span> (#
+              Saving becomes <span className="font-semibold text-ink numeric">{formatBDT(nextAmountMinor)}</span> (#
               {selectedNumber}) for <span className="font-semibold text-ink">{formatDateMedium(selectedDate)}</span>
               {nextIsLate ? ' and is marked as a late catch-up.' : '.'} Previous values, reason and time stay in the
               audit trail.

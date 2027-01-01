@@ -75,7 +75,7 @@ export function AppearanceSection() {
         title="Sound effects"
         description="Dice roll, landing thud and confirm chime. Off by default."
       >
-        <div className="flex items-center gap-s-2xs">
+        <div className="flex flex-wrap items-center gap-s-2xs">
           <Button
             variant="secondary"
             size="sm"

@@ -188,7 +188,7 @@ function NotificationsForm({ settings }: { settings: UserSettings }) {
           />
         </SettingRow>
 
-        <div className="grid gap-s-sm sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-s-sm sm:grid-cols-2">
           <Field label="Reminder time" htmlFor={primaryTimeId} hint="In your profile timezone.">
             <Input
               id={primaryTimeId}

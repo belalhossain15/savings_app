@@ -88,7 +88,7 @@ export function ChallengeDetailDialog({
       }
     >
       <div className="flex flex-col gap-s-sm">
-        <dl className="grid gap-s-xs sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-s-xs sm:grid-cols-2">
           <div className="rounded-tile bg-surface-2 p-s-sm sm:col-span-2">
             <dt className="text-caption font-semibold text-muted">Amount saved</dt>
             <dd className="mt-s-3xs flex flex-wrap items-center gap-s-2xs">

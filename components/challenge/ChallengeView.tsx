@@ -259,7 +259,7 @@ export function ChallengeView() {
             title="How the 365-Day Challenge works"
             description="Four rules for a simple, honest challenge."
           />
-          <ol className="mt-s-sm grid gap-s-sm sm:grid-cols-2">
+          <ol className="mt-s-sm grid grid-cols-1 gap-s-sm sm:grid-cols-2">
             {HOW_IT_WORKS.map((text, index) => (
               <li key={index} className="flex items-start gap-s-xs">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tile-lime text-label font-extrabold text-on-tile">
