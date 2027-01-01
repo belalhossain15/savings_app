@@ -4,8 +4,10 @@ RollSave is available as a normal Windows program built with Electron. It
 bundles the same web app inside the installer, runs entirely offline, and adds
 one desktop extra: **two-way Wi-Fi sync with the RollSave Android app**.
 
-The ready-to-install file is **`RollSave-Setup-1.2.0.exe`** (in the repository
-root after a build). The desktop project lives in `desktop/`.
+The ready-to-install file is
+**[RollSave-Setup-1.2.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.2.0.exe)**
+(download it from the Releases page, or copy a local build to the repository
+root). The desktop project lives in `desktop/`.
 
 ---
 

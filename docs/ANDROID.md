@@ -8,7 +8,8 @@ Since **v1.1.0** the app can also optionally sync both ways with the RollSave
 Windows desktop app over your own Wi-Fi (still no cloud or account — see
 [SYNC.md](SYNC.md)). **v1.2.0** adds the separate 365-Day Challenge tracker,
 including in sync, JSON backups and CSV export. The ready-to-install release is
-`RollSave-1.2.0.apk` in the repository root.
+[`RollSave-1.2.0.apk`](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-1.2.0.apk)
+(download it from the Releases page, or copy a local build to the repository root).
 
 The Android project lives in the `android/` folder of this repository.
 

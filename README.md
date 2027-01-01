@@ -162,13 +162,13 @@ Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live
 
 ## Android app (APK)
 
-Install **`RollSave-1.2.0.apk`** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
+Download and install **[RollSave-1.2.0.apk](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-1.2.0.apk)** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
 
 To build it yourself, run `npm run android:sync` (and optionally `npm run android:icons`), then open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, or run `.\gradlew.bat assembleRelease` from `android/`. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
 
 ## Windows desktop app (EXE)
 
-Install **`RollSave-Setup-1.2.0.exe`** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
+Download and install **[RollSave-Setup-1.2.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.2.0.exe)** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
 
 If Windows SmartScreen says “Windows protected your PC”, click **More info → Run anyway** (the installer is not signed with a paid certificate). To build it from source:
 
