@@ -3,7 +3,7 @@
  */
 
 export const APP_NAME = 'RollSave';
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
 export const APP_DESCRIPTION =
   'Roll the dice once a day and save whatever it lands on. A playful, open-source daily savings habit.';
 

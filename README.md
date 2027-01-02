@@ -14,7 +14,7 @@ A playful, open-source gamified savings app built with Next.js, a three.js WebGL
 
 ---
 
-> **Status: v1.2.0 — local-first release with the 365-Day Challenge and optional laptop ↔ phone sync.** RollSave is a single-person app that saves your profile, rolls, savings, settings and 365-Day Challenge records on each device (`localStorage`). There is no sign-in, no cloud and no server to run. The Windows desktop app and the Android app can optionally merge their data directly over your own Wi-Fi (**Settings → Sync laptop & phone**); JSON backups in **Settings → Your data** remain the manual fallback.
+> **Status: v1.3.0 — local-first release with the 365-Day Challenge (multiple savings per day and withdraw), and optional laptop ↔ phone sync.** RollSave is a single-person app that saves your profile, rolls, savings, settings and 365-Day Challenge records on each device (`localStorage`). There is no sign-in, no cloud and no server to run. The Windows desktop app and the Android app can optionally merge their data directly over your own Wi-Fi (**Settings → Sync laptop & phone**); JSON backups in **Settings → Your data** remain the manual fallback.
 
 ## What is RollSave?
 
@@ -162,13 +162,13 @@ Step-by-step notes, CLI usage, post-deploy checks and Android APK packaging live
 
 ## Android app (APK)
 
-Download and install **[RollSave-1.2.0.apk](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-1.2.0.apk)** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
+Download and install **[RollSave-1.3.0.apk](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-1.3.0.apk)** on your phone (the signed release build). It bundles the whole app, works fully offline, and can sync with the desktop app over Wi-Fi.
 
 To build it yourself, run `npm run android:sync` (and optionally `npm run android:icons`), then open the `android/` folder in Android Studio and choose **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, or run `.\gradlew.bat assembleRelease` from `android/`. The full beginner-friendly walkthrough is in **[docs/ANDROID.md](docs/ANDROID.md)**.
 
 ## Windows desktop app (EXE)
 
-Download and install **[RollSave-Setup-1.2.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.2.0.exe)** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
+Download and install **[RollSave-Setup-1.3.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.3.0.exe)** on your laptop. It is a self-contained Electron app: offline, no account, exports saved to `Downloads\RollSave`, and it runs the local sync server that the phone app connects to.
 
 If Windows SmartScreen says “Windows protected your PC”, click **More info → Run anyway** (the installer is not signed with a paid certificate). To build it from source:
 

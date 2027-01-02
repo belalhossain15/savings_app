@@ -5,7 +5,7 @@ bundles the same web app inside the installer, runs entirely offline, and adds
 one desktop extra: **two-way Wi-Fi sync with the RollSave Android app**.
 
 The ready-to-install file is
-**[RollSave-Setup-1.2.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.2.0.exe)**
+**[RollSave-Setup-1.3.0.exe](https://github.com/belalhossain15/savings_app/releases/latest/download/RollSave-Setup-1.3.0.exe)**
 (download it from the Releases page, or copy a local build to the repository
 root). The desktop project lives in `desktop/`.
 
@@ -13,7 +13,7 @@ root). The desktop project lives in `desktop/`.
 
 ## 1. Install on your laptop
 
-1. Run **`RollSave-Setup-1.2.0.exe`**.
+1. Run **`RollSave-Setup-1.3.0.exe`**.
 2. If Windows shows **“Windows protected your PC”** (SmartScreen), click
    **More info → Run anyway**. This installer is built locally and is not signed
    with a paid publisher certificate, so Windows does not recognise its
@@ -67,7 +67,7 @@ npm install                # root web app dependencies
 npm run desktop:install    # Electron + electron-builder into desktop/
 npm run desktop:sync       # static export → desktop/app + desktop/assets icons
 npm run desktop:dist       # package the NSIS installer
-Copy-Item release\RollSave-Setup-1.2.0.exe .\RollSave-Setup-1.2.0.exe
+Copy-Item release\RollSave-Setup-1.3.0.exe .\RollSave-Setup-1.3.0.exe
 ```
 
 `npm run desktop:sync` builds the static Next.js export (`ROLLSAVE_STATIC_EXPORT=1`),
@@ -131,11 +131,15 @@ npm --prefix desktop start
 
 ## Version history
 
+- **1.3.0** — 365-Day Challenge now allows **multiple savings per calendar day**
+  and adds a **withdraw** flow for spent money: withdrawing removes the amount
+  from totals/progress, keeps the audit trail, frees its number to save again
+  later, and reopens a completed current round; backup, CSV export and Wi-Fi
+  sync keep multiple same-day savings.
 - **1.2.0** — adds the separate **365-Day Challenge** tracker (৳1–৳365 in any
-  order, as many savings per day as you like, withdraw to free a spent amount,
-  late catch-ups, ৳66,795 total, restartable rounds, own history and audit
-  trail), included in JSON backups, CSV export and two-way Wi-Fi sync; reminder
-  schedule is shared by both trackers.
+  order, one amount per calendar day, late catch-ups, ৳66,795 total, restartable
+  rounds, own history and audit trail), included in JSON backups, CSV export
+  and two-way Wi-Fi sync; reminder schedule is shared by both trackers.
 - **1.1.0** — first Windows desktop build; two-way Wi-Fi sync with the Android
   app (pairing code, deterministic merge, conflict resolution).
 - **1.0.0** — web PWA and offline Android WebView app.

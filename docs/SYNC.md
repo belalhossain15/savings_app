@@ -15,10 +15,11 @@ server, and the phone sends its data to it when you tap **Sync now**.
   on the same network, nothing is lost — each keeps working offline and you can
   use a JSON backup as a fallback.
 
-> **Version needed:** RollSave **1.2.0** on both the laptop
-> (`RollSave-Setup-1.2.0.exe`) and the phone (`RollSave-1.2.0.apk`) for the
-> 365-Day Challenge. Older 1.1.x apps still sync dice data with each other, but
-> update both devices to sync challenge records too.
+> **Version needed:** RollSave **1.3.0** on both the laptop
+> (`RollSave-Setup-1.3.0.exe`) and the phone (`RollSave-1.3.0.apk`) for
+> multiple same-day Challenge savings and withdrawals. Older apps still sync
+> dice and basic challenge data, but update both devices to keep every
+> same-day saving and withdrawal in step.
 
 ---
 
@@ -120,7 +121,7 @@ the saved laptop address. Those always stay on the device where you set them.
 | **“Wrong pairing code.”** | Check the 6 digits shown in Settings → Sync on the laptop. If you clicked **New code**, type the new one on the phone. |
 | **“Too many wrong codes.”** | Wait one minute, then try again with the current code. |
 | **“RollSave on your laptop did not answer in time.”** | Keep the laptop’s RollSave window open (not minimized to a closed app) and try again. A busy or sleeping laptop can miss the 20-second window. |
-| **“Make sure both RollSave apps are updated.”** | Install RollSave 1.2.0 on both devices. |
+| **“Make sure both RollSave apps are updated.”** | Install RollSave 1.3.0 on both devices. |
 | Laptop says **“No Wi-Fi network found”** | Connect the laptop to Wi-Fi, then reopen RollSave (or leave and re-enter Settings → Sync). |
 | It works on one Wi-Fi but not another | Many guest, office or campus networks block devices from talking to each other. Use a home network or a phone hotspot that both devices join. |
 | Still stuck | Use a JSON backup instead: **Settings → Your data → Download JSON** on one device, then **Import JSON** on the other. |
