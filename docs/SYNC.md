@@ -87,7 +87,7 @@ same result:
 | A saving was deleted on one device | The deletion is kept as a timestamped tombstone so it wins over an older edit. |
 | Audit trail | Entries for surviving savings from both devices are kept, de-duplicated and numbered in chronological order. Challenge audit logs are de-duplicated the same way. |
 | 365-Day Challenge round exists only on one device | It is copied to the other device. If both devices started or completed different rounds, the most progressed active round stays active and the other is archived; completed rounds are kept in history. |
-| Two active challenge savings use the same number or day | The earliest confirmation wins; the duplicate is removed and counted as a conflict. |
+| Two active challenge savings use the same number | The earliest confirmation wins; the duplicate is removed and counted as a conflict. Several savings on the same calendar day are all kept. |
 | A challenge saving was edited or deleted on both devices | The newest `updatedAt` wins; deletions stay as tombstones, matching the dice-saving rules. |
 | Profile or shared setting changed on both devices (different fields) | Both changes are kept (field-by-field three-way merge against the last synced values). |
 | Same profile field or setting changed on both devices | The newest change wins. |

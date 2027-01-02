@@ -28,15 +28,16 @@ export function ChallengeCard() {
   const progress = round ? getChallengeProgress(round, challengeSavings, today) : null;
   const completed = round?.status === 'completed' && progress;
 
+  const todayCount = progress?.todayEntries.length ?? 0;
+  const todaySavedMinor = progress?.todaySavedMinor ?? 0;
+
   let buttonLabel = 'Start challenge';
   let buttonVariant: 'primary' | 'soft' = 'soft';
   if (round && progress) {
     if (completed) {
       buttonLabel = 'View challenge';
-    } else if (progress.todayEntry && progress.missedDates.length === 0) {
-      buttonLabel = 'Open challenge';
-    } else if (progress.todayEntry) {
-      buttonLabel = 'Catch up';
+    } else if (todayCount > 0) {
+      buttonLabel = 'Save more';
       buttonVariant = 'primary';
     } else {
       buttonLabel = "Save today's amount";
@@ -44,23 +45,25 @@ export function ChallengeCard() {
     }
   }
 
-  let statusLine = 'Pick any unsaved amount from ৳1 to ৳365 each day and finish with ৳66,795.';
+  let statusLine =
+    'Pick any unsaved amount from ৳1 to ৳365 — save as often as you like — and finish with ৳66,795.';
   if (round && progress) {
     if (completed) {
       const completedDate = round.completedAt
         ? toDateKey(new Date(round.completedAt), profile.timezone)
         : today;
       statusLine = `Challenge complete! All 365 amounts saved by ${formatDateMedium(completedDate)}.`;
-    } else if (progress.todayEntry) {
-      statusLine =
+    } else if (todayCount > 0) {
+      const missed =
         progress.missedDates.length > 0
-          ? `Today's saving is done — ${formatBDT(progress.todayEntry.amountMinor)}. ${progress.missedDates.length} missed ${progress.missedDates.length === 1 ? 'day' : 'days'} to catch up.`
-          : `Today's saving is done — ${formatBDT(progress.todayEntry.amountMinor)}. A fresh amount unlocks tomorrow.`;
+          ? ` ${progress.missedDates.length} missed ${progress.missedDates.length === 1 ? 'day' : 'days'} can still be filled late.`
+          : '';
+      statusLine = `Today: ${formatBDT(todaySavedMinor)} saved across ${todayCount} ${todayCount === 1 ? 'saving' : 'savings'}. Save more whenever you like.${missed}`;
     } else {
       statusLine =
         progress.missedDates.length > 0
-          ? `Today's amount is still open. ${progress.missedDates.length} missed ${progress.missedDates.length === 1 ? 'day' : 'days'} to catch up.`
-          : "Today's amount is still open — pick any unsaved number.";
+          ? `Nothing saved today yet — pick any unsaved number. ${progress.missedDates.length} missed ${progress.missedDates.length === 1 ? 'day' : 'days'} can be filled late.`
+          : 'Nothing saved today yet — pick any unsaved number.';
     }
   }
 
@@ -117,7 +120,7 @@ export function ChallengeCard() {
             </div>
           ) : (
             <p className="mt-s-sm text-label leading-relaxed text-muted">
-              {statusLine} One saving per calendar day; missed days can be filled later.
+              {statusLine} No one-a-day limit; missed days can be filled later.
             </p>
           )}
         </div>

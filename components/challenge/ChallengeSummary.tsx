@@ -119,12 +119,15 @@ export function ChallengeSummary({
   // Floor so 364 of 365 reads 99%, never 100% before the challenge is complete.
   const percent = activeCount >= totalCount ? 100 : Math.floor((activeCount / totalCount) * 100);
   const missedCount = progress?.missedDates.length ?? 0;
+  const todayEntries = progress?.todayEntries ?? [];
+  const todayCount = todayEntries.length;
+  const todaySavedMinor = progress?.todaySavedMinor ?? 0;
   const isCurrent = round !== null && currentRound !== null && round.id === currentRound.id;
 
   let statusPill: { label: string; tone: 'muted' | 'active' | 'complete' } = { label: 'Not started', tone: 'muted' };
   let heading = `Save ${formatBDT(totalMinor)} in 365 days.`;
-  let body = 'Pick any amount ৳1–৳365 each day and strike it off once saved. Separate from your dice game.';
-  let note = 'One saving per calendar day. Your first confirmed amount for today starts the challenge.';
+  let body = 'Pick any amount ৳1–৳365 in any order and strike it off once saved. As many savings a day as you like. Separate from your dice game.';
+  let note = 'No one-a-day limit. Your first confirmed amount for today starts the challenge.';
   let actions: ReactNode;
 
   if (!round) {
@@ -150,23 +153,32 @@ export function ChallengeSummary({
     const completedDate = round.completedAt ? toDateKey(new Date(round.completedAt), timeZone) : today;
     heading = 'Challenge complete!';
     body = `All 365 amounts saved — ${formatBDT(savedMinor)}. Finished on ${formatDateMedium(completedDate)}.`;
-    note = 'Completed round is kept as read-only history. Start a new challenge any time.';
+    note = 'Completed round is kept as history. You can still withdraw an amount or start a new challenge.';
     actions = (
-      <Button size="lg" className="w-full sm:w-auto" onClick={onStartNew}>
-        <Icon icon={RotateCcw} size="sm" />
-        Start a new challenge
-      </Button>
+      <>
+        <Button size="lg" className="w-full sm:w-auto" onClick={onStartNew}>
+          <Icon icon={RotateCcw} size="sm" />
+          Start a new challenge
+        </Button>
+        <a
+          href="#challenge-history"
+          className={buttonClassName({ variant: 'on-dark', size: 'lg', className: 'w-full font-bold sm:w-auto' })}
+        >
+          <Icon icon={ListChecks} size="sm" />
+          See all savings
+        </a>
+      </>
     );
-  } else if (!progress?.todayEntry) {
+  } else if (todayCount === 0) {
     statusPill = { label: 'Active', tone: 'active' };
     heading = 'Save today’s amount.';
-    body = 'Pick any unsaved amount, set the money aside, then confirm it for today. Each amount ৳1–৳365 is used once.';
+    body = 'Pick any unsaved amount, set the money aside, then confirm it. Save as many times as you like each day — each amount ৳1–৳365 is used once.';
     note = `Started ${formatDateMedium(round.startDate)} · ${formatBDT(remainingMinor)} to go.`;
     actions = (
       <>
         <Button size="lg" className="w-full sm:w-auto" onClick={onAddToday}>
           <Icon icon={Check} size="sm" />
-          I’ve Saved It
+          Add a saving
         </Button>
         {missedCount > 0 ? (
           <Button
@@ -181,30 +193,41 @@ export function ChallengeSummary({
         ) : null}
       </>
     );
-  } else if (missedCount > 0) {
-    statusPill = { label: 'Active', tone: 'active' };
-    heading = 'Today’s saving is done!';
-    body = `You saved ${formatBDT(progress.todayEntry.amountMinor)} for today. ${missedCount} missed ${missedCount === 1 ? 'day is' : 'days are'} still open to catch up.`;
-    note = 'Late catch-ups count for the day you pick and are marked late. One saving per calendar day.';
-    actions = (
-      <Button size="lg" className="w-full sm:w-auto" onClick={onCatchUp}>
-        <Icon icon={CalendarClock} size="sm" />
-        Catch up a missed day
-      </Button>
-    );
   } else {
     statusPill = { label: 'Active', tone: 'active' };
-    heading = 'Today’s saving is done!';
-    body = `You saved ${formatBDT(progress.todayEntry.amountMinor)} for today. A fresh amount unlocks tomorrow.`;
-    note = `Started ${formatDateMedium(round.startDate)} · ${formatBDT(remainingMinor)} to go.`;
+    heading = 'Today’s savings are logged!';
+    body = `You saved ${formatBDT(todaySavedMinor)} today across ${todayCount} ${todayCount === 1 ? 'saving' : 'savings'}.${
+      missedCount > 0
+        ? ` ${missedCount} missed ${missedCount === 1 ? 'day is' : 'days are'} still open to catch up.`
+        : ' Add more whenever you like — there is no one-a-day limit.'
+    }`;
+    note = `Started ${formatDateMedium(round.startDate)} · ${formatBDT(remainingMinor)} to go. Withdraw a saving any time to free that amount for later.`;
     actions = (
-      <a
-        href="#challenge-history"
-        className={buttonClassName({ variant: 'on-dark', size: 'lg', className: 'w-full sm:w-auto' })}
-      >
-        <Icon icon={ListChecks} size="sm" />
-        See all savings
-      </a>
+      <>
+        <Button size="lg" className="w-full sm:w-auto" onClick={onAddToday}>
+          <Icon icon={Check} size="sm" />
+          Save more
+        </Button>
+        {missedCount > 0 ? (
+          <Button
+            variant="on-dark"
+            size="lg"
+            className="w-full font-bold sm:w-auto"
+            onClick={onCatchUp}
+          >
+            <Icon icon={CalendarClock} size="sm" />
+            Catch up {missedCount === 1 ? 'a missed day' : `${missedCount} missed days`}
+          </Button>
+        ) : (
+          <a
+            href="#challenge-history"
+            className={buttonClassName({ variant: 'on-dark', size: 'lg', className: 'w-full font-bold sm:w-auto' })}
+          >
+            <Icon icon={ListChecks} size="sm" />
+            See all savings
+          </a>
+        )}
+      </>
     );
   }
 

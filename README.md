@@ -32,7 +32,7 @@ The interface is an app, not a website: `/` opens the dashboard directly, and th
 
 - **Realistic 3D dice** — a WebGL die (three.js) with rounded bevels, studio lighting, a physical throw, bounce and landing, plus a CSS-3D fallback when WebGL is unavailable. Gentle throw under `prefers-reduced-motion`.
 - **Playful dashboard** — greeting and streak pill, a dark dice hero with the roll → confirm flow, total saved with a tappable 3D flip coin, this month's progress, and the last 7 days at a glance.
-- **365-Day Challenge** — a dedicated tracker (its own nav tab, page, totals, streak, history and audit trail) separate from the dice game: save any amount from **৳1 to ৳365** in any order, one amount per calendar day; strike each number off on the interactive 1–365 chart; fill missed days later as late catch-ups (future days are never allowed); finish all 365 to reach **৳66,795** and start a new round while old rounds stay read-only. First confirmation starts the round for today, and a final saving completes it on the 365th amount.
+- **365-Day Challenge** — a dedicated tracker (its own nav tab, page, totals, streak, history and audit trail) separate from the dice game: save any amount from **৳1 to ৳365** in any order, whenever you like — several savings per calendar day are allowed; strike each number off on the interactive 1–365 chart; withdraw a saving if you spend that money to remove it from totals and free its number to save again later; fill missed days later as late catch-ups (future days are never allowed); finish all 365 to reach **৳66,795** and start a new round while old rounds stay read-only. First confirmation starts the round for today, and a final saving completes it on the 365th amount.
 - **History** — search, month and status filters, every roll and confirmed saving, late confirm, edit, delete and audit trail.
 - **Statistics** — key metrics, daily / weekly / monthly charts, and a consistency heatmap.
 - **Calendar** — month view with per-day status, month summary, and a day-detail sheet for confirming, editing, deleting or viewing audit history.
@@ -116,7 +116,7 @@ app/
   offline/            Offline fallback page
 components/
   dashboard/          Dice hero, 365-Day Challenge card, totals, monthly progress, last 7 days, greeting
-  challenge/          365-Day Challenge hero, 1–365 grid, missed days, history, entry/edit/delete/audit dialogs
+  challenge/          365-Day Challenge hero, 1–365 grid, missed days, history, entry/edit/withdraw/audit dialogs
   dice/               WebGL die (Dice3D, die-scene.ts), CSS fallback, DiceGlyph
   history/ statistics/ calendar/ settings/ navigation/ pwa/
   ui/                 Primitives: Button, Card, Modal, Input, Switch, Toaster, Coin3D, Logo, …

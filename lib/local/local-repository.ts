@@ -470,9 +470,6 @@ export class LocalRepository implements SavingsRepository {
     if (activeEntries.some((entry) => entry.number === input.number)) {
       throw new RepositoryError(`৳${input.number} has already been saved in this challenge.`);
     }
-    if (activeEntries.some((entry) => entry.savedDate === input.savedDate)) {
-      throw new RepositoryError('You already have a saving for that day. One saving per calendar day.');
-    }
 
     const saving: ChallengeSaving = {
       id: crypto.randomUUID(),
@@ -527,7 +524,7 @@ export class LocalRepository implements SavingsRepository {
     const draft = clone(s);
     const saving = draft.challengeSavings.find((entry) => entry.id === savingId);
     if (!saving) throw new RepositoryError('That challenge saving could not be found.');
-    if (saving.deletedAt !== null) throw new RepositoryError('Deleted challenge savings cannot be edited.');
+    if (saving.deletedAt !== null) throw new RepositoryError('Withdrawn challenge savings cannot be edited.');
     const round = draft.challenges.find((item) => item.id === saving.challengeId);
     if (!round) throw new RepositoryError('The challenge for this saving could not be found.');
     if (!isChallengeRoundEditable(draft.challenges, round.id)) {
@@ -551,9 +548,6 @@ export class LocalRepository implements SavingsRepository {
     );
     if (nextNumber !== saving.number && others.some((entry) => entry.number === nextNumber)) {
       throw new RepositoryError(`৳${nextNumber} is already saved in this challenge.`);
-    }
-    if (nextDate !== saving.savedDate && others.some((entry) => entry.savedDate === nextDate)) {
-      throw new RepositoryError('There is already a saving for that day. One saving per calendar day.');
     }
 
     const now = nowIso();

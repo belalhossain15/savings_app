@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Pencil, Target, Trash2 } from '@/components/ui/icons';
+import { Minus, Pencil, Target } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -18,7 +18,7 @@ import { ChallengeAuditTimeline } from './ChallengeAuditTimeline';
 
 /**
  * Details + audit history for one struck-off challenge number. Opened from the
- * 1–365 chart; edit/delete are offered only when the round can still change.
+ * 1–365 chart; edit/withdraw are offered only when the round can still change.
  */
 export function ChallengeDetailDialog({
   savingId,
@@ -75,8 +75,8 @@ export function ChallengeDetailDialog({
           {editable ? (
             <>
               <Button variant="danger-soft" onClick={() => onDelete(saving.id)}>
-                <Icon icon={Trash2} size="sm" />
-                Delete
+                <Icon icon={Minus} size="sm" />
+                Withdraw
               </Button>
               <Button variant="soft" onClick={() => onEdit(saving.id)}>
                 <Icon icon={Pencil} size="sm" />

@@ -23,12 +23,13 @@ function dateOptionLabel(date: string, today: string, currentDate: string): stri
     return date === currentDate ? `Today — ${formatDateMedium(date)} (current)` : `Today — ${formatDateMedium(date)}`;
   }
   if (date === currentDate) return `${formatDateMedium(date)} (current saving)`;
-  return `Missed day — ${formatDateMedium(date)} (late)`;
+  return `Earlier day — ${formatDateMedium(date)} (late)`;
 }
 
 /**
  * Correct a 365-Day Challenge saving: pick a different unsaved number and/or
- * move it to another open day (today or a missed past day). Audit-logged.
+ * move it to another day (today or any day since the round started). Several
+ * savings may share a day. Audit-logged.
  */
 export function ChallengeEditModal({
   open,
@@ -92,10 +93,7 @@ function ChallengeEditForm({
   }, [others]);
 
   const dateOptions = useMemo(() => {
-    const used = new Set(others.map((entry) => entry.savedDate));
-    const dates = eachDay(round.startDate, today)
-      .filter((date) => !used.has(date))
-      .reverse();
+    const dates = eachDay(round.startDate, today).reverse();
     if (!dates.includes(saving.savedDate)) {
       dates.unshift(saving.savedDate);
     }
@@ -103,7 +101,7 @@ function ChallengeEditForm({
       value: date,
       label: dateOptionLabel(date, today, saving.savedDate),
     }));
-  }, [others, round.startDate, saving.savedDate, today]);
+  }, [round.startDate, saving.savedDate, today]);
 
   const numberChanged = selectedNumber !== saving.number;
   const dateChanged = selectedDate !== saving.savedDate;
@@ -193,7 +191,7 @@ function ChallengeEditForm({
         <Field
           label="Saving day"
           htmlFor={dateId}
-          hint="Pick today or any unused day since the challenge started."
+          hint="Pick today or any day since the challenge started — several savings can share a day."
         >
           <Select
             id={dateId}

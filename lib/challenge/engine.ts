@@ -4,8 +4,10 @@
  * Rules:
  *  - Each amount from ৳1 to ৳365 is saved exactly once, in whatever order the
  *    saver picks. All 365 amounts add up to ৳66,795.
- *  - One saving per calendar day; missed days can be filled later and are
- *    marked as late.
+ *  - Savings can be added whenever the saver wants, including several per
+ *    calendar day. Missed days can still be filled later and are marked late.
+ *  - Withdrawing a saving removes that amount from totals/progress and frees
+ *    its number so the same amount can be saved again later.
  *  - The challenge starts on the day of its first saving and can only be
  *    restarted manually once all 365 amounts are done (old rounds are kept).
  *  - Only active (not deleted) entries count toward progress, totals or streaks.
@@ -96,7 +98,7 @@ export function savedChallengeNumbers(savings: ChallengeSaving[], challengeId: s
   return numbers;
 }
 
-/** Calendar dates that already have an active saving in a round. */
+/** Calendar dates that have at least one active saving in a round. */
 export function savedChallengeDates(savings: ChallengeSaving[], challengeId: string): Set<DateKey> {
   const dates = new Set<DateKey>();
   for (const saving of savings) {
@@ -131,7 +133,11 @@ export interface ChallengeProgress {
   remainingMinor: number;
   percent: number;
   savedNumbers: Set<number>;
+  /** First active entry dated today (kept for older callers); see todayEntries for all of them. */
   todayEntry: ChallengeSaving | null;
+  /** Every active saving dated today (there is no per-day limit). */
+  todayEntries: ChallengeSaving[];
+  todaySavedMinor: number;
   missedDates: DateKey[];
   currentStreak: number;
   bestStreak: number;
@@ -151,13 +157,15 @@ export function getChallengeProgress(
   const entries = activeChallengeSavings(savings, round.id);
   const savedNumbers = new Set(entries.map((entry) => entry.number));
   const savedMinor = entries.reduce((sum, entry) => sum + entry.amountMinor, 0);
-  const todayEntry = entries.find((entry) => entry.savedDate === today) ?? null;
+  const todayEntries = entries.filter((entry) => entry.savedDate === today);
+  const todayEntry = todayEntries[0] ?? null;
+  const todaySavedMinor = todayEntries.reduce((sum, entry) => sum + entry.amountMinor, 0);
   const missedDates = missedChallengeDates(round, savings, today);
   const { currentStreak, bestStreak } = computeStreaks(entries.map((entry) => entry.savedDate), today);
   const activeCount = entries.length;
   const remainingCount = Math.max(0, CHALLENGE_365_MAX_NUMBER - activeCount);
   const canAddToday =
-    round.status === 'active' && remainingCount > 0 && todayEntry === null && today >= round.startDate;
+    round.status === 'active' && remainingCount > 0 && today >= round.startDate;
   const canAdd = round.status === 'active' && remainingCount > 0 && (canAddToday || missedDates.length > 0);
   const availableDates: DateKey[] = [];
   if (canAddToday) availableDates.push(today);
@@ -173,6 +181,8 @@ export function getChallengeProgress(
     percent: Math.round((activeCount / CHALLENGE_365_MAX_NUMBER) * 100),
     savedNumbers,
     todayEntry,
+    todayEntries,
+    todaySavedMinor,
     missedDates,
     currentStreak,
     bestStreak,

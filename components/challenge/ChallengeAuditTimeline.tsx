@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleCheck, Pencil, Trash2, type LucideIcon } from '@/components/ui/icons';
+import { CircleCheck, Minus, Pencil, type LucideIcon } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
 import { formatBDT } from '@/lib/savings/currency';
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 const ACTION_META: Record<AuditAction, { label: string; icon: LucideIcon; tone: string }> = {
   created: { label: 'Amount saved', icon: CircleCheck, tone: 'bg-accent-soft text-accent-strong' },
   edited: { label: 'Saving edited', icon: Pencil, tone: 'bg-surface-3 text-ink' },
-  deleted: { label: 'Saving deleted', icon: Trash2, tone: 'bg-danger-soft text-danger-strong' },
+  deleted: { label: 'Amount withdrawn', icon: Minus, tone: 'bg-danger-soft text-danger-strong' },
 };
 
 function ChangeRow({
@@ -71,8 +71,8 @@ function AuditEntry({
           </p>
         ) : log.action === 'deleted' && before ? (
           <p className="mt-s-2xs text-body text-ink-soft">
-            Removed <span className="font-semibold text-ink numeric">{formatBDT(before.amountMinor)}</span> (#{before.number})
-            for <span className="font-medium text-ink">{formatDateMedium(before.savedDate)}</span>
+            Withdrew <span className="font-semibold text-ink numeric">{formatBDT(before.amountMinor)}</span> (#{before.number})
+            saved for <span className="font-medium text-ink">{formatDateMedium(before.savedDate)}</span>
           </p>
         ) : log.action === 'edited' && before && after ? (
           <div className="mt-s-2xs">

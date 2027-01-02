@@ -59,7 +59,8 @@ export function buildHistoryCsv(
 
 /**
  * 365-Day Challenge savings as CSV (one row per active saved number, grouped by
- * challenge then saved date). Amounts are plain BDT decimals.
+ * challenge then saved date; several savings may share a date). Amounts are
+ * plain BDT decimals.
  */
 export function buildChallengeCsv(
   rounds: ChallengeRound[],

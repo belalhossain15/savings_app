@@ -31,8 +31,8 @@ import type { ChallengeSavingTarget } from './types';
 const HOW_IT_WORKS = [
   'Pick any unsaved amount from ৳1 to ৳365 — no fixed order.',
   'Set the money aside and confirm “I’ve Saved It” to strike it off. Your first saving starts the challenge.',
-  'One amount per calendar day. Missed days can be filled later and are marked late; future days can’t be filled.',
-  'Save all 365 amounts to reach ৳66,795. Start a new round any time; old rounds stay in history.',
+  'Save as many times a day as you like. Earlier days can still be filled late; future days can’t be filled.',
+  'Spent some of it? Withdraw that saving to free its number and save it again later. Save all 365 amounts for ৳66,795.',
 ] as const;
 
 /**
@@ -171,13 +171,11 @@ export function ChallengeView() {
     gridHint = 'Tap any number to start the challenge with that amount for today.';
   } else if (round.status === 'completed' || progress?.isComplete) {
     gridHint = editable
-      ? 'All 365 amounts saved. Tap a number for details, audit trail or corrections.'
+      ? 'All 365 amounts saved. Tap a number for details, audit trail or to withdraw it.'
       : 'All 365 amounts saved. Tap a number for details and audit trail.';
   } else if (canAddNumber) {
     gridHint =
-      'Tap an unsaved number to save it for today or a missed day. Tap a saved number for details.';
-  } else if (isCurrentRound && progress?.todayEntry && progress.missedDates.length === 0) {
-    gridHint = 'Today’s saving is logged and no missed days are waiting. Come back tomorrow for the next amount.';
+      'Tap any unsaved number to save it — as often as you like, today or for an earlier day. Tap a saved number to view details or withdraw it.';
   } else {
     gridHint = 'This past round is read-only. Tap a saved number for details and audit trail.';
   }
@@ -186,7 +184,7 @@ export function ChallengeView() {
     <div className="flex flex-col gap-s-md lg:gap-s-lg">
       <PageHeader
         title="365-Day Challenge"
-        subtitle="Save ৳1–৳365 in any order, one per calendar day, for a ৳66,795 total. Tracked separately from your dice game."
+        subtitle="Save ৳1–৳365 in any order, as often as you like — several times a day is fine. Withdraw a saving if you spend it and save that amount again later. Tracked separately from your dice game."
       />
 
       {challenges.length > 1 && round ? (

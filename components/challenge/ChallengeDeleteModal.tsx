@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { Trash2 } from '@/components/ui/icons';
+import { Minus } from '@/components/ui/icons';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -17,8 +17,9 @@ import { getErrorMessage } from '@/lib/utils';
 import type { ChallengeSavingTarget } from './types';
 
 /**
- * Soft-delete a 365-Day Challenge saving. The number and calendar day become
- * available again; a completed current round reopens so it can be filled.
+ * Withdraw (soft-delete) a 365-Day Challenge saving, e.g. after spending that
+ * money. The amount leaves totals/progress and its number becomes available to
+ * save again later; a completed current round reopens so it can be refilled.
  */
 export function ChallengeDeleteModal({
   open,
@@ -64,11 +65,11 @@ function ChallengeDeleteForm({
     try {
       await deleteChallengeSaving(saving.id, reason.trim() || undefined);
       haptic('select');
-      toast(`Removed ${formatBDT(saving.amountMinor)} (#${saving.number}). That amount and day are available again.`, 'info');
+      toast(`Withdrew ${formatBDT(saving.amountMinor)} (#${saving.number}). Number ${saving.number} is free to save again later.`, 'info');
       onClose();
     } catch (err) {
       haptic('error');
-      setError(getErrorMessage(err, 'Could not delete this challenge saving. Please try again.'));
+      setError(getErrorMessage(err, 'Could not withdraw this challenge saving. Please try again.'));
     } finally {
       endDeleting();
     }
@@ -78,22 +79,23 @@ function ChallengeDeleteForm({
     <Modal
       open={open}
       onClose={onClose}
-      title="Delete this challenge saving?"
+      title="Withdraw this amount?"
       description={`${formatBDT(saving.amountMinor)} (#${saving.number}) for ${formatDateFull(saving.savedDate)}`}
       dismissible={!deleting}
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-danger-soft text-danger-strong">
-          <Icon icon={Trash2} size="lg" />
+          <Icon icon={Minus} size="lg" />
         </span>
       }
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-s-sm" noValidate>
         <Alert tone="warning" title="This changes your 365-Day Challenge totals">
           <p>
-            {formatBDT(saving.amountMinor)} (#{saving.number}) is removed from this challenge’s total, streak and
-            progress. Number {saving.number} and {formatDateFull(saving.savedDate)} become available again.
+            Use this when you spent or took money out of your savings. {formatBDT(saving.amountMinor)} (#{saving.number})
+            is removed from this challenge’s total, streak and progress. Number {saving.number} becomes available again,
+            so you can save that amount whenever you can.
             {round.status === 'completed'
-              ? ' Because the challenge is currently complete, deleting this saving reopens it.'
+              ? ' Because the challenge is currently complete, withdrawing this saving reopens it.'
               : ''}{' '}
             The audit trail is kept.
           </p>
@@ -105,7 +107,7 @@ function ChallengeDeleteForm({
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             maxLength={200}
-            placeholder="e.g. Logged on the wrong day."
+            placeholder="e.g. Spent on groceries."
             invalid={Boolean(error)}
             disabled={deleting}
           />
@@ -116,7 +118,7 @@ function ChallengeDeleteForm({
             Keep saving
           </Button>
           <Button type="submit" variant="danger" loading={deleting}>
-            {deleting ? 'Deleting…' : 'Delete saving'}
+            {deleting ? 'Withdrawing…' : 'Withdraw amount'}
           </Button>
         </div>
       </form>

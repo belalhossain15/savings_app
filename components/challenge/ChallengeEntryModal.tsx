@@ -38,13 +38,14 @@ export interface ChallengeEntryModalProps {
 
 function dateOptionLabel(date: string, today: string): string {
   if (date === today) return `Today — ${formatDateMedium(date)}`;
-  return `Missed day — ${formatDateMedium(date)} (late)`;
+  return `Earlier day — ${formatDateMedium(date)} (late)`;
 }
 
 /**
  * Explicit "I've Saved It" confirmation for one 365-Day Challenge amount.
  * Picking the first amount starts a new challenge; later amounts can be saved
- * for today or used to catch up a missed day (marked late).
+ * for today (several times a day if wanted) or used to catch up a missed day
+ * (marked late).
  */
 export function ChallengeEntryModal(props: ChallengeEntryModalProps) {
   if (!props.open) return null;
@@ -104,7 +105,7 @@ function ChallengeEntryForm({
       return;
     }
     if (!availableDates.includes(selectedDate)) {
-      setError('Choose a day that still needs a saving.');
+      setError('Choose today or an earlier day since this challenge started.');
       return;
     }
     if (!beginSaving()) return;
@@ -139,7 +140,7 @@ function ChallengeEntryForm({
       title={activeRound ? "I've Saved It" : 'Start the 365-Day Challenge'}
       description={
         activeRound
-          ? `Pick any remaining amount from ৳1 to ৳365 and confirm it for ${formatDateMedium(selectedDate)}.`
+          ? `Pick any remaining amount from ৳1 to ৳365 and confirm it for ${formatDateMedium(selectedDate)}. Add as many savings as you like each day.`
           : `Save any amount from ৳1 to ৳365 for today to start. All 365 amounts total ${formatBDT(CHALLENGE_365_TOTAL_MINOR)}.`
       }
       dismissible={!saving}
@@ -161,7 +162,7 @@ function ChallengeEntryForm({
           <div className="min-w-[140px] flex-1 rounded-tile bg-surface-2 px-s-sm py-s-xs">
             <dt className="text-caption font-semibold text-muted">Saving day</dt>
             <dd className="mt-s-2xs text-body font-bold leading-tight text-ink">
-              {selectedDate === today ? 'Today' : 'Missed day'}
+              {selectedDate === today ? 'Today' : 'Earlier day'}
               <span className="block text-label font-medium text-muted">{formatDateMedium(selectedDate)}</span>
             </dd>
           </div>
@@ -208,7 +209,7 @@ function ChallengeEntryForm({
           htmlFor={dateId}
           hint={
             activeRound
-              ? 'Choose today or a missed day to catch up (marked late).'
+              ? 'Choose today — as often as you like — or an earlier day to catch up (marked late).'
               : 'A new challenge starts today with its first saving.'
           }
         >
@@ -250,7 +251,7 @@ function ChallengeEntryForm({
         ) : null}
 
         <p className="text-caption leading-relaxed text-muted">
-          Confirm time: {formatDateMedium(today)} in {timeZone}. One saving per calendar day; each amount 1–365 is used
+          Confirm time: {formatDateMedium(today)} in {timeZone}. Save as often as you like — each amount 1–365 is used
           once.
         </p>
 

@@ -61,7 +61,7 @@ export interface SavingsRepository {
     patch: EditChallengeSavingPatch,
     reason?: string,
   ): Promise<ChallengeSaving>;
-  /** Soft-delete a challenge saving; the number/day become available again (audit-logged). */
+  /** Withdraw (soft-delete) a challenge saving; the number becomes available to save again (audit-logged). */
   deleteChallengeSaving(savingId: string, reason?: string): Promise<void>;
   updateSettings(patch: SettingsPatch): Promise<UserSettings>;
   updateProfile(patch: ProfilePatch): Promise<Profile>;

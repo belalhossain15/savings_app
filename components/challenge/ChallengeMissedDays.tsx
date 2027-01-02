@@ -11,8 +11,8 @@ import { formatDateMedium, weekdayLong, type DateKey } from '@/lib/savings/dates
 const INITIAL_VISIBLE = 5;
 
 /**
- * Missed days since the active challenge started. Each can be filled late —
- * one saving per calendar day, so only dates without a saving are listed.
+ * Missed days since the active challenge started (dates without a saving).
+ * Any of them can receive one or more late savings; future dates never appear.
  */
 export function ChallengeMissedDays({
   missedDates,
@@ -35,7 +35,7 @@ export function ChallengeMissedDays({
         icon={CalendarClock}
         tone="warning"
         title="Catch up a missed day"
-        description="Days since you started with no saving yet. Each date takes one amount and is marked late."
+        description="Days since you started with no saving yet. Add one or more late savings to any of them."
         action={
           <Badge tone="warning">
             {missedDates.length} missed {missedDates.length === 1 ? 'day' : 'days'}

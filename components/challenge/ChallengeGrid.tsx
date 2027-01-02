@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils';
 
 /**
  * Interactive 1–365 chart. Saved numbers are struck off and open their detail
- * dialog; unused numbers open the "I've Saved It" confirmation when a saving
- * can currently be added.
+ * dialog; unused numbers (including numbers freed by a withdrawal) open the
+ * "I've Saved It" confirmation when a saving can currently be added.
  */
 export function ChallengeGrid({
   round,
@@ -32,7 +32,7 @@ export function ChallengeGrid({
   const savedCount = savedByNumber.size;
   const remainingCount = CHALLENGE_365_NUMBERS.length - savedCount;
 
-  let description = 'Each amount ৳1–৳365 is saved once. Strike it off when done.';
+  let description = 'Each amount ৳1–৳365 is saved once. Strike it off whenever you save it — several per day is fine.';
   if (round?.status === 'completed') {
     description = 'All 365 amounts are struck off. Tap any number to see when it was saved.';
   } else if (round && round.status !== 'active') {

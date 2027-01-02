@@ -132,9 +132,10 @@ npm --prefix desktop start
 ## Version history
 
 - **1.2.0** — adds the separate **365-Day Challenge** tracker (৳1–৳365 in any
-  order, one amount per calendar day, late catch-ups, ৳66,795 total, restartable
-  rounds, own history and audit trail), included in JSON backups, CSV export
-  and two-way Wi-Fi sync; reminder schedule is shared by both trackers.
+  order, as many savings per day as you like, withdraw to free a spent amount,
+  late catch-ups, ৳66,795 total, restartable rounds, own history and audit
+  trail), included in JSON backups, CSV export and two-way Wi-Fi sync; reminder
+  schedule is shared by both trackers.
 - **1.1.0** — first Windows desktop build; two-way Wi-Fi sync with the Android
   app (pairing code, deterministic merge, conflict resolution).
 - **1.0.0** — web PWA and offline Android WebView app.

@@ -86,8 +86,8 @@ export interface ImportTarget {
  *  - Imported transactions get an audit entry with source "import".
  *  - Existing records are never overwritten or modified.
  *  - 365-Day Challenge rounds/savings follow the same skip-existing rules
- *    (at most one active challenge is imported; duplicate numbers or days within
- *    a round are skipped).
+ *    (at most one active challenge is imported; duplicate numbers within a
+ *    round are skipped, while several savings on the same calendar day are kept).
  */
 export function mergeImport(target: ImportTarget, payload: ExportPayload, today: string): ImportSummary {
   const summary: ImportSummary = {
@@ -209,15 +209,11 @@ export function mergeImport(target: ImportTarget, payload: ExportPayload, today:
   /* ── 365-Day Challenge savings ──────────────────────────────────────────── */
   const challengeSavingIds = new Set(target.challengeSavings.map((saving) => saving.id));
   const activeNumbersByRound = new Map<string, Set<number>>();
-  const activeDatesByRound = new Map<string, Set<string>>();
   for (const saving of target.challengeSavings) {
     if (saving.deletedAt !== null) continue;
     const numbers = activeNumbersByRound.get(saving.challengeId) ?? new Set<number>();
     numbers.add(saving.number);
     activeNumbersByRound.set(saving.challengeId, numbers);
-    const dates = activeDatesByRound.get(saving.challengeId) ?? new Set<string>();
-    dates.add(saving.savedDate);
-    activeDatesByRound.set(saving.challengeId, dates);
   }
   const roundById = new Map(target.challenges.map((round) => [round.id, round]));
 
@@ -236,8 +232,7 @@ export function mergeImport(target: ImportTarget, payload: ExportPayload, today:
       continue;
     }
     const numbers = activeNumbersByRound.get(round.id) ?? new Set<number>();
-    const dates = activeDatesByRound.get(round.id) ?? new Set<string>();
-    if (numbers.has(incoming.number) || dates.has(incoming.savedDate) || numbers.size >= CHALLENGE_365_MAX_NUMBER) {
+    if (numbers.has(incoming.number) || numbers.size >= CHALLENGE_365_MAX_NUMBER) {
       summary.challengeSavingsSkipped += 1;
       continue;
     }
@@ -258,9 +253,7 @@ export function mergeImport(target: ImportTarget, payload: ExportPayload, today:
     target.challengeSavings.push(saving);
     challengeSavingIds.add(saving.id);
     numbers.add(saving.number);
-    dates.add(saving.savedDate);
     activeNumbersByRound.set(round.id, numbers);
-    activeDatesByRound.set(round.id, dates);
     target.challengeAuditLogs.push({
       id: nextAuditLogId(target.challengeAuditLogs),
       userId: target.profile.id,

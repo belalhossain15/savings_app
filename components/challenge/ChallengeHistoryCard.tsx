@@ -5,10 +5,10 @@ import {
   Clock,
   History as HistoryIcon,
   ListChecks,
+  Minus,
   Pencil,
   Search,
   SearchX,
-  Trash2,
   X,
 } from '@/components/ui/icons';
 import { Badge } from '@/components/ui/Badge';
@@ -105,7 +105,7 @@ function HistoryRow({
             {entry.source === 'import' ? <Badge tone="neutral">Imported</Badge> : null}
           </div>
           <p className="mt-s-3xs text-caption leading-snug text-muted">
-            For {formatDateFull(entry.savedDate)} · confirmed {formatDateTime(entry.savedAt, timeZone)}
+            Saved {formatDateTime(entry.savedAt, timeZone)} · for {formatDateFull(entry.savedDate)}
           </p>
         </div>
       </div>
@@ -127,12 +127,12 @@ function HistoryRow({
         </IconButton>
         {editable ? (
           <IconButton
-            label={`Delete ${formatBDT(entry.amountMinor)} saved for ${formatDateLong(entry.savedDate)}`}
+            label={`Withdraw ${formatBDT(entry.amountMinor)} saved for ${formatDateLong(entry.savedDate)}`}
             variant="danger-soft"
             size="icon-sm"
             onClick={onDelete}
           >
-            <Icon icon={Trash2} size="md" />
+            <Icon icon={Minus} size="md" />
           </IconButton>
         ) : null}
       </div>
@@ -182,7 +182,7 @@ export function ChallengeHistoryCard({
   }
 
   const description = editable
-    ? `Saved amounts since ${formatDateMedium(round.startDate)}, newest day first. Edits keep the audit trail.`
+    ? `Saved amounts since ${formatDateMedium(round.startDate)}, newest day first. Withdrawing removes an amount and frees its number to save again later; everything stays in the audit trail.`
     : `Read-only history for the round started ${formatDateMedium(round.startDate)}. Tap the history icon for an amount’s audit trail.`;
 
   return (

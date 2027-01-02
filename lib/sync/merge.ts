@@ -497,23 +497,7 @@ export function mergeSyncState(
     }
   }
 
-  /* At most one active saving per calendar day within a round. */
-  for (const list of activeChallengeByRound().values()) {
-    const byDate = new Map<string, ChallengeSaving[]>();
-    for (const saving of list) {
-      const group = byDate.get(saving.savedDate);
-      if (group) group.push(saving);
-      else byDate.set(saving.savedDate, [saving]);
-    }
-    for (const group of byDate.values()) {
-      if (group.length <= 1) continue;
-      group.sort(challengeSavingOrder);
-      for (const loser of group.slice(1)) {
-        challengeSavingById.delete(loser.id);
-        conflicts += 1;
-      }
-    }
-  }
+  /* Multiple active savings on the same calendar day are allowed and all kept. */
 
   /* Recompute each round's status from its merged active savings. */
   const finalChallengeByRound = activeChallengeByRound();

@@ -151,7 +151,6 @@ export const exportPayloadSchema = z
     }
     const challengeSavingIds = new Set<string>();
     const activeNumbers = new Map<string, Set<number>>();
-    const activeDates = new Map<string, Set<string>>();
     for (const saving of payload.challengeSavings ?? []) {
       if (challengeSavingIds.has(saving.id)) {
         ctx.addIssue({
@@ -188,16 +187,6 @@ export const exportPayloadSchema = z
       }
       numbers.add(saving.number);
       activeNumbers.set(saving.challengeId, numbers);
-      const dates = activeDates.get(saving.challengeId) ?? new Set<string>();
-      if (dates.has(saving.savedDate)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['challengeSavings'],
-          message: `Challenge ${saving.challengeId} has more than one saving on ${saving.savedDate}`,
-        });
-      }
-      dates.add(saving.savedDate);
-      activeDates.set(saving.challengeId, dates);
     }
   });
 

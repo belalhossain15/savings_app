@@ -29,7 +29,7 @@ export function ChallengeAuditDialog({
       open={Boolean(savingId)}
       onClose={onClose}
       title="Audit trail"
-      description="Every saved, edited or deleted change for this challenge amount."
+      description="Every saved, edited or withdrawn change for this challenge amount."
       size="md"
       icon={
         <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink-soft">
